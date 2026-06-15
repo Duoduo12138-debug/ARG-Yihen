@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P02-ZHANG-COMPANY-FINANCIALS">
+  <title>老公公司财务核算</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #25313b;
+      background: #d9e0e6;
+    }
+
+    body {
+      padding: 24px;
+    }
+
+    .workbook {
+      max-width: 1120px;
+      margin: 0 auto;
+      border: 1px solid #aeb9c3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f7f9fb;
+      box-shadow: 0 24px 70px rgba(28, 38, 48, .22);
+    }
+
+    .toolbar {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 14px;
+      color: #455461;
+      background: linear-gradient(#fbfcfd, #dfe5ea);
+      border-bottom: 1px solid #bcc7d0;
+      font-size: 13px;
+    }
+
+    .toolbar button {
+      border: 1px solid #b8c3cc;
+      border-radius: 5px;
+      padding: 6px 10px;
+      color: #35414c;
+      background: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sheet-wrap {
+      padding: 24px;
+      overflow-x: auto;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,.42) 1px, transparent 1px),
+        #cbd3db;
+      background-size: 28px 28px;
+    }
+
+    .sheet {
+      min-width: 980px;
+      background: #fff;
+      border: 1px solid #cfd7df;
+      box-shadow: 0 10px 30px rgba(31, 45, 58, .14);
+    }
+
+    .sheet-head {
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid #dce3e9;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: #172530;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      color: #667684;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section {
+      padding: 20px 24px 4px;
+    }
+
+    .section + .section {
+      border-top: 1px solid #eef2f5;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      color: #2d4455;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hint {
+      margin: 0 0 12px;
+      color: #758390;
+      font-size: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border: 1px solid #d9e1e7;
+      padding: 8px 10px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      color: #40515f;
+      background: #edf2f6;
+      font-weight: 600;
+    }
+
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+
+    .subhead td {
+      color: #536473;
+      background: #f7f9fb;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .total td {
+      background: #f8fafc;
+      font-weight: 600;
+    }
+
+    .quiet-bad {
+      color: #8a3d3d;
+    }
+
+    .note-cell {
+      color: #6b5960;
+      text-align: left;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 2px;
+      padding: 9px 12px;
+      border-top: 1px solid #cfd7df;
+      background: #edf2f6;
+    }
+
+    .tab {
+      padding: 6px 16px;
+      border: 1px solid #bfcbd4;
+      border-bottom-color: #fff;
+      border-radius: 6px 6px 0 0;
+      background: #fff;
+      color: #2f414f;
+      font-size: 12px;
+    }
+
+    .foot {
+      padding: 0 24px 22px;
+      color: #768491;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .chart {
+      display: grid;
+      grid-template-columns: 64px repeat(4, 1fr);
+      gap: 10px;
+      align-items: end;
+      min-height: 230px;
+      margin: 4px 0 22px;
+      padding: 18px 18px 12px;
+      border: 1px solid #d9e1e7;
+      background:
+        linear-gradient(0deg, transparent 24%, rgba(180, 194, 205, .35) 25%, transparent 26%),
+        linear-gradient(#fff, #fbfcfd);
+      background-size: 100% 42px;
+    }
+
+    .chart-axis {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #84919c;
+      font-size: 11px;
+      text-align: right;
+      padding-right: 4px;
+    }
+
+    .bar-group {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      justify-items: center;
+      height: 184px;
+    }
+
+    .bar-slot {
+      width: 34px;
+      height: 150px;
+      position: relative;
+      border-left: 1px solid #e5ebf0;
+      border-right: 1px solid #e5ebf0;
+    }
+
+    .bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 55px;
+      border-radius: 4px 4px 0 0;
+      background: #7898b1;
+    }
+
+    .bar.loss {
+      top: 95px;
+      bottom: auto;
+      border-radius: 0 0 4px 4px;
+      background: #b16969;
+    }
+
+    .bar-value {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #6e3940;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .bar.profit .bar-value {
+      bottom: calc(100% + 5px);
+      color: #42677d;
+    }
+
+    .bar.loss .bar-value {
+      top: calc(100% + 5px);
+    }
+
+    .bar-label {
+      margin-top: 8px;
+      color: #536473;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 0;
+      }
+
+      .workbook {
+        border-radius: 0;
+      }
+
+      .sheet-wrap {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="workbook">
+    <div class="toolbar">
+      <button id="backBtn" type="button">返回电脑</button>
+      <span>老公公司财务核算.xlsx</span>
+      <span>只读预览</span>
+    </div>
+
+    <div class="sheet-wrap">
+      <article class="sheet">
+        <header class="sheet-head">
+          <h1>锦华明远建筑工程有限公司财务核算简表</h1>
+          <div class="meta">
+            <span>法定代表人：张明远</span>
+            <span>主营业务：建筑装饰装修工程承包</span>
+            <span>单位：万元</span>
+            <span>最近保存：2025-05-18 23:41</span>
+          </div>
+        </header>
+
+        <section class="section">
+          <h2>资产负债表（2025年3月31日）</h2>
+          <p class="hint">对比口径：2024年12月31日。</p>
+          <table>
+            <thead>
+              <tr>
+                <th>项目</th>
+                <th>期末余额</th>
+                <th>期初余额</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="subhead"><td colspan="3">流动资产</td></tr>
+              <tr><td>货币资金</td><td class="quiet-bad">8.2</td><td>26.5</td></tr>
+              <tr><td>应收账款</td><td>347.6</td><td>218.3</td></tr>
+              <tr><td>存货</td><td>42.1</td><td>38.7</td></tr>
+              <tr class="total"><td>流动资产合计</td><td>397.9</td><td>283.5</td></tr>
+              <tr class="subhead"><td colspan="3">非流动资产</td></tr>
+              <tr><td>固定资产</td><td>86.3</td><td>91.0</td></tr>
+              <tr class="total"><td>资产总计</td><td>484.2</td><td>374.5</td></tr>
+              <tr class="subhead"><td colspan="3">流动负债</td></tr>
+              <tr><td>短期借款</td><td class="quiet-bad">280.0</td><td>180.0</td></tr>
+              <tr><td>应付账款</td><td>156.4</td><td>142.1</td></tr>
+              <tr><td>应付职工薪酬</td><td>18.7</td><td>15.2</td></tr>
+              <tr class="total"><td>流动负债合计</td><td>455.1</td><td>337.3</td></tr>
+              <tr><td>长期借款（个人名义担保）</td><td>120.0</td><td>120.0</td></tr>
+              <tr class="total"><td>负债合计</td><td>575.1</td><td>457.3</td></tr>
+              <tr class="total"><td>所有者权益</td><td class="quiet-bad">-90.9</td><td class="quiet-bad">-82.8</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section">
+          <h2>利润表（简表）</h2>
+          <p class="hint">净利润趋势。</p>
+          <div class="chart" aria-label="2022年至2025年Q1净利润趋势图">
+            <div class="chart-axis">
+              <span>50</span>
+              <span>0</span>
+              <span>-60</span>
+              <span>-120</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar-slot">
+                <div class="bar profit" style="height: 41px;"><span class="bar-value">40.5</span></div>
+              </div>
+              <div class="bar-label">2022</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar-slot">
+                <div class="bar loss" style="height: 36px;"><span class="bar-value">-35.6</span></div>
+              </div>
+              <div class="bar-label">2023</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar-slot">
+                <div class="bar loss" style="height: 114px;"><span class="bar-value">-113.9</span></div>
+              </div>
+              <div class="bar-label">2024</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar-slot">
+                <div class="bar loss" style="height: 29px;"><span class="bar-value">-28.5</span></div>
+              </div>
+              <div class="bar-label">2025 Q1</div>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>期间</th>
+                <th>营业收入</th>
+                <th>营业成本</th>
+                <th>净利润</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2022年全年</td><td>813.3</td><td>745.8</td><td>40.5</td><td class="note-cell"></td></tr>
+              <tr><td>2023年全年</td><td>708.9</td><td>704.0</td><td class="quiet-bad">-35.6</td><td class="note-cell">首次全年亏损</td></tr>
+              <tr><td>2024年全年</td><td>471.9</td><td>536.1</td><td class="quiet-bad">-113.9</td><td class="note-cell">亏损大幅扩大</td></tr>
+              <tr><td>2025年 Q1</td><td>87.3</td><td>108.6</td><td class="quiet-bad">-28.5</td><td class="note-cell">短期借款280万到期</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section">
+          <h2>现金流量简表</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>年份</th>
+                <th>经营活动现金流</th>
+                <th>投资活动现金流</th>
+                <th>筹资活动现金流</th>
+                <th>期末现金余额</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2022年</td><td>38.2</td><td>-12.5</td><td>0</td><td>45.6</td></tr>
+              <tr><td>2023年</td><td class="quiet-bad">-12.8</td><td>-8.3</td><td>50.0（新增借款）</td><td>31.5</td></tr>
+              <tr><td>2024年</td><td class="quiet-bad">-47.6</td><td>-5.1</td><td>100.0（新增借款）</td><td>26.5</td></tr>
+              <tr><td>2025年Q1</td><td class="quiet-bad">-18.3</td><td>0</td><td>0</td><td class="quiet-bad">8.2</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section">
+          <h2>关键财务指标</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>指标</th>
+                <th>2022年</th>
+                <th>2023年</th>
+                <th>2024年</th>
+                <th>2025年Q1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>资产负债率</td><td>68%</td><td>79%</td><td class="quiet-bad">122%</td><td class="quiet-bad">119%</td></tr>
+              <tr><td>流动比率</td><td>1.42</td><td>1.15</td><td class="quiet-bad">0.84</td><td class="quiet-bad">0.87</td></tr>
+              <tr><td>应收账款周转天数</td><td>78天</td><td>112天</td><td>189天</td><td>未计算</td></tr>
+              <tr><td>净利润率</td><td>5.0%</td><td>-5.0%</td><td class="quiet-bad">-24.1%</td><td class="quiet-bad">-32.7%</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <p class="foot">工作表：简表。原始明细、凭证附件与回款台账未包含在当前预览中。</p>
+        <div class="tabs"><span class="tab">简表</span></div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('backBtn').addEventListener('click', () => {
+      window.location.href = 'p02-linwan-computer-hub.html';
+    });
+  </script>
+</body>
+</html>

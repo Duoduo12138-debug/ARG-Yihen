@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P08-ZHANG-INSURANCE-POLICY">
+  <title>保单详情扫描件</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #26313b;
+      background: #d8dee4;
+    }
+
+    body {
+      padding: 28px;
+    }
+
+    .viewer {
+      max-width: 980px;
+      margin: 0 auto;
+      border: 1px solid #aeb9c3;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(28, 38, 48, .22);
+      background: #f7f9fb;
+    }
+
+    .toolbar {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 14px;
+      color: #465461;
+      background: linear-gradient(#fbfcfd, #dfe5ea);
+      border-bottom: 1px solid #bcc7d0;
+      font-size: 13px;
+    }
+
+    .toolbar button {
+      flex: 0 0 auto;
+      border: 1px solid #b8c3cc;
+      border-radius: 5px;
+      padding: 6px 10px;
+      color: #35414c;
+      background: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .toolbar span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .paper-wrap {
+      padding: 34px 18px 44px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.48) 1px, transparent 1px),
+        #cbd3db;
+      background-size: 32px 32px;
+    }
+
+    .paper {
+      position: relative;
+      max-width: 780px;
+      min-height: 1040px;
+      margin: 0 auto;
+      padding: 52px 58px 64px;
+      background: #fff;
+      border: 1px solid #d8dee4;
+      box-shadow: 0 10px 30px rgba(31, 45, 58, .16);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 58px;
+      right: 54px;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      border: 4px double rgba(167, 38, 38, .62);
+      border-radius: 50%;
+      color: rgba(167, 38, 38, .72);
+      font-size: 22px;
+      font-weight: 700;
+      transform: rotate(-14deg);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: #182530;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      max-width: 560px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #2f4657;
+      color: #687785;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    section {
+      margin-top: 24px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: #294052;
+      font-size: 16px;
+      font-weight: 600;
+      border-left: 4px solid #668aa4;
+      padding-left: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border: 1px solid #d9e1e7;
+      padding: 9px 10px;
+      vertical-align: top;
+      line-height: 1.65;
+    }
+
+    th {
+      width: 30%;
+      color: #40515f;
+      background: #edf2f6;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .amount {
+      color: #7d4545;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: #6b7884;
+    }
+
+    .notice {
+      margin-top: 24px;
+      padding: 12px 14px;
+      border: 1px solid #d7c6a1;
+      background: #fff9ea;
+      color: #5d4a2b;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .sign-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 24px;
+      font-size: 13px;
+    }
+
+    .sign-box {
+      min-height: 82px;
+      padding: 12px;
+      border: 1px solid #d9e1e7;
+      background: #fbfcfd;
+    }
+
+    .signature {
+      margin-top: 16px;
+      color: #26313b;
+      font-size: 18px;
+      font-family: "KaiTi", "STKaiti", serif;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px dashed #c9d2da;
+      color: #758390;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .confirm-wrap {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .policy-confirm-btn {
+      min-width: 180px;
+      height: 42px;
+      border: 1px solid #8fa0ad;
+      border-radius: 6px;
+      color: #243340;
+      background: linear-gradient(#ffffff, #e6edf2);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+      box-shadow: 0 2px 5px rgba(31, 45, 58, .08);
+    }
+
+    .policy-confirm-btn.confirmed {
+      color: #7d4545;
+      border-color: #bfa6a6;
+      background: #fff7f7;
+    }
+
+    .wechat-avatar {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      color: #fff;
+      background: linear-gradient(145deg, #86add8, #4c6b92);
+      font-weight: 700;
+    }
+
+    .wechat-window {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 40;
+      width: min(1040px, calc(100vw - 48px));
+      height: min(700px, calc(100vh - 54px));
+      display: none;
+      grid-template-rows: 52px 1fr;
+      overflow: hidden;
+      border: 1px solid rgba(20, 32, 43, .42);
+      border-radius: 12px;
+      background: #f5f5f5;
+      box-shadow: 0 22px 64px rgba(20, 30, 40, .34);
+      transform: translate(-50%, -50%);
+    }
+
+    .wechat-window.active {
+      display: grid;
+      animation: windowIn .22s ease-out;
+    }
+
+    .wechat-titlebar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      border-bottom: 1px solid #d8dde2;
+      background: #edf1f3;
+      color: #25313c;
+      font-size: 15px;
+    }
+
+    .traffic {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .traffic.red { background: #ff5b55; }
+    .traffic.yellow { background: #ffbd2f; }
+    .traffic.green { background: #28c941; }
+
+    .wechat-close {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: #777;
+      cursor: pointer;
+      font: 18px/1 Arial, sans-serif;
+    }
+
+    .wechat-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 64px 300px minmax(0, 1fr);
+    }
+
+    .wechat-rail {
+      padding: 24px 0;
+      display: grid;
+      grid-auto-rows: 44px;
+      justify-items: center;
+      gap: 16px;
+      background: #2c3035;
+    }
+
+    .rail-avatar,
+    .rail-dot {
+      border-radius: 7px;
+      background: #666e76;
+    }
+
+    .rail-avatar {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(145deg, #91aeb8, #58737d);
+    }
+
+    .rail-dot {
+      width: 30px;
+      height: 30px;
+    }
+
+    .wechat-sessions {
+      min-height: 0;
+      overflow: hidden;
+      border-right: 1px solid #d5d0cd;
+      background: #e9e5e2;
+    }
+
+    .wechat-search {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      border-bottom: 1px solid #d5d0cd;
+    }
+
+    .wechat-search span {
+      width: 100%;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 5px;
+      background: #ddd9d7;
+      color: #8b8783;
+      font-size: 14px;
+    }
+
+    .wechat-session {
+      min-height: 82px;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border: 0;
+      border-bottom: 1px solid #d8d3d0;
+      background: transparent;
+      color: #24303a;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .wechat-session.active {
+      background: #d3cfcc;
+    }
+
+    .wechat-session:hover {
+      background: #ddd9d6;
+    }
+
+    .wechat-session-text {
+      min-width: 0;
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    .wechat-session-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wechat-session-top b,
+    .wechat-session-preview {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wechat-session-top time,
+    .wechat-session-preview {
+      color: #8b8783;
+      font-size: 12px;
+    }
+
+    .wechat-chat {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 72px 1fr 102px;
+      background: #f5f5f5;
+    }
+
+    .wechat-chat-head {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 24px;
+      border-bottom: 1px solid #e4e4e4;
+    }
+
+    .wechat-chat-head b {
+      color: #1d2730;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .wechat-chat-head span {
+      margin-top: 8px;
+      color: #87919a;
+      font-size: 13px;
+    }
+
+    .wechat-messages {
+      min-height: 0;
+      overflow-y: auto;
+      padding: 24px 24px 18px;
+    }
+
+    .time-row {
+      margin: 8px 0 14px;
+      color: #929aa1;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .message-row {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      margin-bottom: 13px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: messageIn .22s ease forwards;
+    }
+
+    .message-row.me {
+      flex-direction: row-reverse;
+    }
+
+    .bubble {
+      max-width: min(76%, 620px);
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: #fff;
+      color: #202a33;
+      font-size: 13px;
+      line-height: 1.62;
+      white-space: pre-line;
+      box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    }
+
+    .message-row.me .bubble {
+      background: #95ec69;
+    }
+
+    .message-row.me .wechat-avatar {
+      background: linear-gradient(145deg, #98b5be, #566f79);
+    }
+
+    .code-card {
+      display: block;
+      width: min(330px, 72vw);
+      padding: 14px 16px;
+      border-radius: 5px;
+      background: #fff;
+      color: #1f2b35;
+      text-decoration: none;
+      box-shadow: 0 1px 1px rgba(0,0,0,.05);
+    }
+
+    .code-card:hover .code-value {
+      color: #0a56a0;
+      text-decoration: underline;
+    }
+
+    .code-label {
+      color: #73818c;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .code-value {
+      color: #26313b;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .code-foot {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid #eee;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .typing {
+      display: none;
+      margin: 0 0 14px 55px;
+      color: #9a9a9a;
+      font-size: 12px;
+    }
+
+    .typing.active {
+      display: block;
+    }
+
+    .wechat-input {
+      padding: 12px 22px;
+      border-top: 1px solid #dedede;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .wechat-compose {
+      height: 42px;
+      margin-top: 8px;
+      border: 1px solid #ececec;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    @keyframes windowIn {
+      from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    @keyframes messageIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 0;
+      }
+
+      .viewer {
+        border-radius: 0;
+      }
+
+      .paper-wrap {
+        padding: 16px 10px 28px;
+      }
+
+      .paper {
+        padding: 36px 24px 46px;
+      }
+
+      .stamp {
+        position: static;
+        width: 92px;
+        height: 92px;
+        margin: 0 0 18px auto;
+        font-size: 18px;
+      }
+
+      .sign-row {
+        grid-template-columns: 1fr;
+      }
+
+      .wechat-window {
+        width: calc(100vw - 20px);
+        height: calc(100vh - 20px);
+      }
+
+      .wechat-body {
+        grid-template-columns: 0 124px minmax(0, 1fr);
+      }
+
+      .wechat-rail {
+        display: none;
+      }
+
+      .wechat-chat {
+        grid-template-rows: 64px 1fr 92px;
+      }
+
+      .wechat-messages {
+        padding: 16px 12px;
+      }
+
+      .bubble {
+        max-width: 82%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="viewer">
+    <div class="toolbar">
+      <button id="backBtn" type="button">返回上一页</button>
+      <span>保单详情扫描件.pdf</span>
+      <span>1 / 1</span>
+    </div>
+    <div class="paper-wrap">
+      <article class="paper">
+        <div class="stamp">已承保</div>
+        <h1>个人意外伤害保险电子保单</h1>
+        <div class="meta">
+          <span>文件类型：保单扫描件</span>
+          <span>生成时间：2025-04-30 09:46</span>
+          <span>承保状态：有效</span>
+        </div>
+
+        <section>
+          <h2>保单信息</h2>
+          <table>
+            <tbody>
+              <tr>
+                <th>保单号</th>
+                <td>NCAI-PA-2025-0430-0732</td>
+              </tr>
+              <tr>
+                <th>保险公司</th>
+                <td>安和财产保险股份有限公司 南城中心支公司</td>
+              </tr>
+              <tr>
+                <th>投保时间</th>
+                <td>2025-04-30 09:42</td>
+              </tr>
+              <tr>
+                <th>保险期间</th>
+                <td>2025-05-01 00:00 至 2026-04-30 24:00</td>
+              </tr>
+              <tr>
+                <th>缴费方式</th>
+                <td>一次性缴清，电子支付尾号 1176</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>当事人信息</h2>
+          <table>
+            <tbody>
+              <tr>
+                <th>投保人</th>
+                <td>张明远，身份证号 3201************3317，联系电话 139****1176</td>
+              </tr>
+              <tr>
+                <th>被保险人</th>
+                <td>林晚，身份证号 3201************0521，与投保人关系：配偶</td>
+              </tr>
+              <tr>
+                <th>身故受益人</th>
+                <td>张明远，受益比例 100%，与被保险人关系：配偶</td>
+              </tr>
+              <tr>
+                <th>被保险人确认</th>
+                <td>短信验证码确认，接收号码 138****0519，确认时间 2025-04-30 09:41</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>保障项目</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>项目</th>
+                <th>保险金额</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>意外身故保险金</td>
+                <td class="amount">3,000,000 元</td>
+              </tr>
+              <tr>
+                <td>意外伤残保险金</td>
+                <td>3,000,000 元</td>
+              </tr>
+              <tr>
+                <td>意外医疗费用补偿</td>
+                <td>100,000 元</td>
+              </tr>
+              <tr>
+                <td>住院津贴</td>
+                <td>200 元 / 日，最高 90 日</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>理赔提示</h2>
+          <table>
+            <tbody>
+              <tr>
+                <th>身故理赔材料</th>
+                <td>理赔申请书、保险合同、申请人身份证明、死亡证明、事故证明、医疗或司法鉴定材料。</td>
+              </tr>
+              <tr>
+                <th>事故性质核验</th>
+                <td>事故经过、受益人资格或被保险人确认信息存在疑问时，保险人可要求补充调查材料。</td>
+              </tr>
+              <tr>
+                <th>免责摘要</th>
+                <td>投保人、受益人对被保险人的故意伤害或故意杀害，不属于保险责任范围。</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <p class="notice">本页为电子保单扫描件摘录。页面未包含完整条款正文、投保录入日志及验证码原始记录。</p>
+
+        <div class="sign-row">
+          <div class="sign-box">
+            <div class="muted">投保人电子签名</div>
+            <div class="signature">张明远</div>
+          </div>
+          <div class="sign-box">
+            <div class="muted">承保机构电子章</div>
+            <div class="signature">安和财险南城中心支公司</div>
+          </div>
+        </div>
+
+        <p class="note">离线预览来源：微信文件缓存。若需核验完整材料，请以保险公司后台记录和纸质档案为准。</p>
+        <div class="confirm-wrap">
+          <button class="policy-confirm-btn" id="confirmPolicyBtn" type="button">已确认保单</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <section class="wechat-window" id="wechatWindow" aria-label="微信消息">
+    <div class="wechat-titlebar">
+      <span class="traffic red"></span>
+      <span class="traffic yellow"></span>
+      <span class="traffic green"></span>
+      <span>微信</span>
+      <button class="wechat-close" id="wechatClose" type="button" aria-label="关闭微信消息">×</button>
+    </div>
+    <div class="wechat-body">
+      <aside class="wechat-rail" aria-hidden="true">
+        <span class="rail-avatar"></span>
+        <span class="rail-dot"></span>
+        <span class="rail-dot"></span>
+        <span class="rail-dot"></span>
+      </aside>
+      <nav class="wechat-sessions" id="wechatSessions" aria-label="微信会话列表">
+        <div class="wechat-search"><span>搜索</span></div>
+      </nav>
+      <section class="wechat-chat">
+        <div class="wechat-chat-head">
+          <b id="chatTitle">刘博宇</b>
+          <span id="chatMeta">6月02日 22:31</span>
+        </div>
+        <div class="wechat-messages" id="messages">
+          <div class="typing" id="typing">对方正在输入...</div>
+        </div>
+        <div class="wechat-input">
+          <span>表情　截图　文件</span>
+          <div class="wechat-compose"></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <script src="assets/wechat-threads.js"></script>
+  <script>
+    const confirmPolicyBtn = document.getElementById('confirmPolicyBtn');
+    const wechatWindow = document.getElementById('wechatWindow');
+    const wechatClose = document.getElementById('wechatClose');
+    const wechatSessions = document.getElementById('wechatSessions');
+    const chatTitle = document.getElementById('chatTitle');
+    const chatMeta = document.getElementById('chatMeta');
+    const messages = document.getElementById('messages');
+    const baseThreads = window.LINWAN_WECHAT_THREADS || {};
+    const sessionOrder = ['mom', 'liuboyu', 'xiaohe', 'friend', 'workgroup', 'zhang', 'property'];
+
+    const sequence = [
+      { side: 'other', avatar: '宇', text: '怎么样 张明远 想起来了吗？' },
+      { side: 'other', avatar: '宇', text: '300万的赔偿金 能够填的上你的公司亏损了吧' },
+      { side: 'other', avatar: '宇', text: '我叫刘博宇 是林晚生前委托的律师' },
+      { side: 'me', avatar: '张', text: '你...' },
+      { side: 'other', avatar: '宇', text: '你自以为你做的天衣无缝 其实只是林晚爱你爱到能为了你放弃生命而已' },
+      { side: 'other', avatar: '宇', text: '她找过我。我给她出过方案。报警，分居，起诉，全套。她有一百种方式活下来。' },
+      { side: 'other', avatar: '宇', text: '她说不要。', delayBefore: 1280 },
+      { side: 'other', avatar: '宇', text: '她说——"他要是进去了，债也还不上，人也完了。"', delayBefore: 1180 },
+      { side: 'other', avatar: '宇', text: '你听清楚。一个知道你要杀她的人，最后一个念头是怕你进监狱。', delayBefore: 1280 },
+      { side: 'me', avatar: '张', text: '我...', delayBefore: 900 },
+      {
+        side: 'code',
+        avatar: '宇',
+        label: '吴桥区人民医院司法鉴定中心',
+        code: 'WQSF2025PB001247',
+        href: 'p05-forensic-code.html?code=WQSF2025PB001247',
+        delayBefore: 1200
+      },
+      { side: 'other', avatar: '宇', text: '去见她最后一面吧', delayBefore: 850 }
+    ];
+
+    let started = false;
+    let currentThreadId = 'liuboyu';
+    let liuboyuPreview = '怎么样 张明远 想起来了吗？';
+    const liuboyuMessages = [];
+
+    function wait(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function getTyping() {
+      return document.getElementById('typing');
+    }
+
+    function getThread(id) {
+      if (id === 'liuboyu') {
+        return {
+          name: '刘博宇',
+          meta: '6月02日 22:31',
+          avatar: '宇',
+          tone: 'avatar-blue',
+          messages: liuboyuMessages
+        };
+      }
+      return baseThreads[id] || {};
+    }
+
+    function toneBackground(tone) {
+      const tones = {
+        'avatar-purple': 'linear-gradient(145deg, #ac98d4, #6f5a98)',
+        'avatar-blue': 'linear-gradient(145deg, #85acd8, #4f6d95)',
+        'avatar-green': 'linear-gradient(145deg, #7bcf8c, #36734b)',
+        'avatar-gray': 'linear-gradient(145deg, #a9b1b8, #626b73)',
+        'avatar-dark': 'linear-gradient(145deg, #777b82, #30343a)'
+      };
+      return tones[tone] || tones['avatar-blue'];
+    }
+
+    function latestPreview(thread, id) {
+      if (id === 'liuboyu') return liuboyuPreview;
+      if (thread.emptyPreview) return thread.emptyPreview;
+      const latest = [...(thread.messages || [])].reverse().find((item) => item.side !== 'time');
+      return latest?.text || '暂无聊天记录';
+    }
+
+    function renderSessions() {
+      const search = '<div class="wechat-search"><span>搜索</span></div>';
+      wechatSessions.innerHTML = search;
+
+      sessionOrder.forEach((id) => {
+        const thread = getThread(id);
+        if (!thread.name) return;
+        const button = document.createElement('button');
+        button.className = `wechat-session ${id === currentThreadId ? 'active' : ''}`;
+        button.type = 'button';
+        button.dataset.threadId = id;
+
+        const avatar = document.createElement('div');
+        avatar.className = 'wechat-avatar';
+        avatar.style.background = toneBackground(thread.tone);
+        avatar.textContent = thread.avatar || thread.name.slice(0, 1);
+
+        const text = document.createElement('div');
+        text.className = 'wechat-session-text';
+
+        const top = document.createElement('div');
+        top.className = 'wechat-session-top';
+        const name = document.createElement('b');
+        name.textContent = thread.name;
+        const time = document.createElement('time');
+        time.textContent = thread.meta || '';
+        top.append(name, time);
+
+        const preview = document.createElement('div');
+        preview.className = 'wechat-session-preview';
+        preview.textContent = latestPreview(thread, id);
+
+        text.append(top, preview);
+        button.append(avatar, text);
+        button.addEventListener('click', () => selectThread(id));
+        wechatSessions.appendChild(button);
+      });
+    }
+
+    function appendMessageElement(item, animate = true) {
+      if (item.side === 'time') {
+        const time = document.createElement('div');
+        time.className = 'time-row';
+        time.textContent = item.text || '';
+        messages.insertBefore(time, getTyping());
+        return;
+      }
+
+      const row = document.createElement('div');
+      row.className = `message-row ${item.side === 'me' ? 'me' : 'other'}`;
+      if (!animate) {
+        row.style.animation = 'none';
+        row.style.opacity = '1';
+        row.style.transform = 'none';
+      }
+
+      const avatar = document.createElement('div');
+      avatar.className = 'wechat-avatar';
+      avatar.textContent = item.avatar || (item.side === 'me' ? '张' : '宇');
+      row.appendChild(avatar);
+
+      if (item.side === 'code') {
+        const card = document.createElement('a');
+        card.className = 'code-card';
+        card.href = item.href || 'p05-forensic-code.html';
+        const label = document.createElement('div');
+        label.className = 'code-label';
+        label.textContent = item.label || '司法鉴定中心';
+        const code = document.createElement('div');
+        code.className = 'code-value';
+        code.textContent = item.code || '';
+        const foot = document.createElement('div');
+        foot.className = 'code-foot';
+        foot.textContent = '司法案例查询编码';
+        card.append(label, code, foot);
+        row.appendChild(card);
+      } else {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.textContent = item.text || '';
+        row.appendChild(bubble);
+      }
+
+      messages.insertBefore(row, getTyping());
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function renderMessages(threadId) {
+      const thread = getThread(threadId);
+      messages.innerHTML = '<div class="typing" id="typing">对方正在输入...</div>';
+      (thread.messages || []).forEach((item) => appendMessageElement(item, false));
+      getTyping().classList.remove('active');
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function selectThread(threadId) {
+      currentThreadId = threadId;
+      const thread = getThread(threadId);
+      chatTitle.textContent = thread.name || '微信';
+      chatMeta.textContent = thread.meta || '';
+      renderSessions();
+      renderMessages(threadId);
+    }
+
+    function updateLiuboyuPreview(item) {
+      if (item.side === 'code') {
+        liuboyuPreview = `[编码] ${item.code}`;
+      } else if (item.text) {
+        liuboyuPreview = item.text;
+      }
+      renderSessions();
+    }
+
+    function appendMessage(item) {
+      liuboyuMessages.push(item);
+      updateLiuboyuPreview(item);
+      if (currentThreadId === 'liuboyu') {
+        appendMessageElement(item, true);
+      }
+    }
+
+    async function playSequence() {
+      if (started) return;
+      started = true;
+
+      for (const item of sequence) {
+        if (item.side === 'other' || item.side === 'code') {
+          if (currentThreadId === 'liuboyu') {
+            getTyping().classList.add('active');
+            messages.scrollTop = messages.scrollHeight;
+          }
+          await wait(item.delayBefore || 840);
+          getTyping()?.classList.remove('active');
+        } else {
+          await wait(item.delayBefore || 620);
+        }
+        appendMessage(item);
+        await wait(item.delayAfter || (item.side === 'code' ? 700 : 900));
+      }
+    }
+
+    function openWechat() {
+      wechatWindow.classList.add('active');
+      selectThread('liuboyu');
+      playSequence();
+    }
+
+    wechatClose.addEventListener('click', () => {
+      wechatWindow.classList.remove('active');
+    });
+
+    confirmPolicyBtn.addEventListener('click', () => {
+      confirmPolicyBtn.textContent = '对不起 晚晚';
+      confirmPolicyBtn.classList.add('confirmed');
+      setTimeout(openWechat, 420);
+    });
+
+    renderSessions();
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      if (history.length > 1) {
+        history.back();
+      } else {
+        window.location.href = 'p07-linwan-old-blog-bbs.html';
+      }
+    });
+  </script>
+</body>
+</html>

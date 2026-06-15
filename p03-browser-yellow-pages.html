@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P03-BROWSER">
+  <meta name="trigger" content="P01 computer browser icon">
+  <title>浏览器 - 林晚</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #202124;
+      background: #eef2f5;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    .browser-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background:
+        linear-gradient(180deg, #f8fbff 0, #eef3f8 250px, #e8edf2 100%);
+    }
+
+    .chrome {
+      background: #f1f3f4;
+      border-bottom: 1px solid #d8dde3;
+      box-shadow: 0 1px 0 rgba(255,255,255,.8);
+    }
+
+    .tab-strip {
+      height: 36px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 6px 12px 0;
+    }
+
+    .tab {
+      width: min(240px, 46vw);
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 8px 8px 0 0;
+      background: #fff;
+      border: 1px solid #d9dde2;
+      border-bottom-color: #fff;
+      color: #3c4043;
+      font-size: 12px;
+    }
+
+    .favicon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background:
+        conic-gradient(#4285f4 0 25%, #34a853 0 50%, #fbbc04 0 75%, #ea4335 0);
+    }
+
+    .toolbar {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px 9px;
+      background: #fff;
+    }
+
+    .nav-buttons,
+    .toolbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .circle-btn {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      color: #5f6368;
+      background: transparent;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .circle-btn:hover,
+    .circle-btn:focus-visible {
+      background: #f0f2f4;
+      outline: none;
+    }
+
+    .address-bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      border-radius: 18px;
+      background: #f1f3f4;
+      border: 1px solid transparent;
+      padding: 0 14px;
+      color: #5f6368;
+      font-size: 13px;
+    }
+
+    .address-bar span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .page {
+      width: min(1120px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 52px 0 48px;
+    }
+
+    .search-home {
+      text-align: center;
+      margin: 0 auto 38px;
+    }
+
+    .logo {
+      margin: 0 0 24px;
+      font-size: clamp(48px, 9vw, 86px);
+      line-height: .95;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .logo span:nth-child(1) { color: #4285f4; }
+    .logo span:nth-child(2) { color: #ea4335; }
+    .logo span:nth-child(3) { color: #fbbc04; }
+    .logo span:nth-child(4) { color: #4285f4; }
+    .logo span:nth-child(5) { color: #34a853; }
+    .logo span:nth-child(6) { color: #ea4335; }
+
+    .search-card {
+      width: min(680px, 100%);
+      margin: 0 auto;
+    }
+
+    .search-box {
+      height: 52px;
+      display: grid;
+      grid-template-columns: 46px 1fr 46px;
+      align-items: center;
+      border: 1px solid #dadce0;
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(60,64,67,.08);
+      overflow: hidden;
+    }
+
+    .search-box input {
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      outline: none;
+      color: #202124;
+      font-size: 16px;
+      background: transparent;
+    }
+
+    .search-icon,
+    .voice-icon {
+      color: #5f6368;
+      font-size: 18px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .search-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .search-actions button {
+      height: 36px;
+      border: 1px solid #f8f9fa;
+      border-radius: 4px;
+      padding: 0 18px;
+      color: #3c4043;
+      background: #f8f9fa;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .search-actions button:hover,
+    .search-actions button:focus-visible {
+      border-color: #dadce0;
+      box-shadow: 0 1px 1px rgba(0,0,0,.08);
+      outline: none;
+    }
+
+    .visit-history {
+      width: min(680px, 100%);
+      margin: 18px auto 0;
+      padding: 12px;
+      border: 1px solid #dfe4ea;
+      border-radius: 8px;
+      background: rgba(255,255,255,.82);
+      text-align: left;
+      box-shadow: 0 3px 10px rgba(60,64,67,.06);
+    }
+
+    .history-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: #5f6368;
+      font-size: 12px;
+    }
+
+    .history-link {
+      width: 100%;
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      border: 0;
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: #202124;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .history-link:hover,
+    .history-link:focus-visible {
+      background: #eef3fd;
+      outline: none;
+    }
+
+    .history-link:disabled {
+      cursor: default;
+      opacity: .62;
+    }
+
+    .history-link:disabled:hover,
+    .history-link:disabled:focus-visible {
+      background: transparent;
+    }
+
+    .history-link:disabled .history-name {
+      color: #52606c;
+    }
+
+    .history-icon {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: #5b7188;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .history-name {
+      display: block;
+      color: #1a0dab;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .history-url,
+    .history-time {
+      color: #5f6368;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .result-panel {
+      display: none;
+      width: min(680px, 100%);
+      margin: 20px auto 0;
+      text-align: left;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(60,64,67,.08);
+      overflow: hidden;
+    }
+
+    .result-panel.active {
+      display: block;
+    }
+
+    .result-item {
+      display: block;
+      width: 100%;
+      border: 0;
+      padding: 15px 18px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      border-bottom: 1px solid #edf0f2;
+    }
+
+    .result-item:last-child {
+      border-bottom: 0;
+    }
+
+    .result-url {
+      color: #188038;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .result-title {
+      color: #1a0dab;
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .result-desc {
+      color: #4d5156;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .directory {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .directory-side,
+    .directory-main {
+      border: 1px solid #dfe4ea;
+      border-radius: 8px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 3px 12px rgba(30,42,55,.05);
+    }
+
+    .directory-side {
+      padding: 12px;
+    }
+
+    .side-title,
+    .section-title {
+      margin: 0;
+      color: #3c4043;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .side-links {
+      display: grid;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .side-link {
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 10px;
+      color: #3c4043;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .side-link.active,
+    .side-link:hover {
+      background: #eef3fd;
+      color: #174ea6;
+    }
+
+    .directory-main {
+      padding: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #edf0f2;
+      color: #6b7280;
+      font-size: 12px;
+    }
+
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .site-card {
+      min-height: 88px;
+      border: 1px solid #e1e5ea;
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      color: #202124;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .site-card:hover,
+    .site-card:focus-visible {
+      transform: translateY(-1px);
+      border-color: #c8d6ee;
+      box-shadow: 0 8px 18px rgba(30,42,55,.08);
+      outline: none;
+    }
+
+    .site-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      background: #4285f4;
+    }
+
+    .site-card:nth-child(2n) .site-icon { background: #34a853; }
+    .site-card:nth-child(3n) .site-icon { background: #f9ab00; }
+    .site-card:nth-child(4n) .site-icon { background: #ea4335; }
+    .site-card b {
+      display: block;
+      margin-bottom: 3px;
+      color: #202124;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .site-card span {
+      display: block;
+      color: #5f6368;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .status-line {
+      min-height: 20px;
+      margin-top: 12px;
+      color: #5f6368;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-buttons,
+      .toolbar-tools {
+        display: none;
+      }
+
+      .page {
+        padding-top: 34px;
+      }
+
+      .directory {
+        grid-template-columns: 1fr;
+      }
+
+      .site-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .search-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .site-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="browser-shell">
+    <header class="chrome" aria-label="浏览器窗口">
+      <div class="tab-strip">
+        <div class="tab"><span class="favicon"></span><span>新标签页</span></div>
+      </div>
+      <div class="toolbar">
+        <div class="nav-buttons">
+          <button class="circle-btn" id="backBtn" aria-label="返回电脑">‹</button>
+          <button class="circle-btn" aria-label="前进">›</button>
+          <button class="circle-btn" aria-label="刷新">↻</button>
+        </div>
+        <div class="address-bar">
+          <span>🔒</span>
+          <span>https://search.linwan.local/</span>
+        </div>
+        <div class="toolbar-tools">
+          <button class="circle-btn" aria-label="收藏">☆</button>
+          <button class="circle-btn" aria-label="菜单">⋮</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="page">
+      <div class="search-home">
+        <h1 class="logo" aria-label="Linwan Search">
+          <span>L</span><span>i</span><span>n</span><span>w</span><span>a</span><span>n</span>
+        </h1>
+        <div class="search-card">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="webSearchInput" placeholder="在互联网中搜索，或输入网址" autocomplete="off">
+            <span class="voice-icon">◎</span>
+          </div>
+          <div class="search-actions">
+            <button id="webSearchBtn">搜索</button>
+            <button id="luckyBtn">手气不错</button>
+          </div>
+          <div class="visit-history" aria-label="访问历史">
+            <div class="history-title">
+              <span>访问历史</span>
+              <span>最近 7 天</span>
+            </div>
+            <button class="history-link" type="button" data-history-href="p04-jinhuayuan-property-forum.html">
+              <span class="history-icon">坛</span>
+              <span>
+                <span class="history-name">锦华苑物业业主论坛</span>
+                <span class="history-url">bbs.jinhuayuan-property.local</span>
+              </span>
+              <span class="history-time">6月2日</span>
+            </button>
+            <button class="history-link" type="button" data-history-href="p05-nancheng-tong.html">
+              <span class="history-icon">城</span>
+              <span>
+                <span class="history-name">南城通</span>
+                <span class="history-url">www.nanchengtong.local</span>
+              </span>
+              <span class="history-time">6月2日</span>
+            </button>
+            <button class="history-link" type="button" disabled>
+              <span class="history-icon">法</span>
+              <span>
+                <span class="history-name">婚姻法司法解释三</span>
+                <span class="history-url">law.jinhua.gov.local/marriage</span>
+              </span>
+              <span class="history-time">5月18日</span>
+            </button>
+            <button class="history-link" type="button" disabled>
+              <span class="history-icon">证</span>
+              <span>
+                <span class="history-name">锦华市公证处</span>
+                <span class="history-url">notary.jinhua.gov.local</span>
+              </span>
+              <span class="history-time">5月18日</span>
+            </button>
+            <button class="history-link" type="button" data-history-href="p03-freelancer-social-security.html">
+              <span class="history-icon">社</span>
+              <span>
+                <span class="history-name">自由职业者社保缴纳指南</span>
+                <span class="history-url">hrss.jinhua.gov.local/flexible</span>
+              </span>
+              <span class="history-time">5月17日</span>
+            </button>
+          </div>
+          <div class="status-line" id="statusLine"></div>
+        </div>
+
+        <div class="result-panel" id="resultPanel" aria-live="polite">
+          <button class="result-item">
+            <div class="result-url">www.taoshan-life.cn/yellowpages</div>
+            <div class="result-title" id="resultTitle">桃山本地黄页</div>
+            <div class="result-desc" id="resultDesc">生活服务、交通、学校、医院与本地论坛入口。</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="directory">
+        <aside class="directory-side">
+          <h2 class="side-title">互联网黄页</h2>
+          <div class="side-links">
+            <button class="side-link active" data-category="daily">常用</button>
+            <button class="side-link" data-category="local">桃山本地</button>
+            <button class="side-link" data-category="archive">旧站归档</button>
+            <button class="side-link" data-category="life">生活服务</button>
+          </div>
+        </aside>
+
+        <section class="directory-main">
+          <div class="section-head">
+            <h2 class="section-title" id="categoryTitle">常用网站</h2>
+            <span id="categoryMeta">根据本机访问记录生成</span>
+          </div>
+          <div class="site-grid" id="siteGrid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const backBtn = document.getElementById('backBtn');
+    const webSearchInput = document.getElementById('webSearchInput');
+    const webSearchBtn = document.getElementById('webSearchBtn');
+    const luckyBtn = document.getElementById('luckyBtn');
+    const resultPanel = document.getElementById('resultPanel');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultDesc = document.getElementById('resultDesc');
+    const statusLine = document.getElementById('statusLine');
+    const sideLinks = document.querySelectorAll('[data-category]');
+    const categoryTitle = document.getElementById('categoryTitle');
+    const categoryMeta = document.getElementById('categoryMeta');
+    const siteGrid = document.getElementById('siteGrid');
+
+    const categories = {
+      daily: {
+        title: '常用网站',
+        meta: '根据本机访问记录生成',
+        sites: [
+          ['搜', '网页搜索', '搜索网页、图片与新闻'],
+          ['图', '图片', '本机常用图片检索'],
+          ['邮', '在线邮箱', '最近登录已过期'],
+          ['票', '车票查询', '出行订单与余票'],
+          ['博', '博客归档', '旧账号与文章镜像'],
+          ['坛', '本地论坛', '桃山生活讨论区'],
+          ['天', '天气', '南城与桃山天气'],
+          ['图', '地图', '路线与地点收藏']
+        ]
+      },
+      local: {
+        title: '桃山本地',
+        meta: '本地生活入口',
+        sites: [
+          ['黄', '桃山黄页', '电话、机构、便民信息'],
+          ['新', '桃山新闻', '本地新闻与公告'],
+          ['医', '区医院', '挂号与报告查询'],
+          ['校', '桃山二中', '校友录与旧公告'],
+          ['站', '南城东站', '车次与换乘'],
+          ['湖', '黎明湖', '景区公告与天气'],
+          ['房', '锦华苑', '物业通知与维修'],
+          ['问', '法律咨询', '本地律师与咨询']
+        ]
+      },
+      archive: {
+        title: '旧站归档',
+        meta: '从收藏夹和历史记录恢复',
+        sites: [
+          ['旧', '桃山信息港 2007', '备份镜像'],
+          ['博', '林晚旧博客', '部分页面已缓存'],
+          ['册', '校友录', '老账号入口'],
+          ['像', '照片馆', '低清压缩相册'],
+          ['声', '广播站回放', '音频格式过旧'],
+          ['留', '网友留言', '访客编号异常'],
+          ['盘', '镜像下载', '旧软件与备份'],
+          ['站', '站长信箱', '停止维护说明']
+        ]
+      },
+      life: {
+        title: '生活服务',
+        meta: '近期收藏与搜索建议',
+        sites: [
+          ['购', '购物', '订单、售后、退货'],
+          ['餐', '附近餐饮', '收藏的粉店与奶茶'],
+          ['快', '快递', '收件与退货单'],
+          ['账', '账单', '水电与日常支出'],
+          ['健', '体检报告', '家人体检提醒'],
+          ['修', '维修', '家电保修到期'],
+          ['法', '合同咨询', '法律条目收藏'],
+          ['日', '日历', '同步过的行程']
+        ]
+      }
+    };
+
+    const searchResults = {
+      '桃山': ['桃山本地黄页', '生活服务、交通、学校、医院与本地论坛入口。'],
+      '桃山黄页': ['桃山本地黄页', '电话、机构、便民信息与旧站入口。'],
+      '南城东站': ['南城东站车次查询', '近期访问过的出行页面。'],
+      '黎明湖': ['黎明湖景区公告', '本地新闻与景区公告索引。'],
+      '博客': ['林晚旧博客', '收藏夹中保存的旧账号入口。']
+    };
+
+    function renderCategory(id) {
+      const category = categories[id];
+      categoryTitle.textContent = category.title;
+      categoryMeta.textContent = category.meta;
+      siteGrid.innerHTML = category.sites.map((site) => `
+        <button class="site-card" type="button" data-title="${site[1]}">
+          <span class="site-icon">${site[0]}</span>
+          <b>${site[1]}</b>
+          <span>${site[2]}</span>
+        </button>
+      `).join('');
+      siteGrid.querySelectorAll('.site-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          statusLine.textContent = `${card.dataset.title} 暂时无法连接。`;
+        });
+      });
+    }
+
+    function runSearch() {
+      const keyword = webSearchInput.value.trim();
+      const result = searchResults[keyword];
+      if (!keyword) {
+        resultPanel.classList.remove('active');
+        statusLine.textContent = '请输入搜索词。';
+        return;
+      }
+      if (result) {
+        resultTitle.textContent = result[0];
+        resultDesc.textContent = result[1];
+        resultPanel.classList.add('active');
+        statusLine.textContent = '';
+        return;
+      }
+      resultPanel.classList.remove('active');
+      statusLine.textContent = `没有找到与“${keyword}”完全匹配的网页。`;
+    }
+
+    backBtn.addEventListener('click', () => {
+      window.location.href = 'p02-linwan-computer-hub.html';
+    });
+
+    webSearchBtn.addEventListener('click', runSearch);
+    luckyBtn.addEventListener('click', () => {
+      webSearchInput.value = '桃山黄页';
+      runSearch();
+    });
+
+    document.querySelectorAll('[data-history-href]').forEach((button) => {
+      button.addEventListener('click', () => {
+        window.open(button.dataset.historyHref, '_blank', 'noopener');
+      });
+    });
+
+    webSearchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') runSearch();
+    });
+
+    sideLinks.forEach((button) => {
+      button.addEventListener('click', () => {
+        sideLinks.forEach((item) => item.classList.remove('active'));
+        button.classList.add('active');
+        renderCategory(button.dataset.category);
+      });
+    });
+
+    resultPanel.addEventListener('click', () => {
+      statusLine.textContent = '网页内容尚未恢复。';
+    });
+
+    renderCategory('daily');
+  </script>
+</body>
+</html>

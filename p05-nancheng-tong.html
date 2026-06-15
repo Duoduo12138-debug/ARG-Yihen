@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P05-NANCHENG-TONG">
+  <meta name="trigger" content="P04 favorite forum link: 南城通">
+  <title>南城通 · 南城城市综合服务门户</title>
+  <style>
+    /* ============ RESET & BASE ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #2c2c2c;
+      background: #e8ecf1;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #1a5fb4; text-decoration: none; cursor: pointer; }
+    a:hover { color: #c00; text-decoration: underline; }
+    ul, ol { list-style: none; }
+    button, input { font-family: inherit; }
+    table { border-collapse: collapse; }
+
+    /* ============ BROWSER CHROME ============ */
+    .chrome {
+      background: #e9ebee;
+      border-bottom: 1px solid #c5c9ce;
+      user-select: none;
+    }
+    .tab-strip {
+      height: 34px;
+      display: flex;
+      align-items: flex-end;
+      padding: 4px 10px 0;
+      background: #dee1e6;
+    }
+    .tab {
+      width: min(260px, 72vw);
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      border-radius: 7px 7px 0 0;
+      background: #fafbfc;
+      border: 1px solid #c8ccd2;
+      border-bottom-color: #fafbfc;
+      color: #3c4043;
+      font-size: 12px;
+    }
+    .favicon {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, #1a5fb4, #3584e4);
+      flex-shrink: 0;
+    }
+    .toolbar {
+      min-height: 44px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px 8px;
+      background: #fafbfc;
+    }
+    .nav-buttons, .toolbar-tools { display: flex; gap: 4px; }
+    .circle-btn {
+      width: 28px; height: 28px;
+      border: 0;
+      border-radius: 50%;
+      color: #5f6368;
+      background: transparent;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+    .circle-btn:hover, .circle-btn:focus-visible {
+      background: #e8eaed;
+      outline: none;
+    }
+    .address-bar {
+      height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      border-radius: 16px;
+      background: #e9ebee;
+      padding: 0 13px;
+      color: #5f6368;
+      font-size: 12px;
+    }
+    .address-bar .lock-icon { flex-shrink: 0; font-size: 13px; }
+    .address-bar .url-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #3c4043;
+    }
+
+    /* ============ TOP BAR ============ */
+    .topbar {
+      background: #f7f8fa;
+      border-bottom: 1px solid #ddd;
+      font-size: 12px;
+      color: #666;
+    }
+    .topbar-inner {
+      width: min(1200px, calc(100vw - 24px));
+      margin: 0 auto;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 4px 0;
+    }
+    .topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .topbar-links a { color: #555; font-size: 12px; }
+    .topbar-links a:hover { color: #c00; }
+
+    /* ============ HEADER ============ */
+    .site-header {
+      background: linear-gradient(180deg, #fdfdfd 0%, #f6f7f9 100%);
+      border-bottom: 3px solid #1a4b8c;
+    }
+    .header-inner {
+      width: min(1200px, calc(100vw - 24px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 24px;
+      align-items: center;
+      padding: 18px 0 16px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .emblem {
+      width: 60px; height: 60px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #c41230, #e63946);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "SimSun", "STSong", serif;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(196,18,48,.25);
+    }
+    .site-title h1 {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 700;
+      color: #1a3d6e;
+      letter-spacing: 2px;
+      line-height: 1.15;
+    }
+    .site-title .subtitle {
+      margin-top: 3px;
+      font-size: 13px;
+      color: #777;
+      letter-spacing: 1px;
+    }
+
+    /* search */
+    .search-box {
+      display: grid;
+      grid-template-columns: 1fr 72px;
+      border: 2px solid #1a4b8c;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .search-box input {
+      border: 0;
+      padding: 10px 13px;
+      font-size: 14px;
+      outline: none;
+      color: #333;
+      background: #fff;
+    }
+    .search-box button {
+      border: 0;
+      border-left: 1px solid #1a4b8c;
+      background: #1a4b8c;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+    .search-box button:hover { background: #163d73; }
+
+    /* ============ NAVIGATION ============ */
+    .main-nav {
+      background: #1a3d6e;
+      border-bottom: 2px solid #c41230;
+    }
+    .nav-inner {
+      width: min(1200px, calc(100vw - 24px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .main-nav button {
+      min-height: 42px;
+      border: 0;
+      border-right: 1px solid rgba(255,255,255,.12);
+      padding: 0 6px;
+      color: #e8edf4;
+      background: transparent;
+      cursor: pointer;
+      font-size: 14px;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .main-nav button:last-child { border-right: 0; }
+    .main-nav button.active,
+    .main-nav button:hover {
+      color: #fff;
+      background: #1a5fb4;
+    }
+
+    /* ============ TICKER ============ */
+    .ticker-bar {
+      background: #fffdf7;
+      border-bottom: 1px solid #e0dbcd;
+    }
+    .ticker-inner {
+      width: min(1200px, calc(100vw - 24px));
+      margin: 0 auto;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+      font-size: 13px;
+      color: #5c5344;
+      padding: 4px 0;
+    }
+    .ticker-inner b {
+      color: #c41230;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-inner .ticker-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ============ MAIN LAYOUT: THREE COLUMNS ============ */
+    .main-inner {
+      width: min(1200px, calc(100vw - 24px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr) 260px;
+      gap: 10px;
+      padding: 10px 0 24px;
+    }
+
+    /* ============ PANEL (shared box style) ============ */
+    .g-box {
+      border: 1px solid #d5d8dd;
+      background: #fff;
+    }
+    .g-box + .g-box { margin-top: 10px; }
+
+    .g-box-title {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 12px;
+      background: #eef2f7;
+      border-bottom: 1px solid #d5d8dd;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a3d6e;
+    }
+    .g-box-title.red-stripe {
+      background: linear-gradient(90deg, #fff, #fff 8px, #eef2f7 8px);
+      border-left: 4px solid #c41230;
+      padding-left: 16px;
+    }
+    .g-box-title small {
+      font-weight: 400;
+      color: #999;
+      font-size: 12px;
+    }
+    .g-box-title small a { color: #1a5fb4; }
+
+    .g-box-body {
+      padding: 11px 12px;
+    }
+
+    /* dense list */
+    .dense-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dotted #e3e6ea;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #333;
+    }
+    .dense-list li:last-child { border-bottom: 0; }
+    .dense-list .date-tag {
+      color: #999;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dense-list li a { color: #333; }
+    .dense-list li a:hover { color: #c00; }
+
+    /* ============ LEFT SIDEBAR ============ */
+    .svc-menu li {
+      border-bottom: 1px solid #eee;
+      padding: 9px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #333;
+    }
+    .svc-menu li:last-child { border-bottom: 0; }
+    .svc-menu li:hover { background: #f5f7fa; }
+    .svc-menu li b {
+      display: block;
+      font-size: 14px;
+      color: #1a3d6e;
+      margin-bottom: 2px;
+    }
+    .svc-menu li span { color: #999; font-size: 12px; }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid #e0e3e7;
+      border-left: 1px solid #e0e3e7;
+    }
+    .q-grid span {
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      border-right: 1px solid #e0e3e7;
+      border-bottom: 1px solid #e0e3e7;
+      font-size: 12px;
+      color: #444;
+      text-align: center;
+      padding: 4px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .q-grid span:hover { background: #f0f4f8; color: #1a5fb4; }
+
+    /* mini info */
+    .info-rows { padding: 8px 12px; }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #e3e6ea;
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: 0; }
+
+    /* ============ MAIN CONTENT ============ */
+    .hero-banner {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .hero-visual {
+      min-height: 210px;
+      border: 1px solid #d5d8dd;
+      background: #eef2f7;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      object-fit: cover;
+    }
+    .hero-visual .hero-label {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 1;
+      padding: 3px 8px;
+      background: #c41230;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero-news {
+      border: 1px solid #d5d8dd;
+      background: #fff;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-news h2 {
+      font-size: 20px;
+      color: #1a3d6e;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .hero-news h2 a { color: #1a3d6e; }
+    .hero-news h2 a:hover { color: #c00; text-decoration: underline; }
+    .hero-news p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.75;
+    }
+
+    /* two-column in main area */
+    .col2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* data table */
+    .g-table {
+      width: 100%;
+      font-size: 12px;
+      color: #444;
+    }
+    .g-table th, .g-table td {
+      border: 1px solid #ddd;
+      padding: 7px 8px;
+      text-align: left;
+    }
+    .g-table th {
+      background: #f2f4f7;
+      color: #555;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .g-table .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-size: 11px;
+    }
+    .tag-green { background: #e8f5e9; color: #2e7d32; }
+    .tag-yellow { background: #fff8e1; color: #f57f17; }
+    .tag-gray { background: #f5f5f5; color: #888; }
+
+    .footnote {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border: 1px solid #e8e3d6;
+      background: #fffef9;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    /* ============ RIGHT SIDEBAR ============ */
+    .phone-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #e3e6ea;
+      font-size: 12px;
+    }
+    .phone-list li:last-child { border-bottom: 0; }
+    .phone-list li span:last-child {
+      color: #1a5fb4;
+      white-space: nowrap;
+      font-family: "Consolas", "Menlo", monospace;
+    }
+
+    .stat-table td { font-size: 13px; padding: 5px 8px; }
+    .stat-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: #1a3d6e;
+    }
+
+    /* ============ FOOTER ============ */
+    .site-footer {
+      margin-top: 10px;
+      border-top: 2px solid #1a4b8c;
+      background: #f4f5f7;
+      padding: 16px 12px 22px;
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+      line-height: 2;
+    }
+    .site-footer .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 8px; }
+    .site-footer .footer-links a { color: #555; }
+    .site-footer .icp { color: #aaa; font-size: 11px; }
+
+    /* ============ ANOMALY: RARE FLICKER ============ */
+    .glitch-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: none;
+      background: transparent;
+      opacity: 0;
+      transition: none;
+    }
+    .glitch-overlay.fire {
+      animation: glitchFlash .18s ease-out forwards;
+    }
+    @keyframes glitchFlash {
+      0% {
+        opacity: 1;
+        background:
+          repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 1px, transparent 1px 3px),
+          linear-gradient(0deg, rgba(200,20,40,.04), rgba(20,60,120,.04));
+      }
+      35% {
+        opacity: .75;
+        background:
+          repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 2px),
+          linear-gradient(0deg, rgba(200,20,40,.08), rgba(20,60,120,.06));
+      }
+      100% {
+        opacity: 0;
+        background: transparent;
+      }
+    }
+
+    /* date glitch — briefly swap the date text */
+    .date-glitch {
+      animation: dateSwap .2s step-end;
+    }
+    @keyframes dateSwap {
+      0%, 100% { visibility: visible; }
+      50% { visibility: hidden; }
+    }
+    .date-glitch::after {
+      content: "2025年5月19日";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      color: #a00;
+      font-weight: 700;
+      animation: dateShow .2s step-end;
+    }
+    @keyframes dateShow {
+      0%, 99% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1000px) {
+      .main-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner, .col2 {
+        grid-template-columns: 1fr;
+      }
+      .nav-inner {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .header-inner {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .toolbar { grid-template-columns: 1fr; }
+      .nav-buttons, .toolbar-tools { display: none; }
+      .main-nav button { font-size: 12px; padding: 0 4px; }
+      .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== BROWSER CHROME ========== -->
+  <header class="chrome" aria-label="浏览器窗口">
+    <div class="tab-strip">
+      <div class="tab">
+        <span class="favicon"></span>
+        <span>南城通 · 南城城市综合服务门户</span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="nav-buttons">
+        <button class="circle-btn" id="backBtn" aria-label="返回论坛" title="返回上一页">‹</button>
+        <button class="circle-btn" aria-label="前进">›</button>
+        <button class="circle-btn" aria-label="刷新" id="refreshBtn">↻</button>
+      </div>
+      <div class="address-bar">
+        <span class="lock-icon">🔒</span>
+        <span class="url-text">https://www.nanchengtong.local/index.html</span>
+      </div>
+      <div class="toolbar-tools">
+        <button class="circle-btn" aria-label="收藏">☆</button>
+        <button class="circle-btn" aria-label="菜单">⋮</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== TOP BAR ========== -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span id="todayDate">今天是：2025年6月2日　星期一　天气：多云转阵雨　22℃-28℃　空气质量：良</span>
+      <span class="topbar-links">
+        <a>设为首页</a>
+        <a>无障碍浏览</a>
+        <a>移动版</a>
+        <a>旧版入口</a>
+        <a>网站地图</a>
+        <a>English</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="emblem">南</div>
+        <div class="site-title">
+          <h1>南城通</h1>
+          <p class="subtitle">南城城市综合服务门户　·　政务公开 · 便民查询 · 文旅信息 · 公共资料</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <input id="siteSearchInput" type="text" placeholder="请输入关键词搜索">
+        <button id="siteSearchBtn">搜 索</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN NAVIGATION ========== -->
+  <nav class="main-nav">
+    <div class="nav-inner">
+      <button class="active">网站首页</button>
+      <button>走进南城</button>
+      <button>通知公告</button>
+      <button>政务服务</button>
+      <button>公共查询</button>
+      <button>交通出行</button>
+      <button>文旅生活</button>
+      <button>互动交流</button>
+    </div>
+  </nav>
+
+  <!-- ========== TICKER ========== -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <b>◆ 滚动公告</b>
+      <span class="ticker-text">南城东站北广场临停区晚高峰实行单向循环。　|　黎明湖风景区夜间照明检修，游客请按现场导引通行。　|　2025年度便民服务事项清单（第三批）已更新，涵盖12大类87项。　|　旧系统迁移期间，部分栏目仅提供只读查询，如需办理请前往综合服务大厅。　|　6月3日至6月5日黎明湖水域开展夏季安全巡查。</span>
+    </div>
+  </div>
+
+  <!-- ========== THREE-COLUMN LAYOUT ========== -->
+  <div class="main-inner">
+
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <aside>
+      <section class="g-box">
+        <div class="g-box-title red-stripe">办事服务</div>
+        <ul class="svc-menu">
+          <li><b>个人办事</b><span>户籍 · 社保 · 婚育 · 交通 · 证明开具</span></li>
+          <li><b>法人办事</b><span>设立变更 · 年报年检 · 税务 · 项目备案</span></li>
+          <li><b>公共查询</b><span>公告公示 · 机构名录 · 窗口指引 · 归档资料</span></li>
+          <li><b>文旅服务</b><span>景区导览 · 线路推荐 · 停车住宿 · 投诉咨询</span></li>
+          <li><b>司法服务</b><span>法律援助 · 人民调解 · 公证服务 · 司法鉴定机构名录</span></li>
+          <li><b>救助与安全</b><span>水域巡查 · 应急救援 · 夜间值班 · 安全提示</span></li>
+        </ul>
+      </section>
+
+      <section class="g-box">
+        <div class="g-box-title">快捷入口 <small>试运行</small></div>
+        <div class="q-grid">
+          <span>预约取号</span><span>进度查询</span><span>地图服务</span>
+          <span>公交换乘</span><span>停车余位</span><span>投诉建议</span>
+          <span>失物招领</span><span>值班安排</span><span>旧站归档</span>
+        </div>
+      </section>
+
+      <section class="g-box">
+        <div class="g-box-title">服务时间</div>
+        <div class="info-rows">
+          <div class="info-row"><span>综合服务大厅</span><span>09:00-17:00</span></div>
+          <div class="info-row"><span>文旅服务窗口</span><span>09:30-18:00</span></div>
+          <div class="info-row"><span>法律咨询窗口</span><span>周三/周五 09:00-16:30</span></div>
+          <div class="info-row"><span>司法鉴定接待</span><span>工作日 08:30-17:30</span></div>
+          <div class="info-row"><span>夜间值班电话</span><span>17:00-次日08:30</span></div>
+        </div>
+      </section>
+
+      <section class="g-box">
+        <div class="g-box-title">友情链接</div>
+        <div class="g-box-body" style="font-size:12px;line-height:2.2;">
+          <a>南城人民政府</a>　<a>南城公安局</a>　<a>南城司法局</a><br>
+          <a>南城交通运输局</a>　<a>南城文旅局</a>　<a>南城应急管理局</a><br>
+          <a>南城消防救援支队</a>　<a>黎明湖风景区管委会</a>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+      <!-- Hero: featured image + leading news -->
+      <div class="hero-banner">
+        <div class="hero-visual">
+          <img src="assets/Liming Lake/政务.png" alt="南城通平台公告">
+          <span class="hero-label">平台公告</span>
+        </div>
+        <div class="hero-news">
+          <h2><a>南城线上服务入口完成第二批栏目迁移</a></h2>
+          <p>为方便市民和游客查询办事、出行、文旅及公共服务信息，南城通将原分散栏目统一纳入综合服务入口。迁移期间部分旧链接只保留查询功能，如遇无法访问请以线下窗口公告为准。第三批迁移计划于6月中旬完成。</p>
+        </div>
+      </div>
+
+      <!-- Two columns: notices + public info -->
+      <div class="col2">
+        <section class="g-box">
+          <div class="g-box-title red-stripe">通知公告 <small><a>更多&gt;&gt;</a></small></div>
+          <div class="g-box-body">
+            <ul class="dense-list">
+              <li><a>关于南城城市服务平台栏目迁移（第二批）的通知</a><span class="date-tag">06-02</span></li>
+              <li><a>南城东站周边道路临停秩序调整说明</a><span class="date-tag">06-01</span></li>
+              <li><a>关于开展2025年夏季安全巡查工作的提示</a><span class="date-tag">05-30</span></li>
+              <li><a>黎明湖风景区夜间照明设施检修及游览安全公告</a><span class="date-tag">05-29</span></li>
+              <li><a>公共服务窗口2025年端午假期值班安排</a><span class="date-tag">05-28</span></li>
+              <li><a>南城各街道法律服务站6月排班表</a><span class="date-tag">05-27</span></li>
+              <li><a>关于南城东站地下停车场升级改造的公告</a><span class="date-tag">05-25</span></li>
+              <li><a>2025年"安全生产月"活动实施方案</a><span class="date-tag">05-24</span></li>
+              <li><a>黎明湖水域禁止夜间游泳的补充通告</a><span class="date-tag">05-23</span></li>
+              <li><a>南城公共水域安全巡查人员名单公示</a><span class="date-tag">05-20</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="g-box">
+          <div class="g-box-title red-stripe">公共信息 <small><a>公开目录&gt;&gt;</a></small></div>
+          <div class="g-box-body">
+            <ul class="dense-list">
+              <li><a>关于5月20日黎明湖溺水事件的情况通报</a><span class="date-tag">05-22</span></li>
+              <li><a>黎明湖风景区夜间游览及临水区域安全提示</a><span class="date-tag">05-21</span></li>
+              <li><a>南城司法鉴定服务机构名录（2025年更新）</a><span class="date-tag">05-20</span></li>
+              <li><a>城市救援力量联动值守信息（5月-6月）</a><span class="date-tag">05-18</span></li>
+              <li><a>公共水域安全巡查记录摘要（2025年第19-22周）</a><span class="date-tag">05-16</span></li>
+              <li><a>公共信息公开申请说明及办理流程</a><span class="date-tag">05-12</span></li>
+              <li><a>南城自然灾害救助应急预案（2025年修订）</a><span class="date-tag">05-08</span></li>
+              <li><a>南城综合服务大厅窗口调整方案公示</a><span class="date-tag">05-05</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Table section -->
+      <section class="g-box">
+        <div class="g-box-title">文旅与生活索引 <small>信息归集 · 部分栏目迁移中</small></div>
+        <div class="g-box-body" style="overflow-x:auto;">
+          <table class="g-table">
+            <thead>
+              <tr>
+                <th>栏目</th>
+                <th>条目</th>
+                <th>状态</th>
+                <th>更新时间</th>
+                <th>责任单位</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>景区资料</td>
+                <td>黎明湖、老街、美术馆、南城码头、南城植物园</td>
+                <td><span class="tag tag-green">可查询</span></td>
+                <td>06-02</td>
+                <td>文旅局</td>
+              </tr>
+              <tr>
+                <td>交通出行</td>
+                <td>东站换乘、夜间公交、临停区说明、长途客运</td>
+                <td><span class="tag tag-yellow">维护中</span></td>
+                <td>06-01</td>
+                <td>交通运输局</td>
+              </tr>
+              <tr>
+                <td>窗口服务</td>
+                <td>法律咨询、公证咨询、司法鉴定机构名录、人民调解</td>
+                <td><span class="tag tag-green">可查询</span></td>
+                <td>05-30</td>
+                <td>司法局</td>
+              </tr>
+              <tr>
+                <td>生活服务</td>
+                <td>酒店住宿、便民药店、失物招领、社区公告</td>
+                <td><span class="tag tag-gray">只读</span></td>
+                <td>05-28</td>
+                <td>综合办</td>
+              </tr>
+              <tr>
+                <td>应急管理</td>
+                <td>水域巡查排班、夜间救援电话、灾害预警、安全提示</td>
+                <td><span class="tag tag-green">可查询</span></td>
+                <td>05-26</td>
+                <td>应急管理局</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Footnote -->
+      <div class="footnote">
+        <strong>说明：</strong>本平台搜索框支持站内公开信息检索。部分栏目仍处于数据迁移期，导航项、快捷入口和表格索引仅作为信息展示，不代表可在线办理。如需办理具体业务，请前往南城综合服务大厅（地址：南城府前路38号）或拨打综合服务热线 0571-6601001 咨询。
+      </div>
+    </main>
+
+    <!-- ===== RIGHT SIDEBAR ===== -->
+    <aside>
+      <section class="g-box">
+        <div class="g-box-title red-stripe">便民电话</div>
+        <div class="g-box-body">
+          <ul class="phone-list">
+            <li><span>综合服务大厅</span><span>0571-6601001</span></li>
+            <li><span>南城东站咨询</span><span>0571-6601002</span></li>
+            <li><span>文旅服务窗口</span><span>0571-6601003</span></li>
+            <li><span>法律咨询预约</span><span>0571-6601004</span></li>
+            <li><span>停车与交通</span><span>0571-6601005</span></li>
+            <li><span>水域巡查值班</span><span>0571-6601006</span></li>
+            <li><span>应急救援指挥</span><span>0571-6601007</span></li>
+            <li><span>投诉与建议</span><span>0571-6601008</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="g-box">
+        <div class="g-box-title">在线访谈 <small><a>更多&gt;&gt;</a></small></div>
+        <div class="g-box-body">
+          <ul class="dense-list">
+            <li><a>城市公共水域安全管理工作答问</a><span class="date-tag">06-05 预告</span></li>
+            <li><a>游客夜间出行与景区导引说明</a><span class="date-tag">回放</span></li>
+            <li><a>公共信息公开申请常见问题解答</a><span class="date-tag">回放</span></li>
+            <li><a>司法鉴定服务便民措施解读</a><span class="date-tag">回放</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="g-box">
+        <div class="g-box-title red-stripe">办件统计</div>
+        <div class="g-box-body">
+          <table class="g-table stat-table">
+            <tbody>
+              <tr><th>今日受理</th><td>128</td></tr>
+              <tr><th>今日办结</th><td>113</td></tr>
+              <tr><th>咨询来电</th><td>74</td></tr>
+              <tr><th>公开申请</th><td>9</td></tr>
+              <tr><th>累计受理（本月）</th><td>2,847</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="g-box">
+        <div class="g-box-title">常用资料下载</div>
+        <div class="g-box-body">
+          <ul class="dense-list">
+            <li><a>公共信息公开申请表</a><span class="date-tag">PDF</span></li>
+            <li><a>南城公共服务窗口地址清单</a><span class="date-tag">XLS</span></li>
+            <li><a>景区夜间安全提示海报</a><span class="date-tag">JPG</span></li>
+            <li><a>法律咨询预约须知</a><span class="date-tag">DOC</span></li>
+            <li><a>南城公交线路及夜间班次</a><span class="date-tag">PDF</span></li>
+            <li><a>水域安全巡查制度摘要</a><span class="date-tag">PDF</span></li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a>关于我们</a><a>网站声明</a><a>联系方式</a><a>隐私保护</a><a>使用帮助</a><a>RSS订阅</a>
+    </div>
+    <div>主办单位：南城综合服务办公室　|　承办单位：南城信息中心　|　技术服务：南城大数据管理中心</div>
+    <div>地址：南城府前路38号南城综合服务大厅　|　邮编：310000　|　电话：0571-6601001</div>
+    <div class="icp">
+      南ICP备20250001号-1　|　网站标识码：NC20250001　|　南公网安备 33010002000123号
+    </div>
+    <div style="margin-top:6px;color:#bbb;">本页面为架空虚构内容，所有名称、事件、机构、电话号码与现实无关。</div>
+  </footer>
+
+  <!-- ========== GLITCH OVERLAY (invisible unless triggered) ========== -->
+  <div class="glitch-overlay" id="glitchOverlay"></div>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // ── back to forum ──
+    document.getElementById('backBtn').addEventListener('click', () => {
+      window.location.href = 'p04-jinhuayuan-property-forum.html#favorites';
+    });
+
+    // ── refresh ──
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      window.location.reload();
+    });
+
+    // ── site search ──
+    const siteSearchInput = document.getElementById('siteSearchInput');
+    const siteSearchBtn = document.getElementById('siteSearchBtn');
+
+    function runSiteSearch() {
+      const keyword = siteSearchInput.value.trim();
+      const searchableKeyword = keyword.replace(/\s+/g, '');
+      const knownKeywords = ['黎明湖', '溺水', '司法鉴定中心'];
+      if (knownKeywords.includes(searchableKeyword)) {
+        window.open('p05-search-results.html?q=' + encodeURIComponent(keyword), '_blank', 'noopener');
+        return;
+      }
+      const encoded = encodeURIComponent(keyword || '空白搜索');
+      window.open('p05-search-no-result.html?q=' + encoded, '_blank', 'noopener');
+    }
+
+    siteSearchBtn.addEventListener('click', runSiteSearch);
+    siteSearchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') runSiteSearch();
+    });
+
+    // ── subtle anomaly: rare glitch on load ──
+    (function anomaly() {
+      // ~10% chance per page load
+      if (Math.random() > 0.10) return;
+
+      const overlay = document.getElementById('glitchOverlay');
+      const dateEl = document.getElementById('todayDate');
+
+      // Trigger overlay flash
+      overlay.classList.add('fire');
+
+      // Briefly swap date text
+      if (dateEl) {
+        const originalHTML = dateEl.innerHTML;
+        dateEl.style.position = 'relative';
+        dateEl.classList.add('date-glitch');
+        setTimeout(() => {
+          dateEl.classList.remove('date-glitch');
+          dateEl.style.position = '';
+        }, 220);
+      }
+
+      // Remove overlay class after animation
+      setTimeout(() => {
+        overlay.classList.remove('fire');
+      }, 200);
+    })();
+  </script>
+
+</body>
+</html>

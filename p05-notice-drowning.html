@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P05-NOTICE-DROWNING">
+  <meta name="trigger" content="P05 南城通搜索关键词“溺水”后进入通知公告详情">
+  <title>南城通 - 关于5月20日湖区溺水事件的情况通报</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #1f2b35;
+      background: #eef3f6;
+    }
+
+    button { font-family: inherit; }
+
+    .chrome {
+      background: #f1f3f4;
+      border-bottom: 1px solid #d8dde3;
+    }
+
+    .tab-strip {
+      height: 36px;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 12px 0;
+    }
+
+    .tab {
+      width: min(360px, 76vw);
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 8px 8px 0 0;
+      background: #fff;
+      border: 1px solid #d9dde2;
+      border-bottom-color: #fff;
+      color: #3c4043;
+      font-size: 12px;
+    }
+
+    .favicon {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #0f72a8, #42a981);
+    }
+
+    .toolbar {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px 9px;
+      background: #fff;
+    }
+
+    .nav-buttons,
+    .toolbar-tools {
+      display: flex;
+      gap: 6px;
+    }
+
+    .circle-btn {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      color: #5f6368;
+      background: transparent;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .circle-btn:hover { background: #f0f2f4; }
+
+    .address-bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      border-radius: 18px;
+      background: #f1f3f4;
+      padding: 0 14px;
+      color: #5f6368;
+      font-size: 13px;
+    }
+
+    .address-bar span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .page {
+      min-height: calc(100vh - 84px);
+      background: linear-gradient(180deg, #f8fbfc 0, #eef4f7 270px, #e1e9ee 100%);
+    }
+
+    .masthead {
+      padding: 28px 0 24px;
+      color: #fff;
+      background:
+        linear-gradient(120deg, rgba(7,75,113,.94), rgba(42,135,119,.82)),
+        linear-gradient(160deg, #0b4e73, #3f8c70);
+    }
+
+    .inner {
+      width: min(1040px, calc(100vw - 28px));
+      margin: 0 auto;
+    }
+
+    .masthead h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .masthead p {
+      margin: 0;
+      color: rgba(255,255,255,.82);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .breadcrumb {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #61707c;
+      font-size: 13px;
+    }
+
+    .breadcrumb button {
+      border: 0;
+      padding: 0;
+      color: #0f668c;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 18px;
+      padding-bottom: 42px;
+    }
+
+    .panel {
+      border: 1px solid #d5dee5;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(46,70,86,.06);
+      overflow: hidden;
+    }
+
+    .article-head {
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid #e4ebf0;
+      text-align: center;
+    }
+
+    .article-head h2 {
+      margin: 0 0 14px;
+      color: #18364d;
+      font-size: 27px;
+      line-height: 1.28;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      color: #7a8792;
+      font-size: 13px;
+    }
+
+    .content {
+      padding: 24px;
+      line-height: 1.92;
+      color: #344655;
+      font-size: 15px;
+    }
+
+    .content h3 {
+      margin: 26px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #1b7f76;
+      color: #17364b;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    .content p { margin: 0 0 12px; }
+    .content ol,
+    .content ul {
+      margin: 8px 0 16px 22px;
+      padding: 0;
+    }
+    .content li { margin: 7px 0; }
+
+    .notice-line {
+      display: grid;
+      gap: 4px;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-left: 4px solid #0f72a8;
+      background: #f1f7fa;
+      color: #3e5363;
+      font-size: 13px;
+    }
+
+    .material-box {
+      margin: 14px 0 18px;
+      padding: 16px 18px;
+      border: 1px solid #cbdce7;
+      border-radius: 6px;
+      background: #f7fafc;
+    }
+
+    .material-box b {
+      color: #17364b;
+    }
+
+    .clue-keyword {
+      color: #7b4f00;
+      font-weight: 700;
+      background: #fff1bd;
+      border-radius: 3px;
+      padding: 0 3px;
+    }
+
+    .subtle-clue {
+      border-left-color: #8a6d2f;
+      background: #fbf8ef;
+      color: #554a35;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 18px 0;
+      background: #e3ebf0;
+    }
+
+    .signature {
+      margin-top: 22px;
+      text-align: right;
+      color: #344655;
+    }
+
+    .copy-to {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e3ebf0;
+      color: #71808b;
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    .side {
+      padding: 15px;
+    }
+
+    .side h3 {
+      margin: 0 0 12px;
+      color: #18364d;
+      font-size: 16px;
+    }
+
+    .side-list {
+      display: grid;
+      gap: 10px;
+      color: #52616d;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .side-card {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e3ebf0;
+    }
+
+    .side-card .side-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #18364d;
+      font-size: 14px;
+    }
+
+    .back-home {
+      margin-top: 18px;
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 14px;
+      color: #fff;
+      background: #0f668c;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .toolbar,
+      .layout { grid-template-columns: 1fr; }
+      .nav-buttons,
+      .toolbar-tools { display: none; }
+      .content { padding: 18px; }
+      .article-head { padding: 20px 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="chrome" aria-label="浏览器窗口">
+    <div class="tab-strip">
+      <div class="tab"><span class="favicon"></span><span>南城通 - 通知公告</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="nav-buttons">
+        <button class="circle-btn" id="backBtn" aria-label="返回搜索结果">‹</button>
+        <button class="circle-btn" aria-label="前进">›</button>
+        <button class="circle-btn" aria-label="刷新">↻</button>
+      </div>
+      <div class="address-bar">
+        <span>锁</span>
+        <span>https://www.nanchengtong.local/notice/20250522-liminghu.html</span>
+      </div>
+      <div class="toolbar-tools">
+        <button class="circle-btn" aria-label="收藏">☆</button>
+        <button class="circle-btn" aria-label="菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="masthead">
+      <div class="inner">
+        <h1>通知公告</h1>
+        <p>南城通 &gt; 政务公开 &gt; 通知公告</p>
+      </div>
+    </section>
+
+    <div class="inner breadcrumb">
+      <button id="homeCrumb">南城通首页</button>
+      <span>/</span>
+      <button id="searchCrumb">搜索结果</button>
+      <span>/</span>
+      <span>情况通报</span>
+    </div>
+
+    <div class="inner layout">
+      <article class="panel">
+        <div class="article-head">
+          <h2>关于5月20日湖区溺水事件的情况通报</h2>
+          <div class="meta">
+            <span>发布单位：南城市黎明湖风景区管理处</span>
+            <span>发布时间：2025-05-22</span>
+            <span>信息来源：吴桥区应急管理局</span>
+            <span>浏览次数：4,203</span>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="notice-line">
+            <span>检索关键词：溺水</span>
+            <span>栏目：通知公告 / 应急管理 / 景区安全</span>
+          </div>
+
+          <p>2025年5月20日深夜，黎明湖湖域发生一起溺水事件，造成一名游客死亡。现将有关情况通报如下：</p>
+
+          <h3>一、事件经过</h3>
+          <p>5月20日23时20分许，一名女性游客在湖西北侧黎塘旧径步道附近不慎落入湖中。23时26分，景区南门岗亭接到报警电话。景区值班人员于23时29分抵达事发区域，同步拨打120急救电话及110报警电话。</p>
+          <p>因事发水域位于湖心西北侧深水区，加之夜间现场照明不足，水下搜救工作难度较大。5月21日0时07分，救援人员将落水者打捞上岸。经现场及送医抢救无效，于0时34分确认死亡。</p>
+
+          <h3>二、善后处置</h3>
+          <p>事发后，景区管理处第一时间启动应急预案，配合公安机关对现场进行封控和勘查。吴桥区公安分局已于当晚对事件展开调查。</p>
+          <p>死者遗体已移交吴桥区人民医院<strong>司法鉴定中心</strong>，相关鉴定工作正在依法依规进行中。景区管理处已安排专人与死者家属对接善后事宜。</p>
+
+          <h3>三、事发区域情况</h3>
+          <p>经核实，事发地点位于湖西北侧黎塘旧径步道中段。该路段紧邻湖心西北深水区，沿岸地形为自然土坡，近期连续降雨导致坡面泥土松软，表层有青苔及湿滑植被覆盖。</p>
+          <p>该路段目前未安装物理防护栏杆，亦未纳入景区夜间照明工程覆盖范围。事发时段该区域无人工照明，现场能见度较低。</p>
+
+          <h3>四、整改措施</h3>
+          <p>针对本次事件暴露的安全隐患，景区管理处即日起采取以下措施：</p>
+          <ol>
+            <li>临时关闭黎塘旧径步道全段，恢复开放时间另行公告。</li>
+            <li>在事发路段及周边临水区域加装临时隔离护栏及警示灯带。</li>
+            <li>将黎塘旧径步道纳入景区三期照明改造工程。</li>
+            <li>对全景区临水步道反光标线、警示标牌进行全面排查和更换。</li>
+            <li>夜间22:00后加派安保人员对全湖临水步道进行定时巡查。</li>
+          </ol>
+
+          <h3>五、补充材料核验</h3>
+          <p>目前，事件具体原因仍在公安机关调查中。在公安机关作出正式结论前，请社会各界及媒体不传播未经核实的信息。</p>
+          <div class="material-box">
+            <p><b>电子资料提交回执：</b>家属及相关人员已补充提交死者生前部分电子资料，包含个人<span class="clue-keyword">旧博客账号</span>恢复记录、公开留言索引及社交平台截图等内容。</p>
+            <p><b>核验状态：</b><span class="clue-keyword">旧博客账号</span>相关材料已登记，待司法鉴定中心与公安机关联合核验。</p>
+          </div>
+          <div class="notice-line subtle-clue">
+            <span>材料来源摘要：家属陈述、现场记录、电子资料提交回执</span>
+            <span>备注：<span class="clue-keyword">旧博客账号</span>恢复记录仅作为调查辅助材料，不在本页面公开展示。</span>
+          </div>
+          <p>如有相关情况需要反映，请联系：</p>
+          <ul>
+            <li>景区管理处值班电话：0512-XXXX-3190</li>
+            <li>吴桥区公安分局刑事侦查大队：0512-XXXX-7110</li>
+          </ul>
+          <p>对逝者表示沉痛哀悼，对家属表示深切慰问。</p>
+
+          <div class="divider"></div>
+          <div class="signature">
+            <div>南城市黎明湖风景区管理处</div>
+            <div>2025年5月22日</div>
+          </div>
+          <div class="copy-to">抄送：南城市文化和旅游局、吴桥区文化体育和旅游局、吴桥区应急管理局、吴桥区公安分局</div>
+
+          <button class="back-home" id="homeBtn">返回南城通首页</button>
+        </div>
+      </article>
+
+      <aside class="panel side">
+        <h3>公告信息</h3>
+        <div class="side-list">
+          <span>类型：通知公告</span>
+          <span>发布时间：2025-05-22</span>
+          <span>发布单位：黎明湖风景区管理处</span>
+          <span>来源：吴桥区应急管理局</span>
+          <span>检索方式：关键词搜索</span>
+        </div>
+        <div class="side-card side-list">
+          <span class="side-label">可继续检索关键词</span>
+          <span>司法鉴定中心</span>
+        </div>
+        <div class="side-card side-list">
+          <span class="side-label">线索摘记</span>
+          <span>黎塘旧径步道夜间照明不足</span>
+          <span>死者资料移交司法鉴定中心</span>
+          <span>补充材料包含<span class="clue-keyword">旧博客账号</span>恢复记录</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    function goHome() {
+      window.location.href = 'p05-nancheng-tong.html';
+    }
+
+    function goSearch() {
+      window.location.href = 'p05-search-results.html?q=%E6%BA%BA%E6%B0%B4';
+    }
+
+    document.getElementById('backBtn').addEventListener('click', goSearch);
+    document.getElementById('homeBtn').addEventListener('click', goHome);
+    document.getElementById('homeCrumb').addEventListener('click', goHome);
+    document.getElementById('searchCrumb').addEventListener('click', goSearch);
+  </script>
+</body>
+</html>

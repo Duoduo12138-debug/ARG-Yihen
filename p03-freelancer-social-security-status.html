@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P03-FREELANCER-SOCIAL-SECURITY-STATUS">
+  <title>参保状态查询</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #26333f;
+      background: #eef3f6;
+    }
+
+    .topbar {
+      background: #f7fafc;
+      border-bottom: 1px solid #d5dee6;
+      color: #5a6875;
+      font-size: 13px;
+    }
+
+    .topbar-inner,
+    .header-inner,
+    .main {
+      width: min(980px, calc(100vw - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header {
+      background: linear-gradient(120deg, #19598a, #2875a9);
+      color: #fff;
+    }
+
+    .header-inner {
+      height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .header p {
+      margin: 7px 0 0;
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+    }
+
+    .main {
+      padding: 26px 0 46px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #d8e0e7;
+      box-shadow: 0 8px 22px rgba(43, 61, 75, .06);
+    }
+
+    .card-head {
+      padding: 22px 26px 18px;
+      border-bottom: 1px solid #e0e6eb;
+    }
+
+    .card-head h2 {
+      margin: 0 0 8px;
+      color: #172b3a;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .card-head span {
+      color: #70808d;
+      font-size: 13px;
+    }
+
+    .result {
+      margin: 24px 26px 28px;
+      border: 1px solid #d9e1e7;
+      background: #f8fafc;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      border-bottom: 1px solid #d9e1e7;
+      font-size: 14px;
+    }
+
+    .row:last-child {
+      border-bottom: 0;
+    }
+
+    .row b,
+    .row span {
+      padding: 13px 15px;
+      line-height: 1.65;
+    }
+
+    .row b {
+      color: #40515f;
+      background: #edf2f6;
+      font-weight: 600;
+    }
+
+    .warning {
+      color: #8a3d3d;
+      font-weight: 600;
+    }
+
+    .actions {
+      padding: 0 26px 26px;
+    }
+
+    button {
+      border: 1px solid #b8c3cc;
+      border-radius: 3px;
+      padding: 8px 12px;
+      color: #35414c;
+      background: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    @media (max-width: 700px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>锦华市人民政府门户网站</span>
+      <button id="backBtn" type="button">返回指南</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <h1>锦华市人力资源和社会保障局</h1>
+      <p>个人参保状态查询</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <article class="card">
+      <header class="card-head">
+        <h2>参保状态查询结果</h2>
+        <span>查询时间：系统当前时间 / 数据来源：社会保险业务经办系统</span>
+      </header>
+
+      <section class="result" aria-label="参保状态结果">
+        <div class="row">
+          <b>查询者</b>
+          <span>林晚</span>
+        </div>
+        <div class="row">
+          <b>证件校验</b>
+          <span>已通过</span>
+        </div>
+        <div class="row">
+          <b>当前状态</b>
+          <span class="warning">已有另一份保单，暂不可参保</span>
+        </div>
+        <div class="row">
+          <b>处理建议</b>
+          <span>请确认原参保关系状态，或联系经办机构核验。</span>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="backGuideBtn" type="button">返回办事指南</button>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function backToGuide() {
+      window.location.href = 'p03-freelancer-social-security.html';
+    }
+
+    document.getElementById('backBtn').addEventListener('click', backToGuide);
+    document.getElementById('backGuideBtn').addEventListener('click', backToGuide);
+  </script>
+</body>
+</html>

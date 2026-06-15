@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P05-SEARCH-NO-RESULT">
+  <meta name="trigger" content="P05 南城通搜索非固定关键词">
+  <title>南城通 - 没有这个结果</title>
+  <style>
+    * { box-sizing: border-box; }
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #1f2b35;
+      background: #eef3f6;
+    }
+    button { font-family: inherit; }
+    .chrome { background: #f1f3f4; border-bottom: 1px solid #d8dde3; }
+    .tab-strip { height: 36px; display: flex; align-items: flex-end; padding: 6px 12px 0; }
+    .tab {
+      width: min(250px, 70vw);
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 8px 8px 0 0;
+      background: #fff;
+      border: 1px solid #d9dde2;
+      border-bottom-color: #fff;
+      color: #3c4043;
+      font-size: 12px;
+    }
+    .favicon { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #0f72a8, #42a981); }
+    .toolbar {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px 9px;
+      background: #fff;
+    }
+    .nav-buttons,
+    .toolbar-tools { display: flex; gap: 6px; }
+    .circle-btn {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      color: #5f6368;
+      background: transparent;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .circle-btn:hover { background: #f0f2f4; }
+    .address-bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      border-radius: 18px;
+      background: #f1f3f4;
+      padding: 0 14px;
+      color: #5f6368;
+      font-size: 13px;
+    }
+    .address-bar span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .page {
+      min-height: calc(100vh - 84px);
+      display: grid;
+      place-items: center;
+      padding: 28px 14px;
+      background:
+        linear-gradient(180deg, #f8fbfc 0, #eef4f7 260px, #e1e9ee 100%);
+    }
+    .card {
+      width: min(620px, 100%);
+      border: 1px solid #d5dee5;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 12px 34px rgba(46,70,86,.09);
+      padding: 30px;
+      text-align: center;
+    }
+    .mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 16px;
+      color: #0f668c;
+      background: #e6f3f7;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 12px;
+      color: #18364d;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      color: #61707c;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+    .keyword {
+      display: inline-block;
+      margin-top: 12px;
+      border-radius: 6px;
+      padding: 6px 9px;
+      color: #344655;
+      background: #f1f5f7;
+      font-size: 13px;
+    }
+    .actions {
+      margin-top: 22px;
+    }
+    .home-btn {
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 18px;
+      color: #fff;
+      background: #0f668c;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    @media (max-width: 620px) {
+      .toolbar { grid-template-columns: 1fr; }
+      .nav-buttons,
+      .toolbar-tools { display: none; }
+      .card { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="chrome" aria-label="浏览器窗口">
+    <div class="tab-strip">
+      <div class="tab"><span class="favicon"></span><span>南城通 - 没有这个结果</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="nav-buttons">
+        <button class="circle-btn" id="backBtn" aria-label="返回南城通">‹</button>
+        <button class="circle-btn" aria-label="前进">›</button>
+        <button class="circle-btn" aria-label="刷新">↻</button>
+      </div>
+      <div class="address-bar">
+        <span>锁</span>
+        <span>https://www.nanchengtong.local/search/no-result</span>
+      </div>
+      <div class="toolbar-tools">
+        <button class="circle-btn" aria-label="收藏">☆</button>
+        <button class="circle-btn" aria-label="菜单">⋮</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <div class="mark">?</div>
+      <h1>没有这个结果</h1>
+      <p>南城通当前只返回已建立的固定词条。请检查关键词是否完整，或返回首页重新搜索。</p>
+      <div class="keyword" id="keywordBox">搜索词：未识别</div>
+      <div class="actions">
+        <button class="home-btn" id="homeBtn">返回首页</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goHome() {
+      window.location.href = 'p05-nancheng-tong.html';
+    }
+
+    const params = new URLSearchParams(location.search);
+    const keyword = params.get('q') || '未输入';
+    document.getElementById('keywordBox').textContent = `搜索词：${keyword}`;
+    document.getElementById('backBtn').addEventListener('click', goHome);
+    document.getElementById('homeBtn').addEventListener('click', goHome);
+  </script>
+</body>
+</html>

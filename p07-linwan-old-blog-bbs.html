@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1060">
+  <meta name="page-id" content="P07">
+  <meta name="description" content="林晚旧博客归档镜像。">
+  <title>晚点再说 - 旧日志归档</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #b7c3d0;
+      color: #222;
+      font-family: "SimSun", "NSimSun", "宋体", serif;
+      font-size: 12px;
+    }
+
+    body {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.26) 0 1px, transparent 1px 4px),
+        linear-gradient(180deg, #9eb4c8 0%, #d7dde2 46%, #adb6bf 100%);
+    }
+
+    a {
+      color: #003399;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    a:visited {
+      color: #660099;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .browser {
+      width: min(1280px, calc(100vw - 32px));
+      margin: 16px auto 30px;
+      border: 1px solid #233b5f;
+      background: #efefdf;
+      box-shadow: 7px 7px 0 rgba(36, 40, 45, .28);
+    }
+
+    .ie-title {
+      height: 23px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      color: #fff;
+      background: linear-gradient(90deg, #1f3b75, #497db6);
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    .window-buttons {
+      display: flex;
+      gap: 3px;
+    }
+
+    .win-btn {
+      width: 16px;
+      height: 14px;
+      line-height: 12px;
+      text-align: center;
+      color: #111;
+      background: #d9e7ff;
+      border: 1px solid #fff;
+      box-shadow: inset -1px -1px 0 #4b6384;
+      font-family: Arial, sans-serif;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      background: #d6d6d6;
+      border-bottom: 1px solid #777;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    .tool-btn {
+      padding: 2px 7px;
+      border: 1px solid #888;
+      background: #eee;
+      box-shadow: inset 1px 1px 0 #fff;
+      color: #222;
+    }
+
+    .address {
+      flex: 1;
+      padding: 2px 5px;
+      border: 1px inset #aaa;
+      background: #fff;
+      color: #333;
+    }
+
+    .site-head {
+      padding: 18px 20px 16px;
+      border-bottom: 3px double #6f7f90;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.62), rgba(255,255,255,.18)),
+        repeating-linear-gradient(45deg, #e8eadb 0 10px, #d9dfcf 10px 20px);
+    }
+
+    .site-title {
+      margin: 0;
+      color: #223755;
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      text-shadow: 1px 1px 0 #fff;
+    }
+
+    .site-subtitle {
+      margin-top: 7px;
+      color: #555;
+    }
+
+    .guide-card {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border: 2px solid #9a3a1c;
+      background: #fff7c7;
+      color: #3e2a00;
+      line-height: 1.85;
+    }
+
+    .guide-card b {
+      color: #9a1f12;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      min-height: 650px;
+    }
+
+    .sidebar {
+      border-right: 1px solid #9a9a88;
+      background: #e8e8d5;
+      padding: 10px;
+    }
+
+    .box {
+      margin-bottom: 10px;
+      border: 1px solid #8d9884;
+      background: #f8f8ed;
+    }
+
+    .box-title {
+      padding: 4px 7px;
+      border-bottom: 1px solid #8d9884;
+      background: #ccd5bc;
+      color: #233;
+      font-weight: bold;
+    }
+
+    .box-body {
+      padding: 8px;
+      line-height: 1.7;
+    }
+
+    .profile-name {
+      margin: 0 0 5px;
+      font-weight: bold;
+      color: #243958;
+    }
+
+    .counter {
+      margin-top: 8px;
+      padding: 4px;
+      background: #111;
+      color: #85ff8a;
+      font-family: "Courier New", monospace;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .plain-btn {
+      height: 22px;
+      padding: 1px 8px;
+      border: 1px solid #777;
+      background: #eee;
+      box-shadow: inset 1px 1px 0 #fff;
+      color: #222;
+      cursor: pointer;
+    }
+
+    .wechat-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 120;
+      width: 292px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid rgba(42, 68, 92, .45);
+      border-radius: 6px;
+      background: rgba(246, 249, 250, .96);
+      color: #1d2c35;
+      box-shadow: 0 12px 34px rgba(0,0,0,.28);
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .wechat-toast.active {
+      display: flex;
+      animation: wechatToastIn .28s ease-out;
+    }
+
+    .wechat-toast-avatar {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(145deg, #85acd8, #4f6d95);
+      font: 700 14px/1 "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    .wechat-toast-text {
+      min-width: 0;
+      display: grid;
+      gap: 3px;
+    }
+
+    .wechat-toast-text b {
+      font-size: 13px;
+    }
+
+    .wechat-toast-text span {
+      color: #53636f;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wechat-panel {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 121;
+      width: min(1120px, calc(100vw - 48px));
+      height: min(720px, calc(100vh - 56px));
+      display: none;
+      grid-template-rows: 54px 1fr;
+      border: 1px solid rgba(20, 32, 43, .48);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f5f5f5;
+      box-shadow: 0 18px 44px rgba(0,0,0,.34);
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    .wechat-panel.active {
+      display: grid;
+      animation: wechatPanelIn .22s ease-out;
+    }
+
+    .wechat-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      border-bottom: 1px solid #d8dde2;
+      background: #edf1f3;
+    }
+
+    .wechat-traffic {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .wechat-traffic.red { background: #ff5b55; }
+    .wechat-traffic.yellow { background: #ffbd2f; }
+    .wechat-traffic.green { background: #28c941; }
+
+    .wechat-window-title {
+      margin-left: 10px;
+      color: #25313c;
+      font-size: 15px;
+    }
+
+    .wechat-panel-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 64px 320px minmax(0, 1fr);
+    }
+
+    .wechat-panel-close {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: #777;
+      cursor: pointer;
+      font: 18px/1 Arial, sans-serif;
+    }
+
+    .wechat-panel-rail {
+      padding: 24px 0;
+      display: grid;
+      grid-auto-rows: 44px;
+      justify-items: center;
+      gap: 16px;
+      background: #2c3035;
+    }
+
+    .wechat-panel-rail .rail-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #91aeb8, #58737d);
+    }
+
+    .wechat-panel-rail .rail-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: #666e76;
+    }
+
+    .wechat-panel-sessions {
+      min-height: 0;
+      overflow: hidden;
+      background: #e9e5e2;
+      border-right: 1px solid #d5d0cd;
+    }
+
+    .wechat-panel-search {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      border-bottom: 1px solid #d5d0cd;
+    }
+
+    .wechat-panel-search span {
+      width: 100%;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 5px;
+      background: #ddd9d7;
+      color: #8b8783;
+      font-size: 14px;
+    }
+
+    .wechat-panel-session {
+      min-height: 82px;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border-bottom: 1px solid #d8d3d0;
+      color: #24303a;
+    }
+
+    .wechat-panel-session.active {
+      background: #d3cfcc;
+    }
+
+    .wechat-panel-avatar {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      color: #fff;
+      background: linear-gradient(145deg, #85acd8, #4f6d95);
+      font: 700 18px/1 "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    .wechat-panel-session-text {
+      min-width: 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .wechat-panel-session-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .wechat-panel-session-top b {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wechat-panel-session-top time {
+      flex: 0 0 auto;
+      color: #8b8783;
+      font-size: 12px;
+    }
+
+    .wechat-panel-session-preview {
+      color: #8b8783;
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wechat-panel-chat {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 76px 1fr 112px;
+      background: #f5f5f5;
+    }
+
+    .wechat-panel-chat-head {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 24px;
+      border-bottom: 1px solid #e4e4e4;
+    }
+
+    .wechat-panel-chat-head b {
+      color: #1d2730;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .wechat-panel-chat-head span {
+      margin-top: 8px;
+      color: #87919a;
+      font-size: 13px;
+    }
+
+    .wechat-panel-messages {
+      min-height: 0;
+      overflow-y: auto;
+      padding: 24px 24px 18px;
+      background: #f5f5f5;
+    }
+
+    .wechat-panel-row {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: bbsWechatMessageIn .22s ease forwards;
+    }
+
+    .wechat-panel-row.me {
+      flex-direction: row-reverse;
+    }
+
+    .wechat-panel-bubble {
+      max-width: 78%;
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: #fff;
+      color: #202a33;
+      font-size: 13px;
+      line-height: 1.55;
+      box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    }
+
+    .wechat-panel-row.me .wechat-panel-avatar {
+      background: linear-gradient(145deg, #98b5be, #566f79);
+    }
+
+    .wechat-panel-row.me .wechat-panel-bubble {
+      background: #95ec69;
+    }
+
+    .wechat-panel-typing {
+      display: none;
+      margin: 0 0 12px 56px;
+      color: #9a9a9a;
+      font-size: 12px;
+    }
+
+    .wechat-panel-typing.active {
+      display: block;
+    }
+
+    .wechat-file-wrap {
+      display: grid;
+      gap: 0;
+    }
+
+    .wechat-file-card {
+      display: block;
+      width: 270px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #fff;
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 1px 1px rgba(0,0,0,.05);
+    }
+
+    .wechat-file-card[href] {
+      cursor: pointer;
+    }
+
+    .wechat-file-card[href]:hover .wechat-file-name {
+      color: #0a56a0;
+      text-decoration: underline;
+    }
+
+    .wechat-file-main {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .wechat-file-icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 4px;
+      background: #d9534f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .wechat-file-name {
+      color: #222;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .wechat-file-meta {
+      margin-top: 3px;
+      color: #888;
+      font-size: 12px;
+    }
+
+    .wechat-file-foot {
+      padding: 6px 12px;
+      border-top: 1px solid #eee;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .wechat-panel-input {
+      padding: 12px 22px;
+      border-top: 1px solid #dedede;
+      background: #f5f5f5;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .wechat-panel-compose {
+      height: 46px;
+      margin-top: 8px;
+      border: 1px solid #ececec;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    @keyframes wechatToastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes wechatPanelIn {
+      from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    @keyframes bbsWechatMessageIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag-list button {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      color: #003399;
+      text-align: left;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .main {
+      background: #f3f3e7;
+      padding: 12px 14px 20px;
+    }
+
+    .crumb {
+      margin-bottom: 9px;
+      padding: 5px 7px;
+      border: 1px solid #c4c4ad;
+      background: #fafaf0;
+      color: #666;
+    }
+
+    .panel {
+      border: 1px solid #8d9884;
+      background: #fffef4;
+    }
+
+    .panel-head {
+      padding: 5px 8px;
+      border-bottom: 1px solid #8d9884;
+      background: #d2d8c5;
+      color: #2b3d2f;
+      font-weight: bold;
+    }
+
+    .panel-body {
+      padding: 14px 16px;
+      min-height: 520px;
+    }
+
+    .home-list {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 2;
+    }
+
+    .home-section {
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dotted #aaa;
+      line-height: 1.9;
+    }
+
+    .home-section h2 {
+      margin: 0 0 8px;
+      color: #1d3150;
+      font-size: 16px;
+    }
+
+    .home-posts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      line-height: 2;
+    }
+
+    .home-posts li {
+      padding: 5px 0;
+      border-bottom: 1px dotted #b7b79b;
+    }
+
+    .pager {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dotted #aaa;
+      color: #666;
+    }
+
+    .pager a,
+    .pager span {
+      padding: 2px 6px;
+      border: 1px solid #b7b79b;
+      background: #fffff8;
+    }
+
+    .pager span {
+      color: #222;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .broken-post {
+      color: #777;
+    }
+
+    .broken-post b {
+      color: #555;
+      font-weight: normal;
+    }
+
+    .broken-label {
+      color: #9a3a1c;
+    }
+
+    .article h2 {
+      margin: 0 0 8px;
+      color: #1d3150;
+      font-size: 20px;
+      line-height: 1.45;
+    }
+
+    .meta {
+      color: #777;
+      line-height: 1.7;
+    }
+
+    .article {
+      max-width: 720px;
+      margin: 0 auto;
+      border: 1px solid #c2c2aa;
+      background: #fffff8;
+    }
+
+    .article-head {
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid #c2c2ab;
+      background: #fffff8;
+    }
+
+    .article-body {
+      padding: 18px 20px;
+      color: #222;
+      font-size: 14px;
+      line-height: 2.05;
+      min-height: 390px;
+    }
+
+    .article-body p {
+      margin: 0 0 14px;
+    }
+
+    .article-body.typewriter-body {
+      min-height: 520px;
+    }
+
+    .typewriter-line {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .typewriter-line::after {
+      content: "_";
+      display: inline-block;
+      margin-left: 2px;
+      color: #111;
+      animation: caretBlink .7s steps(1, end) infinite;
+    }
+
+    .typewriter-line.done::after {
+      content: "";
+      animation: none;
+    }
+
+    .push-line {
+      color: #111;
+      font-weight: bold;
+      letter-spacing: 0;
+    }
+
+    .browser.typing-shake {
+      animation: typingShake .1s steps(2, end) infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 48% { opacity: 1; }
+      49%, 100% { opacity: 0; }
+    }
+
+    @keyframes typingShake {
+      0%, 100% { transform: translate(0, 0); }
+      28% { transform: translate(-1px, 1px); }
+      62% { transform: translate(1px, -1px); }
+    }
+
+    .post-actions {
+      padding: 0 20px 18px;
+      background: #fffff8;
+    }
+
+    .post-photo {
+      display: block;
+      margin: 8px 0 14px;
+      border: 1px solid #b8b89c;
+      background: #eee;
+      padding: 5px;
+      box-shadow: 1px 1px 0 rgba(0,0,0,.16);
+    }
+
+    .post-photo img {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+    }
+
+    .bbs-home-btn {
+      height: 24px;
+      padding: 2px 10px;
+      border: 1px solid #777;
+      background: #eee;
+      box-shadow: inset 1px 1px 0 #fff;
+      color: #003399;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .meta-reveal {
+      margin: 22px 0 0;
+      padding-top: 14px;
+      border-top: 1px dotted #9a3a1c;
+      min-height: 32px;
+    }
+
+    .meta-reveal-line {
+      display: none;
+      margin: 0 0 8px;
+      color: #111;
+      opacity: 0;
+      transform: translateY(5px);
+      filter: blur(1px);
+    }
+
+    .meta-reveal-line.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+      animation: revealLine .24s steps(2, end) both;
+    }
+
+    .meta-reveal.active {
+      animation: oldPageTwitch .18s steps(2, end) 5;
+    }
+
+    @keyframes oldPageTwitch {
+      0%, 100% { transform: translate(0, 0); }
+      35% { transform: translate(-2px, 1px); }
+      70% { transform: translate(2px, -1px); }
+    }
+
+    @keyframes revealLine {
+      0% { opacity: 0; transform: translateY(6px); filter: blur(2px); }
+      55% { opacity: .38; transform: translateY(-2px); filter: blur(.6px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .browser.obituary-glitch {
+      animation: obituaryFlicker .12s steps(2, end) 12;
+      filter: grayscale(.82) contrast(1.35) brightness(.82);
+    }
+
+    .browser.obituary-persistent {
+      animation: obituarySoftShake .16s steps(2, end) infinite;
+      filter: grayscale(.88) contrast(1.45) brightness(.76);
+    }
+
+    .browser.obituary-glitch::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .34;
+      background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px),
+        linear-gradient(90deg, rgba(45,70,92,.2), transparent 45%, rgba(120,0,0,.12));
+      mix-blend-mode: multiply;
+      animation: obituaryScan .18s steps(2, end) 8;
+    }
+
+    .browser.obituary-persistent::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .68;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,0,0,.12) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(30,60,255,.08) 0 1px, transparent 1px 6px),
+        radial-gradient(circle at 50% 48%, rgba(60,0,0,.28), transparent 42%);
+      mix-blend-mode: multiply;
+      animation: obituaryScan .22s steps(2, end) infinite;
+    }
+
+    @keyframes obituaryFlicker {
+      0%, 100% { transform: translate(0, 0); }
+      18% { transform: translate(7px, -3px); }
+      34% { transform: translate(-9px, 2px); }
+      52% { transform: translate(3px, 5px); }
+      70% { transform: translate(-4px, -4px); }
+    }
+
+    @keyframes obituarySoftShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1px, 1px); }
+      50% { transform: translate(1px, 0); }
+      75% { transform: translate(0, -1px); }
+    }
+
+    @keyframes obituaryScan {
+      0%, 100% { opacity: .08; transform: translateX(0); }
+      50% { opacity: .42; transform: translateX(-8px); }
+    }
+
+    .reply-box {
+      border-top: 1px solid #c2c2ab;
+      background: #f6f6ea;
+    }
+
+    .reply {
+      padding: 8px 12px;
+      line-height: 1.75;
+    }
+
+    .muted {
+      color: #777;
+    }
+
+    .empty {
+      padding: 18px;
+      color: #666;
+      line-height: 1.8;
+      border: 1px solid #c2c2aa;
+      background: #fffff8;
+    }
+
+    body.after-death-page {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(85, 8, 18, .42), transparent 34%),
+        radial-gradient(circle at 50% 64%, rgba(110, 0, 0, .38), transparent 28%),
+        linear-gradient(180deg, #141417 0%, #0b0c0f 54%, #18181b 100%);
+      color: #d7d7dd;
+      overflow-x: hidden;
+    }
+
+    body.after-death-page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: .18;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 1px, transparent 1px 5px),
+        linear-gradient(90deg, rgba(255,0,0,.12), transparent 24%, rgba(30,70,255,.08) 54%, transparent);
+      mix-blend-mode: screen;
+      animation: archiveStatic 1.1s steps(2, end) infinite;
+    }
+
+    body.after-death-page::after {
+      content: "\665A\70B9\518D\8BF4\A\65E7\65E5\5FD7\A\8BF7\4E0D\8981\56DE\5934";
+      white-space: pre;
+      position: fixed;
+      top: 0;
+      left: 46%;
+      z-index: 41;
+      color: #ff3b38;
+      font: bold 11px/1 "Courier New", monospace;
+      text-shadow: 0 0 5px #ff1d1d;
+      opacity: .78;
+      pointer-events: none;
+      transform: translateY(-2px);
+      animation: archiveDrip .7s steps(2, end) infinite;
+    }
+
+    body.after-death-page .browser {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      border: 0;
+      background: #111214;
+      box-shadow: none;
+    }
+
+    body.after-death-page .ie-title {
+      position: relative;
+      height: 48px;
+      justify-content: center;
+      border-bottom: 1px solid rgba(190, 17, 26, .55);
+      background:
+        linear-gradient(90deg, #111217, #19101b 48%, #121217),
+        linear-gradient(180deg, rgba(255,45,45,.16), transparent);
+      color: transparent;
+      box-shadow: 0 10px 28px rgba(120, 0, 14, .28);
+    }
+
+    body.after-death-page .ie-title::before {
+      content: "\665A\70B9\518D\8BF4\20-\20\65E7\65E5\5FD7\5F52\6863\955C\50CF\20\20\540C\6B65\65F6\95F4\FF1A2025-05-19 02:31";
+      color: #d8d8de;
+      font: bold 16px/1.2 "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+      text-shadow: 1px 0 #ff3030, -1px 0 #1e4cff, 0 0 10px rgba(255,0,0,.45);
+    }
+
+    body.after-death-page .ie-title::after {
+      content: "返回首页";
+      position: absolute;
+      right: 74px;
+      top: 8px;
+      padding: 9px 22px;
+      border-radius: 5px;
+      color: #1b1515;
+      background: #ff4640;
+      box-shadow: 0 0 16px rgba(255,42,42,.35);
+      font: bold 14px "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    body.after-death-page .ie-title > span,
+    body.after-death-page .toolbar,
+    body.after-death-page .sidebar,
+    body.after-death-page .crumb,
+    body.after-death-page .panel-head {
+      display: none;
+    }
+
+    body.after-death-page .site-head {
+      width: min(980px, calc(100vw - 80px));
+      height: 118px;
+      margin: 0 auto;
+      padding: 28px 0 0;
+      border: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.04), transparent 30%),
+        linear-gradient(90deg, transparent, rgba(72, 0, 26, .28), transparent);
+    }
+
+    body.after-death-page .site-head::before {
+      content: "\665A\70B9\518D\8BF4";
+      display: inline-block;
+      min-width: 142px;
+      margin-left: 0;
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: #bfc5ca;
+      background: #050506;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 0 12px rgba(255,255,255,.12);
+      font: bold 20px "Microsoft YaHei", Arial, sans-serif;
+      filter: grayscale(1) contrast(1.4);
+      opacity: .68;
+    }
+
+    body.after-death-page .site-head::after {
+      content: "\5DF2\6536\5F55\65E5\5FD7\20:\20--------   : --------   : --------   : --------";
+      display: block;
+      margin: 26px auto 0;
+      padding: 10px 18px;
+      border: 1px solid rgba(61, 116, 170, .7);
+      color: #ff403c;
+      background: #090a0e;
+      font: bold 16px "Courier New", monospace;
+      letter-spacing: 4px;
+      text-shadow: 0 0 8px rgba(255,40,40,.58);
+    }
+
+    body.after-death-page .site-title,
+    body.after-death-page .site-subtitle {
+      display: none;
+    }
+
+    body.after-death-page .layout {
+      display: block;
+      min-height: calc(100vh - 48px);
+    }
+
+    body.after-death-page .main {
+      width: min(1060px, calc(100vw - 96px));
+      margin: 0 auto;
+      padding: 0 0 80px;
+      background: transparent;
+    }
+
+    body.after-death-page .panel {
+      border: 0;
+      background: transparent;
+    }
+
+    body.after-death-page .panel-body {
+      min-height: 680px;
+      padding: 0;
+    }
+
+    body.after-death-page .article {
+      max-width: 930px;
+      margin: 0 auto 38px;
+      border: 0;
+      border-radius: 10px;
+      background: #08060d;
+      box-shadow:
+        0 0 0 1px rgba(255, 34, 48, .18),
+        0 0 38px rgba(172, 9, 24, .44),
+        0 0 105px rgba(117, 0, 12, .42);
+      overflow: hidden;
+      animation: coldPageShift 4.8s steps(2, end) infinite;
+    }
+
+    body.after-death-page .article-head {
+      padding: 34px 44px 16px;
+      border: 0;
+      background: #09070f;
+    }
+
+    body.after-death-page .article h2 {
+      margin: 0;
+      padding: 12px 18px;
+      border-radius: 4px;
+      color: #d31318;
+      background: #3566a5;
+      font: bold 22px/1.35 "SimSun", serif;
+      text-align: center;
+      text-shadow: 1px 0 #0f55ff, -1px 0 #ff3030;
+    }
+
+    body.after-death-page .article h2::before,
+    body.after-death-page .article h2::after {
+      content: "↓↓↓-";
+      color: #d31318;
+    }
+
+    body.after-death-page .meta {
+      margin-top: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      color: #2c8f23;
+      text-align: center;
+      font: bold 14px/1.6 "Courier New", monospace;
+      text-shadow: 0 0 8px rgba(32,255,36,.22);
+    }
+
+    body.after-death-page .article-body {
+      min-height: 520px;
+      padding: 18px 44px 42px;
+      color: #ececf4;
+      background:
+        radial-gradient(circle at 45% 52%, rgba(255,255,255,.06), transparent 36%),
+        #08060d;
+      font-size: 15px;
+      line-height: 2.05;
+      text-shadow: 1px 0 rgba(74,110,255,.65), -1px 0 rgba(255,37,42,.45), 0 0 8px rgba(255,255,255,.12);
+      overflow-wrap: anywhere;
+    }
+
+    body.after-death-page .article-body p {
+      margin-bottom: 12px;
+    }
+
+    body.after-death-page .typewriter-line:nth-child(5n) {
+      color: #7dd35d;
+      transform: translateX(-4px);
+    }
+
+    body.after-death-page .typewriter-line:nth-child(7n) {
+      color: #cfd7ff;
+      transform: translateX(5px);
+    }
+
+    body.after-death-page .push-line {
+      color: #fff;
+      text-shadow: 0 0 10px #fff, 2px 0 #ff2626, -2px 0 #285cff;
+    }
+
+    body.after-death-page .meta-reveal {
+      border-top: 1px solid rgba(255, 42, 42, .38);
+    }
+
+    body.after-death-page .meta-reveal-line.visible {
+      color: #ffeded;
+      font-size: 18px;
+      text-shadow: 0 0 10px #ff2727, 2px 0 #ff2727, -2px 0 #285cff;
+    }
+
+    body.after-death-page .post-actions {
+      padding: 0 44px 32px;
+      background: #08060d;
+    }
+
+    body.after-death-page .bbs-home-btn {
+      width: 100%;
+      height: 44px;
+      border: 1px solid rgba(105, 150, 198, .8);
+      border-radius: 4px;
+      color: #ff3636;
+      background: #101114;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), 0 0 14px rgba(255,0,0,.2);
+      font: bold 16px "SimSun", serif;
+      text-decoration: none;
+    }
+
+    body.after-death-page .reply-box {
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: #0a0a0d;
+    }
+
+    body.after-death-page .reply {
+      color: #777;
+      text-align: center;
+    }
+
+    @keyframes archiveStatic {
+      0%, 100% { opacity: .12; transform: translateX(0); }
+      48% { opacity: .22; transform: translateX(-2px); }
+      50% { opacity: .16; transform: translateX(3px); }
+    }
+
+    @keyframes archiveDrip {
+      0%, 100% { opacity: .62; transform: translate(0, -2px); }
+      50% { opacity: .9; transform: translate(-3px, 1px); }
+    }
+
+    @keyframes coldPageShift {
+      0%, 94%, 100% { transform: translate(0, 0); filter: none; }
+      95% { transform: translate(2px, -1px); filter: brightness(.86) contrast(1.25); }
+      97% { transform: translate(-2px, 1px); filter: brightness(1.08) contrast(1.4); }
+    }
+
+    body.after-death-page .browser {
+      width: min(1280px, calc(100vw - 32px));
+      min-height: auto;
+      margin: 16px auto 30px;
+      border: 1px solid #4e1016;
+      background: #0c0d0f;
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, .42), 0 0 46px rgba(126, 0, 12, .34);
+    }
+
+    body.after-death-page .ie-title {
+      height: 23px;
+      justify-content: space-between;
+      border-bottom: 1px solid #4e1016;
+      color: #e6e1e1;
+      background: linear-gradient(90deg, #0b0d12, #411018 48%, #111217);
+      box-shadow: inset 0 -1px 0 rgba(255, 50, 50, .22);
+    }
+
+    body.after-death-page .ie-title::before,
+    body.after-death-page .ie-title::after,
+    body.after-death-page .site-head::before,
+    body.after-death-page .site-head::after {
+      content: none;
+      display: none;
+    }
+
+    body.after-death-page .ie-title > span {
+      display: inline;
+    }
+
+    body.after-death-page .window-buttons {
+      display: flex;
+    }
+
+    body.after-death-page .win-btn {
+      color: #ffb5b5;
+      background: #191a20;
+      border-color: #611920;
+      box-shadow: inset -1px -1px 0 #050506;
+    }
+
+    body.after-death-page .toolbar {
+      display: flex;
+      background: #17181d;
+      border-bottom: 1px solid #4e1016;
+      filter: saturate(.7) contrast(1.18);
+    }
+
+    body.after-death-page .tool-btn,
+    body.after-death-page .address {
+      color: #d2c7c7;
+      border-color: #4f2529;
+      background: #0a0b0e;
+      box-shadow: inset 1px 1px 0 rgba(255,255,255,.06);
+    }
+
+    body.after-death-page .address {
+      color: #ff6a67;
+      text-shadow: 1px 0 #233cff, -1px 0 #ff2525;
+    }
+
+    body.after-death-page .site-head {
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 18px 20px 16px;
+      border-bottom: 3px double #4e1016;
+      background:
+        linear-gradient(90deg, rgba(255, 38, 44, .12), rgba(25, 28, 36, .62)),
+        repeating-linear-gradient(45deg, #111217 0 10px, #19151a 10px 20px);
+    }
+
+    body.after-death-page .site-title,
+    body.after-death-page .site-subtitle {
+      display: block;
+    }
+
+    body.after-death-page .site-title {
+      color: #e8e8ec;
+      text-shadow: 2px 0 #d71920, -2px 0 #214dff, 0 0 16px rgba(255,0,0,.38);
+      filter: contrast(1.18);
+    }
+
+    body.after-death-page .site-subtitle {
+      color: #a66d71;
+    }
+
+    body.after-death-page .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      min-height: 650px;
+    }
+
+    body.after-death-page .sidebar {
+      display: block;
+      border-right: 1px solid #4e1016;
+      background: #111217;
+      box-shadow: inset -12px 0 22px rgba(90,0,12,.18);
+    }
+
+    body.after-death-page .box {
+      border-color: #4e1016;
+      background: #090a0d;
+    }
+
+    body.after-death-page .box-title {
+      border-bottom-color: #4e1016;
+      color: #f0d0d0;
+      background: #241016;
+      text-shadow: 1px 0 #ff2020, -1px 0 #244cff;
+    }
+
+    body.after-death-page .box-body {
+      color: #9d8f92;
+    }
+
+    body.after-death-page .profile-name,
+    body.after-death-page a {
+      color: #ff5a58;
+      text-shadow: 1px 0 #234cff;
+    }
+
+    body.after-death-page a:visited {
+      color: #b35aff;
+    }
+
+    body.after-death-page .counter {
+      color: #ff3b38;
+      background: #030304;
+      text-shadow: 0 0 10px rgba(255, 38, 38, .65);
+    }
+
+    body.after-death-page .main {
+      width: auto;
+      margin: 0;
+      padding: 12px 14px 20px;
+      background:
+        radial-gradient(circle at 55% 35%, rgba(120,0,16,.18), transparent 42%),
+        #0f1013;
+    }
+
+    body.after-death-page .crumb,
+    body.after-death-page .panel-head {
+      display: block;
+      border-color: #4e1016;
+      color: #b6a6a8;
+      background: #090a0d;
+    }
+
+    body.after-death-page .panel {
+      border: 1px solid #4e1016;
+      background: #0a0b0e;
+      box-shadow: 0 0 28px rgba(120,0,14,.22);
+    }
+
+    body.after-death-page .panel-body {
+      min-height: 520px;
+      padding: 14px 16px;
+    }
+
+    body.after-death-page .article {
+      max-width: 760px;
+      margin: 0 auto;
+      border: 1px solid #5d1219;
+      border-radius: 0;
+      background: #09080c;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.03), 0 0 44px rgba(119,0,14,.38);
+      animation: coldPageShift 4.8s steps(2, end) infinite;
+    }
+
+    body.after-death-page .article-head {
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid #5d1219;
+      background: #0c0a10;
+    }
+
+    body.after-death-page .article h2 {
+      margin: 0 0 8px;
+      padding: 0;
+      border-radius: 0;
+      color: #f1eded;
+      background: transparent;
+      font: bold 20px/1.45 "SimSun", "NSimSun", serif;
+      text-align: left;
+      text-shadow: 2px 0 #df1f24, -2px 0 #285cff, 0 0 14px rgba(255,0,0,.32);
+    }
+
+    body.after-death-page .article h2::before {
+      content: "\25A0\25A1 ";
+      color: #ff3b38;
+    }
+
+    body.after-death-page .article h2::after {
+      content: " \25A1\25A0";
+      color: #285cff;
+    }
+
+    body.after-death-page .meta {
+      margin-top: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+      color: #7ba36f;
+      text-align: left;
+      font: 12px/1.7 "SimSun", "NSimSun", serif;
+      text-shadow: 1px 0 rgba(255,0,0,.55);
+    }
+
+    body.after-death-page .article-body {
+      min-height: 520px;
+      padding: 18px 20px;
+      background:
+        linear-gradient(90deg, rgba(255,0,0,.04), transparent 12%, rgba(36,76,255,.04) 88%, transparent),
+        #09080c;
+    }
+
+    body.after-death-page .post-actions {
+      padding: 0 20px 18px;
+      background: #09080c;
+    }
+
+    body.after-death-page .reply-box {
+      background: #0d0d10;
+      border-top: 1px solid #5d1219;
+    }
+
+    html.after-death-root,
+    html.after-death-root body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 58% 18%, rgba(105, 0, 18, .36), transparent 34%),
+        radial-gradient(circle at 42% 78%, rgba(24, 48, 120, .2), transparent 32%),
+        linear-gradient(180deg, #090a0d 0%, #08080b 46%, #0b080a 100%) fixed !important;
+    }
+
+    html.after-death-root body {
+      color: #d9d9df;
+    }
+
+    body.after-death-page {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 58% 18%, rgba(105, 0, 18, .36), transparent 34%),
+        radial-gradient(circle at 42% 78%, rgba(24, 48, 120, .2), transparent 32%),
+        linear-gradient(180deg, #090a0d 0%, #08080b 46%, #0b080a 100%) fixed !important;
+    }
+
+    body.after-death-page .browser {
+      min-height: calc(100vh - 32px);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.018), transparent 160px),
+        #0c0d0f;
+    }
+
+    body.after-death-page .layout {
+      align-items: stretch;
+      background: #0f1013;
+    }
+
+    body.after-death-page .sidebar,
+    body.after-death-page .main,
+    body.after-death-page .panel,
+    body.after-death-page .panel-body {
+      min-height: inherit;
+    }
+
+    body.after-death-page .panel-body {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 6px),
+        radial-gradient(circle at 50% 36%, rgba(120,0,16,.18), transparent 46%),
+        #0a0b0e;
+    }
+
+    body.after-death-page .article {
+      background: #07070a;
+    }
+
+    body.after-death-page .article-body {
+      color: #f1f1f8;
+      background:
+        linear-gradient(90deg, rgba(255,0,0,.055), transparent 15%, rgba(36,76,255,.045) 88%, transparent),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 7px),
+        #07070a;
+      font-weight: 600;
+    }
+
+    body.after-death-page .typewriter-line.noise-wall {
+      color: #fff;
+      font-size: 17px;
+      line-height: 1.9;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-shadow: 1px 0 #2658ff, -1px 0 #ff2c2c, 0 0 12px rgba(255,255,255,.22);
+    }
+
+    @media (max-width: 900px) {
+      html,
+      body {
+        min-width: 1060px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="browser">
+    <div class="ie-title">
+      <span>Microsoft Internet Explorer - 晚点再说 - 旧日志归档</span>
+      <span class="window-buttons" aria-hidden="true">
+        <span class="win-btn">_</span>
+        <span class="win-btn">□</span>
+        <span class="win-btn">×</span>
+      </span>
+    </div>
+
+    <div class="toolbar">
+      <span class="tool-btn">后退</span>
+      <span class="tool-btn">前进</span>
+      <span class="tool-btn">停止</span>
+      <span class="tool-btn">刷新</span>
+      <span class="address" id="addressBar">http://archive.local/wanwan/blog/index.php?uid=1106</span>
+    </div>
+
+    <header class="site-head">
+      <h1 class="site-title">晚点再说</h1>
+      <div class="site-subtitle">林晚的旧日志归档 - 账号找回镜像 - 最后同步 2025-05-18 23:59</div>
+    </header>
+
+    <section class="layout">
+      <aside class="sidebar">
+        <div class="box">
+          <div class="box-title">用户资料</div>
+          <div class="box-body">
+            <p class="profile-name">晚晚不晚</p>
+            <p>UID：1106</p>
+            <p>注册：2011-09-14</p>
+            <p>日志：23 篇</p>
+            <p>草稿：0 篇</p>
+            <p>仅自己可见：1 篇</p>
+            <div class="counter">0000519</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">日志归档</div>
+          <div class="box-body">
+            <p><a>2025年</a> (5)</p>
+            <p><a>2024年</a> (2)</p>
+            <p><a>2023年</a> (2)</p>
+            <p><a>2022年</a> (1)</p>
+            <p><a>2021年</a> (3)</p>
+            <p><a>2020年</a> (3)</p>
+            <p><a>2019年</a> (4)</p>
+            <p><a>2018年</a> (2)</p>
+            <p><a>2017年</a> (1)</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="main">
+        <div class="crumb" id="crumb">当前位置：旧日志归档</div>
+        <section class="panel">
+          <div class="panel-head" id="panelHead">首页</div>
+          <div class="panel-body" id="panelBody"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <div class="wechat-toast" id="wechatToast" role="button" tabindex="0" aria-label="微信新消息">
+    <div class="wechat-toast-avatar">宇</div>
+    <div class="wechat-toast-text">
+      <b>微信新消息</b>
+      <span id="wechatToastPreview">宇 发来一条消息</span>
+    </div>
+  </div>
+
+  <section class="wechat-panel" id="wechatPanel" aria-label="微信消息">
+    <div class="wechat-panel-head">
+      <span class="wechat-traffic red"></span>
+      <span class="wechat-traffic yellow"></span>
+      <span class="wechat-traffic green"></span>
+      <span class="wechat-window-title">微信</span>
+      <button class="wechat-panel-close" id="wechatPanelClose" type="button" aria-label="关闭微信消息">×</button>
+    </div>
+    <div class="wechat-panel-body">
+      <aside class="wechat-panel-rail" aria-hidden="true">
+        <span class="rail-avatar"></span>
+        <span class="rail-dot"></span>
+        <span class="rail-dot"></span>
+        <span class="rail-dot"></span>
+      </aside>
+      <nav class="wechat-panel-sessions" id="wechatPanelSessions" aria-label="微信会话列表">
+        <div class="wechat-panel-search"><span>搜索</span></div>
+      </nav>
+      <section class="wechat-panel-chat">
+        <div class="wechat-panel-chat-head">
+          <b id="wechatPanelSender">宇</b>
+          <span id="wechatPanelTime">刚刚</span>
+        </div>
+        <div class="wechat-panel-messages" id="wechatPanelMessages"></div>
+        <div class="wechat-panel-input">
+          <span>表情　截图　文件</span>
+          <div class="wechat-panel-compose"></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <script src="assets/bbs-wechat-alert.js"></script>
+  <script>
+    const posts = [
+      {
+        id: 'wedding-2017',
+        title: '我们结婚啦',
+        date: '2017-09-14 22:18',
+        status: '公开',
+        preview: '九月的天比想象中要热。',
+        body: [
+          '<span class="post-photo"><img src="assets/album/photo-01-certificate.png" alt="领证照片"></span>',
+          '九月的天比想象中要热。',
+          '早上出门化妆，化妆师说我手一直抖，问我是冷还是紧张。九月——当然是紧张。从试婚纱那天起就开始紧张了，脑子里反复演练各种灾难：下雨，忘词，被裙摆绊倒在红毯上。',
+          '结果什么都没发生。全程顺利得不太真实。',
+          '唯一的小意外是明远念誓词念到一半卡住了，大概两三秒。他事后说是太阳晃了眼，但我站在他对面。',
+          '我看见他眼眶红了。',
+          '认识他五年，他很少当着别人的面这样。所以这两三秒我大概要记很久很久。',
+          '从大学到现在，异地过两年，每晚视频到凌晨，也吵过很难看的架。他有次坐了七个小时火车来看我，我把到站时间记错了，他在出站口站了快两小时。后来下起了雨，他也没走。',
+          '回去之后他感冒了整整一个礼拜。',
+          '我一直道歉。他说，你下次记对就行了。',
+          '他总是这样的。我忘了什么，搞砸了什么，记错了什么，他永远是那句——<b>没事，下次注意。</b>',
+          '签字的时候工作人员让我核对对方信息，我盯着纸上"张明远"三个字愣了好几秒。这个人从今天起在法律意义上是我的丈夫了。',
+          '丈夫。',
+          '现在打出这两个字还是觉得不太真实。',
+          '婚礼很小，来的都是走得近的人。我妈哭了两回，送我出门一次，敬茶一次。后来她拉着我的手，小声讲——',
+          '"明远踏实，妈放心。"',
+          '嗯。',
+          '我也放心。',
+          '今天一整天脑子里满满当当的，现在终于安静下来了。就想上来记几句话。',
+          '谢谢看到这里的你们。',
+          '也谢谢张明远。谢谢你让"以后"这两个字，听起来是安心的。',
+          '晚安。'
+        ],
+        replies: [
+          { name: '旧站访客', text: '新婚快乐！' }
+        ]
+      },
+      {
+        id: 'anniversary-2018',
+        title: '结婚一年啦（卡着去年的时间发的嘿嘿）',
+        date: '2018-09-14 22:18',
+        status: '公开',
+        preview: '故意等到22:18再按发布。',
+        body: [
+          '故意等到22:18再按发布。去年这个时间我刚写完那篇结婚的帖子，今天要对齐，仪式感这种事我很执着的。',
+          '—',
+          '早上还没睁眼就被拽起来了。',
+          '张明远把我外套塞过来说走，来不及了。我说来不及什么啊今天周末。他说你别问了穿鞋。',
+          '半梦半醒被塞进车里，开了四十分钟到一个我没来过的早市。',
+          '特别大，特别吵，到处是那种铺在地上的摊子。卖活鱼的大叔往我们这边甩了一塑料袋水，张明远反应贼快一把把我捞过去，自己半条裤腿湿了，然后骂了一句——接着带我继续逛。',
+          '他给我买了一袋子刚出炉的蛋烘糕。我说一袋也太多了吧，他说你先吃到第三个再说多。',
+          '确实好吃到我吃了五个。',
+          '回来的路上后座全是菜，车里一股香菜味。他开着窗，我把脚翘到副驾上，困得迷迷糊糊又睡着了。',
+          '醒的时候车已经停在楼下了，他不在驾驶座。',
+          '过了一会儿他拉开我这边的门，手里举着一杯热豆浆，说你在车上睡太久了胃会不舒服先喝点东西。',
+          '—',
+          '晚上他做了饭。',
+          '厨艺很一般各位，但他很认真。围裙系得像要上手术台，手机支架怼在灶台旁边开着教学视频，一步一步跟。',
+          '糖醋排骨做咸了。',
+          '我吃了两盘。',
+          '他问真的好吃吗。我说真的好吃。他说你表情管理很差你知道吗，咸了就说咸了。',
+          '我说没有，是感动的咸。',
+          '他笑了好一会儿。',
+          '—',
+          '晚上洗完澡他忽然从柜子里翻出一个盒子递给我。',
+          '我说什么啊。',
+          '他说你拆嘛。',
+          '是一条手链。不是什么贵的牌子，但上面刻了日期，去年的9月14。',
+          '他说本来想刻点字，但刻字按字数收费，他算了一下觉得不划算，就只刻了日期。',
+          '我笑到坐地上。',
+          '这个人——浪漫可以有但绝不能亏钱，非常张明远。',
+          '—',
+          '写到这里忽然想起去年的帖子最后一句——"谢谢你让以后听起来是安心的。"',
+          '一年过去了。',
+          '不只是安心了。',
+          '是早市那袋蛋烘糕，是车窗外吹进来的风，是咸了的糖醋排骨，是刻字按字数收费所以只刻了日期。',
+          '<b>是每一天都在往里面填东西的那种踏实。</b>',
+          '明年再来这里报到。',
+          '晚安！'
+        ],
+        replies: []
+      },
+      {
+        id: 'daily-2019-kitchen',
+        title: '睡不着就写写流水账',
+        date: '2019-11-02 23:55',
+        status: '公开',
+        preview: '今天没什么特别的。就是很普通的周六。',
+        body: [
+          '今天没什么特别的。就是很普通的周六。但不知道为什么很想记下来。',
+          '—',
+          '下午心血来潮想做葱花饼。',
+          '翻出面粉才发现只剩小半袋了。但够了。揉面的时候明远路过厨房，靠在门框上看了一会儿，说你手法越来越专业了。',
+          '我说那当然。',
+          '他说你脸上有面粉。',
+          '我说哪里。',
+          '他没说话走过来。我以为他要帮我擦。结果他又蹭了一坨上去。',
+          '追着他打了半个厨房。面粉搞得到处都是。',
+          '后来两个人一起趴在地上擦地砖。他擦三块我擦三块。擦完他往后一躺直接躺地上了说好凉好舒服。我说你起来地上脏。他说你也躺。',
+          '然后两个人就并排躺在厨房地上看天花板。',
+          '瓷砖真的挺凉的。但背上贴着地面的那种凉很舒服。他把手伸过来牵我。两只手都是面粉。黏黏的。',
+          '他说我们的厨房真好。',
+          '我说哪里好了。这么小。',
+          '他说有你在就好。',
+          '……写出来好肉麻。但当时真的觉得心脏被什么东西轻轻撞了一下。',
+          '—',
+          '饼做好了。煎得还挺成功的。他吃了六个。六个。',
+          '吃完说明天还想吃。我说你把我当什么。他说当老婆。我说老婆就是给你无限做饼的吗。',
+          '他想了两秒说对。',
+          '踹了他一脚。',
+          '—',
+          '晚上煮了粥。',
+          '之前总掌握不好火候，不是糊了就是太稀。后来发现秘诀就是小火，真的就是小火就行了。调到最小然后不要管它，过半小时自己就好了。',
+          '明远喝了两碗。他喝粥的样子有点像小动物，嘴巴小口小口的，怕烫。',
+          '我问他好不好喝。他点头。嘴巴还在动。说不出话。',
+          '人在认真吃东西的时候真的很可爱。',
+          '—',
+          '刚才洗完澡出来他已经躺下了。窗帘没拉严，漏了一条月光进来。',
+          '刚好照在他脸上。',
+          '我没开灯，就站在床边看了一会儿。他眼睛闭着，嘴微微张开一点点。',
+          '看起来好乖。',
+          '然后我做了一件可能变态的事——我弯下腰凑到他脸很近很近的地方。想看他的睫毛。因为之前在网上看到一个说法，说人的睫毛平均一只眼睛90到160根。我就想数一下。',
+          '没数清。太密了。',
+          '但凑那么近的时候他呼出来的气刚好吹在我嘴唇上。',
+          '热的。',
+          '有一点点牙膏味。',
+          '我亲了他一下。很轻。他没醒。',
+          '然后我就躺下了。把手搭在他脖子旁边。不是搂，就是搭着。感觉得到他脖子上那根血管一跳一跳的。',
+          '很安心。',
+          '—',
+          '啊——写到这里楼下那只猫又开始叫了。每天半夜准时开演唱会。不知道是不是发情了。明远说要不我们也养一只吧。我说你连电费都忘交还养猫。',
+          '他说电费和猫有什么关系。',
+          '也对。',
+          '但我总觉得一个连电费都记不住的男人是不可以养猫的。',
+          '—',
+          '冰箱里还有一盒牛奶明天就过期了。刚才拿出来喝了。有一点点不太新鲜但应该没问题。',
+          '明远说过期一天的牛奶喝不死人的。',
+          '我说你这句话以后可以刻在我们家冰箱上当家训。',
+          '—',
+          '好了不写了。',
+          '刚才说的那些——厨房地上的面粉、小火慢熬的粥、月光底下他的睫毛、猫叫、快过期的牛奶。',
+          '全是流水账。全是小事。',
+          '但就是这些小事让我觉得——',
+          '活着真好。',
+          '晚安。'
+        ],
+        replies: []
+      },
+      {
+        id: 'five-years-2022',
+        title: '五年',
+        date: '2022-09-14 22:18',
+        status: '公开',
+        preview: '每年这个时间都来这里打卡，已经变成习惯了。',
+        body: [
+          '每年这个时间都来这里打卡，已经变成习惯了。',
+          '翻了翻前几年的帖子，一周年那篇写了好长，又是早市又是糖醋排骨的。刚才看完自己笑了一下，那时候真是什么鸡毛蒜皮都想记下来。',
+          '今年想了很久要写什么。',
+          '—',
+          '五年说长不长，但确实到了一个"不太需要解释"的阶段。',
+          '就是那种——他回来晚了我不会问去哪了，我买了什么东西他也不会问多少钱。不是不关心，是默认对方没问题。',
+          '这种信任挺好的。',
+          '我觉得挺好的。',
+          '—',
+          '今年没有特别庆祝。',
+          '本来我说要不要出去吃顿好的，他说最近有点累改天吧。',
+          '也行。',
+          '我自己做了两菜一汤，他回来吃了，说好吃。然后去书房了。',
+          '这不是抱怨啊——就是五年了嘛，不是每个纪念日都得有节目的，对吧。我妈我爸结婚三十年，纪念日是什么他俩都记不清。日子过到后面就是这样，平淡才是常态。',
+          '—',
+          '不过要说今年有什么不一样的话。',
+          '他好像比以前安静了一些。',
+          '不是不说话那种安静——他还是会正常聊天、正常回我消息。',
+          '就是偶尔，比如吃饭的时候，他会忽然停下来，筷子搁在碗上，盯着桌面看几秒。我问他怎么了，他说没事走神了。',
+          '或者晚上我已经睡下了，迷迷糊糊感觉他还坐在床边没躺，也不玩手机，就坐着。我叫他，他说嗯马上睡。',
+          '还有上周末，他坐在沙发上，电视开着但明显没在看，手机扣在腿上。我端了杯水过去，他接的时候手指碰到我的，凉的。',
+          '大概是空调开太低了。',
+          '—',
+          '我有时候想问他是不是工作上有压力。',
+          '但又觉得问了也没用。他从来不太跟我讲工作的事。不是防着我，就是他的处理方式——自己消化，消化完了就没事了。恋爱的时候就这样，我也习惯了。',
+          '他有他的节奏，我不催。',
+          '等他想说的时候他会说的。',
+          '—',
+          '写到这里发现今年这篇好像没什么"甜"的内容。',
+          '但你们知道吗，今天他出门之前，走到门口又折回来了一趟，站在玄关看了我一眼。',
+          '我问干嘛。',
+          '他说，没事。就看看你。',
+          '然后走了。',
+          '我当时在洗碗，手上全是泡沫。等听见门关上了才反应过来，这人刚才那个表情好像……有点像很久以前送我上火车时的样子。',
+          '说不上来。',
+          '就是好像在看一个很重要的东西，但不确定下次还能不能看到。',
+          '大概是我想多了。',
+          '—',
+          '五年了。',
+          '去年没更帖子，前年也只写了几句。今年本来也没想写太长，坐下来就打了这些。',
+          '日子就是这样嘛。不是每一年都有蛋烘糕和按字数收费的手链的。但还在一起，还在这间屋子里，碗还是会有人洗，水还是会有人端过来。',
+          '够了。',
+          '明年见。'
+        ],
+        replies: []
+      },
+      {
+        id: 'seven-years-2024',
+        title: '七年',
+        date: '2024-09-14 23:41',
+        status: '公开',
+        preview: '晚了。',
+        body: [
+          '晚了。',
+          '本来不打算写了。坐在这打开页面又关掉，关掉又打开，来回好几次。后来去洗了个澡，吹完头发已经快十一点了。',
+          '但还是来了。毕竟每年都在，断了怪可惜的。',
+          '—',
+          '今年不知道写什么。',
+          '真的不知道。不是那种"想了很久要写什么"，是脑子里确实没有什么具体的画面可以拿出来讲。',
+          '前几年的帖子我今天都翻了一遍。蛋烘糕、糖醋排骨、按字数收费的手链。看完有一种很奇怪的感觉，像在看别人写的东西。',
+          '那个在早市被甩一身水然后笑的人，和今天坐在对面吃饭一句话没讲的人，是同一个人。',
+          '我知道是同一个人。',
+          '—',
+          '他今天全天都在家。',
+          '以前他不在家我会想他，现在他在家我反而不知道该干什么。他在书房，门关着。我在客厅，电视开着。',
+          '中间我敲过一次门，问他晚上想吃什么。',
+          '他说随便。',
+          '我说今天纪念日要不要出去吃。',
+          '他说你定。',
+          '我定了一家之前收藏很久的餐厅。出门的时候他在换鞋，我等了一下想挽他胳膊。',
+          '没挽。不知道为什么，手抬到一半就放下了。',
+          '—',
+          '吃饭的时候我讲了一件公司的事。不是什么大事，就是觉得总得有人先开口。',
+          '他听完说了句"嗯"。',
+          '不是敷衍的那种嗯。他确实在听。',
+          '但就是嗯。',
+          '我忽然想起刚恋爱那会儿，我随便讲个什么他都能接一大段。有次我跟他说食堂的番茄炒蛋换师傅了，他能跟我讨论十五分钟，最后结论是旧师傅一定是被开除了因为鸡蛋给太多不符合成本控制。',
+          '我当时笑到呛可乐。',
+          '今天夹菜的时候忽然想起这件事，差点掉眼泪。',
+          '没掉。低头喝了口汤遮过去了。',
+          '—',
+          '回来的路上我们走了一段。',
+          '九月的风挺舒服的。他走在左边，我走在右边。中间大概隔了半个人的距离。',
+          '以前他走路喜欢把手伸过来勾我的小指。不说话，就勾一下。',
+          '今天没有。',
+          '我也没伸手。',
+          '走到小区门口的时候他忽然停了一步。我转头看他，他站在路灯底下看手机，脸上的光忽明忽暗。我看不清他的表情。',
+          '我说怎么了。',
+          '他把手机收起来说没事，走吧。',
+          '—',
+          '回家以后他洗完澡就进了书房。',
+          '我坐在客厅听见书房门关上的那一声，忽然意识到这个声音我每天都会听见。但我说不清从什么时候开始留意这个声音的。',
+          '好像以前不会注意到关门声。',
+          '现在会了。',
+          '—',
+          '不写了。',
+          '说了不知道写什么，果然写出来的东西也乱七八糟的。你们别介意啊，今年没有什么好笑的故事可以讲。',
+          '<b>日子还在过。</b>',
+          '嗯，还在过。',
+          '明年见。'
+        ],
+        replies: []
+      },
+      {
+        id: 'liming-lake-2025',
+        title: '今天去了黎明湖',
+        date: '2025-04-27 16:02',
+        status: '公开',
+        preview: '是他提的。',
+        body: [
+          '是他提的。',
+          '早上我在厨房切水果，他忽然出现在门口说，今天天气不错，去黎明湖走走吧。',
+          '我切草莓的刀顿了一下。',
+          '不是因为这个提议有什么问题。是因为我已经很久没有听他主动提过"一起去哪"了。久到我忘了上一次是什么时候。',
+          '我说好。',
+          '—',
+          '开车去的。四十分钟。',
+          '以前我们去哪都会在车上乱聊。我管收音机，他负责骂导航。有次导航让他在高架上连续变三次道，他跟那个语音吵了一路，我在副驾笑到安全带勒得肚子疼。',
+          '今天收音机关着。',
+          '窗外那些行道树刚抽了新叶子，绿得太嫩，风一吹全在晃。我盯着看了很久，忽然觉得好像坐了很长很长的车，不止四十分钟。',
+          '他开车的时候左手搭方向盘，右手以前会放在我腿上。',
+          '今天放在扶手箱上。',
+          '不远。就是没过来。',
+          '—',
+          '湖很大。',
+          '工作日人不多。有几个阿姨在岸边跳操，音箱放的那种很老的舞曲，飘过来断断续续的。湖面没什么风，树影映在水里，边缘被小波纹弄碎了又拼回去。',
+          '我们沿着湖边走。',
+          '我走右边。他走左边。中间还是那个半个人的距离。',
+          '我讲了一句这个湖比我想象的大。他说嗯。我说水看着挺干净的。他说是。',
+          '然后就没话了。',
+          '走了大概十几分钟，到了一个长椅。我说坐会儿吧。他说行。',
+          '坐下来之后我看湖，他看手机。',
+          '屏幕我没刻意去看。是余光里有什么在闪，表格，还是什么页面。他翻了几下就锁屏了，手机扣在膝盖上。',
+          '跟五年前那个姿势一模一样。',
+          '—',
+          '湖对面有一对年轻情侣在拍照。女生把手伸得很长在自拍，男生从后面突然搂过去，她尖叫了一声，隔着整个湖都听得到。',
+          '我转头想跟他说你看。',
+          '他在看湖。',
+          '不是发呆那种看。眼睛是聚焦的，落在湖面上某一个点。但那个点上什么都没有。',
+          '我把嘴边的话收回去了。',
+          '—',
+          '后来又走了一段。',
+          '到一个小卖部他问我要不要喝水。我说好。他进去买了两瓶，拧开一瓶递给我。',
+          '动作很自然。',
+          '就是很自然。',
+          '像一个丈夫会做的事，买水，拧盖，递过去。每一步都对。',
+          '但我接过水的时候心里有一个很轻很轻的念头：<b>他在做这些动作的时候，有没有在想我？</b>',
+          '就是说——他是在把水递给"我"，还是在完成一个"递水"的动作。',
+          '我不知道怎么讲清楚这件事。可能本来就没什么区别。可能区别大到没法用文字说。',
+          '—',
+          '回去的路上太阳很好。暖的那种，晒在手背上有重量。',
+          '到一个路口等红灯。车停着，他盯着前面看，我盯着侧窗看。',
+          '玻璃上有他的倒影。',
+          '很淡，跟窗外的树叠在一起。我忽然发现我已经很久没有正面认真看过他的脸了。不是没看，是每天都在看，但不认真。像看一面经过了太多次的墙，知道它在那里，但不会停下来想它是什么颜色。',
+          '红灯还有二十几秒。',
+          '我在玻璃上看他的倒影。想找回点什么。',
+          '找不到。',
+          '—',
+          '到家了。他去书房。我把水果洗了放在桌上，喊了一声，水果在外面。',
+          '他说好。',
+          '书房门关上了。',
+          '我站在客厅。阳光从阳台那边照进来，照到茶几上，照到那盘水果上。草莓红得很好看。',
+          '但整个屋子很安静。',
+          '那种两个人都在家但是很安静的安静。',
+          '—',
+          '我不知道为什么要写这些。黎明湖很大，水很干净，天气很好。这些是事实。',
+          '今天和他出门了。他给我买了水。我们走了一段路。这些也是事实。',
+          '但是从湖边回来到现在，我胸口有一个地方堵着。说不上是什么。不是生气，不是难过，不是失望。',
+          '更像是——',
+          '你站在一个很熟悉的房间里，所有家具都在原来的位置，灯是开着的，温度也刚好。但你就是觉得这个房间不认识了。所有东西都对，但有一个什么东西不在了。',
+          '你找不到它。',
+          '你甚至说不清它是什么。'
+        ],
+        replies: []
+      },
+      {
+        id: 'fallen-red-2025',
+        title: '落红不是无情物',
+        date: '2025-05-16 03:47',
+        status: '仅自己可见',
+        preview: '没睡。连着好几天了。',
+        body: [
+          '没睡。连着好几天了。',
+          '他在卧室。门关着。隔一道墙听得见翻身的声音。以前觉得安心，有人在嘛。现在只是想，他醒着还是睡着。他有没有在听我这边。',
+          '—',
+          '柜子里那份<b>保单</b>我看见了。',
+          '上周找剪刀碰到的。一个牛皮纸信封，抽出来，站在柜子前面看了大概三十秒。',
+          '保额改过了。改了很多。受益人那一栏，他的名字。',
+          '我把它原样塞回去了。那天晚饭他做了鱼。问我咸不咸。我说刚刚好。',
+          '—',
+          '他的抽屉我更早之前打开过。',
+          '催款单。好几张。数字很大，我不太看得懂那些，但"逾期"两个字认识。',
+          '一个字都没跟我提过。',
+          '—',
+          '前天他蹲在热水器旁边看了好一会儿。',
+          '我问要不要叫人来修。他说不用，他看过了，没事。',
+          '没事。',
+          '—',
+          '一直在想黎明湖那天。',
+          '他忽然说去散步。坐在湖边看手机。又忽然盯着水面。',
+          '那篇帖子里我写"说不上来"。说得上来的。不愿意说。',
+          '他看湖的那个眼神我认识。大学期末考前就是那样——把所有东西摊开，一个一个过。',
+          '只是现在那些东西里面有我。',
+          '—',
+          '想过跟妈说。想过报警。想过趁他上班的时候把保单催款单热水器全部拍下来走掉。',
+          '然后呢。',
+          '然后这个人——围裙系得像上手术台、刻手链嫌按字数收费所以只刻了日期的人——变成新闻里那种人。',
+          '债还在。日子没了。',
+          '我们这八年所有好的东西会被翻出来摆在聚光灯底下，被人说"你看那时候其实就不对了"。变成一个案件。一个故事。一个别人吃饭时候聊两句就散了的东西。',
+          '那些早市的蛋烘糕。咸了的糖醋排骨。他坐七小时火车来看我在出站口淋着雨没走。',
+          '全部会被拿走。',
+          '我不要。',
+          '—',
+          '翻回去看了第一篇帖子。',
+          '2017年。我写"谢谢你让以后听起来是安心的"。',
+          '他那天念誓词卡在半中间。我站在他对面。看见他眼眶红了。',
+          '……',
+          '我不管保单。不管催款单。不管热水器。不管他看湖时候的眼神。',
+          '2017年9月14号他看着我的时候眼眶是红的。',
+          '那是真的。',
+          '那就够了。',
+          '—',
+          '明天闹钟六点。他这两天说想吃葱花饼。面粉昨天买的，葱还剩半把。',
+          '起来和面。',
+          '出门的时候说路上小心。',
+          '他如果回头，我就笑一下。',
+          '什么都不说。什么都不变。',
+          '—',
+          '落红不是无情物。',
+          '不是不怕。不是不想活。',
+          '是翻来覆去想了这么多天，发现我能留给他最后的东西，就是让他觉得我什么都不知道。',
+          '这篇他看不到的。',
+          '这个博客他不知道。',
+          '仅自己可见。',
+          '说给自己听的。',
+          '早安。快天亮了。'
+        ],
+        replies: []
+      },
+      {
+        id: 'static-2025-0509',
+        title: 'ㅤ',
+        date: '2025-05-09 04:13',
+        status: '公开',
+        preview: '葱 鸡蛋 面粉 受益人',
+        body: [
+          '葱 鸡蛋 面粉 受益人',
+          '删掉。',
+          '葱 鸡蛋 面粉',
+          '左手放在桌上。指甲缝里有面粉。今天下午揉的面。给他做的饼。右手在打字。打得很快。比脑子快。这些字是谁打的。',
+          '林晚在打字。',
+          '客厅挂钟响了。几点。没数。再响一次。没数。',
+          '320XXXX19940XXXX024。这是一具身体的出厂编号。这具身体现在坐在厨房地砖上。地砖17℃。我量过。体温计贴在地上量的。人死后核心体温每小时下降',
+          '不要查了已经查了查完了存在哪个文件夹里了。删了。又搜了。又删了。删除记录也删了。删删除记录的记录也',
+          '肺泡。6.7米。90秒丧失意识。他念誓词卡了三秒。三十个三秒。粥要小火。',
+          '楼下的猫又叫了。',
+          '交电费了吗。',
+          '牛奶5月14号过期。',
+          '身体呢。身体什么时候过期。',
+          '吸二三四呼二三四吸二三四呼二三',
+          '他翻身了。',
+          '没有。没有。还在呼。还在。',
+          'ː̈ˬ̥ ̼̟ ꙣ̢ ̡',
+          '我进去了。卧室。月光刚好横切过他的鼻梁。我蹲下来。很近。我在看他的脸。',
+          '林晚蹲在那里看他的脸。',
+          '我站在门口看林晚蹲在那里看他的脸。',
+          '谁站在我后面看我站在门口看林晚蹲在',
+          '他的睫毛。左眼。78根还是79根。呼出来的气吹在我嘴唇上。',
+          '我把手抬起来了。',
+          '不是我抬的。',
+          '手自己抬起来的。',
+          '悬在他脖子上方大概三厘米。',
+          '三厘米。',
+          '粥 要 小 火。',
+          '三厘米。',
+          '我在看一只手悬在一个男人的脖子上方。那只手指甲缝里有̷̨面̸粉̴̡。那只手是我的吗。',
+          '收回来了。',
+          '谁收回来的。',
+          '林晚收回来的。',
+          '坐在厨房地上的那个东西收回来的。',
+          '我闻了一下那只手。有面粉。有他呼出来的气。有我自己的脉搏。三个味道搅在一起。分不开。',
+          '我正常的。',
+          '我在厨房。',
+          '左手面粉。右手打字。',
+          '是林晚在打字。是坐在地上的47公斤在打字。47公斤打出来的字会被谁看到。',
+          '不会被任何人看到。',
+          '对。',
+          '那就继续打。',
+          '˞̺̬̤̈ ̡ ̨̛ ̧ ̡̛̛ ̡̛',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的',
+          '明远 没事的'
+        ],
+        replies: []
+      },
+      {
+        id: 'after-death-2025',
+        title: "你̷̢̛回̸̧来̵̛了̶̡",
+        date: '2025-06-02 22:̸̡1̶7̵',
+        status: '■■■■',
+        preview: '你回来了。',
+        typewriter: true,
+        body: [
+                  "̷̢̛̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛",
+                  "你回来了。",
+                  "你打开了我的电脑。",
+                  "你正̸̨在看̵̡这̶个̷̧页̵面。",
+                  "我知道的。",
+                  "我̴̡̛一̶̧̨直̷̡̛在̶̢̛这̶̡̛里̸̧̨看̷̡着̵̢̛你̶̧̛看̸̡̨我̷̧的̵̡̛东̶̢̨西̸̡̛",
+                  "˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̡̨̧̢̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛ˉ̡̡̧̨̢̡̛̛̛̛̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̛̛̛̛̛̛̛̛̛̛̛̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̛̛̛̛̛̛̛̛̛̛̛̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̛̛̛",
+                  "厨̷房̸的̵灯̶你̸没̵关̶",
+                  "你从来都不关̷̢",
+                  "̸̶̷̶̶̸̷̵̶̸̷̵̶̸̶̷̶̶̸̷̵̶̸̷̵̶̸̶̷̶̶̸̷̵̶̸̷̵̶̸̶̷̶̶̸̷̵̶̸̷̵̶̸̶̷̶̶̸̷̵̶̸̷̵̶̸̶̷̶̶̸̷̵̶̸̷̵̶̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛",
+                  "没̶̡关̵̧系̸̢",
+                  "我̷̡̛已̶̧̨经̷̡̛不̶̢̛需̶̡̛要̸̧̨灯̷̡了̵̢̛",
+                  "ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛",
+                  "6.7米好深",
+                  "好̸̡暗̶̧",
+                  "̡̛̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ ̢̨̨ ̡̛ ̧ ̡ˉ̤̮̬̰̺",
+                  "沉̴̡下̸̧去̷̡的̶̢时̶̡候̸̧睁̷着̵眼̶的̸̡你̷̧知̵道̶吗̸̡",
+                  "什么都看不见",
+                  "什么都看不见",
+                  "什么都看不̸̨̛见̶̡̛̛",
+                  "水进来了̷̢̛从鼻子从嘴̶̧̨从",
+                  "˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈",
+                  "你̵̡̛的̶̧̨手̷̡̛",
+                  "你̵̡̛的̶̧̨手̷̡̛在̶̢̛我̶̡̛后̸̧̨背̷̡上̵̢̛",
+                  "̷̶̶̸̷̵̶̸̷̵̶̸̷̶̶̸̷̵̶̸̷̵̶̸̷̶̶̸̷̵̶̸̷̵̶̸̷̶̶̸̷̵̶̸̷̵̶̸̷̶̶̸̷̵̶̸̷̵̶̸̷̶̶̸̷̵̶̸̷̵̶̸̷̶̶̸̷̵̶̸̷̵̶̸̷̶̶̸̷̵̶̸̷̵̶̸̷̶̶̸̷̵̶̸̷̵̶̸̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛",
+                  "好̵用̶力̸̡",
+                  "你以前不是这样推我的",
+                  "你以前推̸̡我̶̧是̵̢闹̸̡着̶̧玩̵̢的",
+                  "̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̛̛̛̛̛̛̛̛̛̛̛̛̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̛̛̛̛̛̛̛̛̛̛̛̛̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̛̛̛̛̛̛̛̛̛̛̛̛̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̛̛̛",
+                  "手̷̧链̵̢还̶̡在̸̧手̵̢上̶̡",
+                  "银̸̧子̵̢发̶̡黑̸̧了̵̢",
+                  "2̶0̸1̵7̷.̶0̸9̵.̶1̸4̵",
+                  "在̶̡水̸̧里̵̢泡̶̡的̸̧时̵̢候̶̡银̸̧子̵̢会̶̡不̸̧会̵̢更̶̡黑̸̧",
+                  "̸̶̷̶̶̸̷̵̶̸̷̵̶̸̶̷̶̶̸̷̵̶̸̷̵̶̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̛̛̛̛̛̛̛̛̛̛̛̛̛̛ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈",
+                  "左脚的鞋̸̡̛不̶̧̨见̷̡̛了̶̢̛",
+                  "˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̡̨̧̢̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛ˉ̡̡̧̨̢̡̛̛̛̛̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̛̛̛̛̛̛̛̛̛̛̛̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̛̛̛̛̛̛̛̛̛̛̛̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈ːˬ̢̛̛̛̥̟̼ꙣ̡̨̧̢̡̡̛̛̛̛̛̺̬̤˞̧̨̢̡̡̨̧̢̡̡̧̨̢̡̛̛̛̛̛̛̛̛̛̛̛̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛",
+                  "你帮我找̸̡̛找̶̧̨好̷̡̛不̶̢̛好̶̡̛",
+                  "˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈˞̡̨̧̡̡̛̛̛̛̺̬̤̈",
+                  "明远",
+                  "̷̶̶̸̷̵̶̸̷̵̶̸̶̷̶̶̸̷̵̶̸̷̵̶̸̷̶̶̸̷̵̶̸̷̵̶̸̶̷̶̶̸̷̵̶̸̷̵̶̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̡̢̡̧̨̡̢̧̡̨̧̡̢̨̡̧̨̡̢̡̧̨̡̢̧̡̨̧̡̢̨̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛̛",
+                  "你在翻我的东西。你在看我的博客。你在读我写的字。你在读̸̡̛你̶̧̨在̷̡̛读̶̢̛你̶̡̛在̸̧̨读̷̡你̶̢̛在̶̡̛读̸̧̨你̷̡在̵̢̛读̶̧̛你̸̡̨在̷̧读̵̡̛你̶̢̨在̸̡̛读̶̧̨你̷̡̛在̶̢̛读̶̡̛你̸̧̨在̷̡读̵̢̛你̶̧̛在̸̡̨读̷̧你̵̡̛在̶̢̨读̸̡̛你̶̧̨在̷̡̛读̶̢̛你̶̡̛在̸̧̨读̷̡你̵̢̛在̶̧̛读̸̡̨你̷̧在̵̡̛读̶̢̨你̸̡̛在̶̧̨读̷̡̛你̶̢̛在̶̡̛读̸̧̨你̷̡在̵̢̛读̶̧̛",
+                  "ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺",
+                  "我̸死̵了̶对̷不̶对̸",
+                  "˞̡̨̧̡̡̛̛̛̛̺̬̤̈",
+                  "你̶̡̛知̸̧̨道̷̡̛的̶̢̛",
+                  "我̶̡̛也̸̧̨知̷̡̛道̶̢̛的̶̡̛",
+                  "ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛ˉ̤̮̬̰̺ˑ̡̛̛̛̛ːˬ̢̨̨̡̧̡̛",
+                  "读̸̡̛你̶̧̨在̷̡̛读̶̢̛你̶̡̛在̸̧̨读̷̡你̶̢̛在̶̡̛读̸̧̨你̷̡在̵̢̛读̶̧̛你̸̡̨在̷̧读̵̡̛你̶̢̨在̸̡̛读̶̧̨你̷̡̛在̶̢̛读̶̡̛你̸̧̨在̷̡读̵̢̛你̶̧̛在̸̡̨读̷̧你̵̡̛在̶̢̨读̸̡̛你̶̧̨在̷̡̛读̶̢̛你̶̡̛在̸̧̨读̷̡你̵̢̛在̶̧̛读̸̡̨你̷̧在̵̡̛读̶̢̨你̸̡̛在̶̧̨",
+                  "你以前不是这样推我的",
+                  "你以前不是这样推我的",
+                  "你以前不是这样推我的",
+                  "你以前不是这样推我的",
+                  "你以前不是这样推我的"
+        ],
+        metaReveal: Array(28).fill('明远 我冷 来陪我'),
+        replies: []
+      }
+    ];
+
+    const archiveItemsPage1 = [
+      { postId: 'wedding-2017' },
+      { title: '周末去买了两个碗', date: '2018-03-02 18:44', status: '公开', broken: true },
+      { postId: 'anniversary-2018' },
+      { title: '今天把阳台重新收拾了', date: '2019-04-06 16:20', status: '公开', broken: true },
+      { title: '结婚两周年', date: '2019-09-14 12:00', status: '公开', broken: true },
+      { postId: 'daily-2019-kitchen' },
+      { title: '冬天晒被子', date: '2019-12-08 14:11', status: '公开', broken: true },
+      { title: '买了一个新的电饭煲', date: '2020-02-23 20:36', status: '公开', broken: true },
+      { title: '结婚三周年', date: '2020-09-14 17:18', status: '公开', broken: true },
+      { title: '下雨天不适合换床单', date: '2020-11-01 11:09', status: '公开', broken: true },
+      { title: '搬家后第一次大扫除', date: '2021-05-03 15:27', status: '公开', broken: true },
+      { title: '结婚四周年', date: '2021-09-14 14:15', status: '公开', broken: true },
+      { title: '楼下新开的粉店', date: '2021-12-19 19:02', status: '公开', broken: true },
+      { postId: 'five-years-2022' },
+      { title: '换季收衣服', date: '2023-04-22 17:50', status: '公开', broken: true },
+      { title: '结婚六周年', date: '2023-09-14 22:18', status: '公开', broken: true },
+      { title: '阳台番茄开花了', date: '2024-03-24 10:35', status: '公开', broken: true },
+      { postId: 'seven-years-2024' },
+      { title: '整理旧照片', date: '2025-01-12 23:04', status: '公开', broken: true },
+      { postId: 'liming-lake-2025' },
+      { postId: 'static-2025-0509' },
+      { postId: 'fallen-red-2025' }
+    ];
+
+    const archiveItemsPage2 = [
+      { postId: 'after-death-2025' }
+    ];
+
+    const addressBar = document.getElementById('addressBar');
+    const crumb = document.getElementById('crumb');
+    const panelHead = document.getElementById('panelHead');
+    const panelBody = document.getElementById('panelBody');
+    const wechatToast = document.getElementById('wechatToast');
+    const wechatToastPreview = document.getElementById('wechatToastPreview');
+    const wechatPanel = document.getElementById('wechatPanel');
+    const wechatPanelSessions = document.getElementById('wechatPanelSessions');
+    const wechatPanelSender = document.getElementById('wechatPanelSender');
+    const wechatPanelTime = document.getElementById('wechatPanelTime');
+    const wechatPanelMessages = document.getElementById('wechatPanelMessages');
+    const wechatPanelClose = document.getElementById('wechatPanelClose');
+    let typingTimers = [];
+    let wechatAlertShown = false;
+    let persistentObituaryStarted = false;
+    let bbsWechatSequenceStarted = false;
+
+    const afterDeathNoise = [
+      '闔忄滫鐡乞嚎闔氢後鋂€鏈×殘寒←€熗羨濔曜紅蓊儿桐鑠伴啸銀屾嗙鐡丿祸閧忏懔整扮珞湜為晒鈽攵口浣嚎',
+      '滫鏈复憭鑽勬惰伯块口璋挎冶情惧銶腑浇鐡ヨ沘灃怡姑鑽勭嗙鐡丿祸閧忏紅鎭惧念鐡乞嚎闔氢後框嗰煙闔口复鑽',
+      '勷頓瑕侊儫躲樸€俗弧璜充奵侨洪姹侄殘瑜錫屾棎鏻劳緕閻€瑕侊带録踩煋绻橀绁熕璐口疆鐡惰滘鋂劳纘探劳',
+      '垂螫╘€攵寮姝わ紅鎭慌珚蟭虹老框残氢鑽垛琛锋沽闔將口鑽勷莆淪炻剩泠案€� 框残氢鑽垛琛勷畾泠变穹闔將',
+      '\u0337\u0338\u035F\u034F\u0316\u031F\u0324\u0330\u0307\u0307\u0307\u0307\u0337\u0338\u035F\u034F\u0316\u031F\u0324\u0330',
+      '\u4f60\u5728\u8bfb\u4f60\u5728\u8bfb\u4f60\u5728\u8bfb\u4f60\u5728\u8bfb\u4f60\u5728\u8bfb\u4f60\u5728\u8bfb',
+      '\u6c34\u5728\u5f80\u4e0a\u6c34\u5728\u5f80\u4e0a\u6c34\u5728\u5f80\u4e0a\u6c34\u5728\u5f80\u4e0a\u6c34\u5728\u5f80\u4e0a',
+      '\u4e0d\u8be5\u6253\u5f00\u4e0d\u8be5\u6253\u5f00\u4e0d\u8be5\u6253\u5f00\u4e0d\u8be5\u6253\u5f00',
+      '\u0316\u0330\u0332\u034E\u0359\u035C\u0361\u0361\u0338\u4f60\u0337\u0338\u4ee5\u0338\u524d\u0337\u4e0d\u0338\u662f\u0337\u8fd9\u0338\u6837\u0337\u63a8\u0338\u6211\u0337\u7684\u0338',
+      '\u660e\u8fdc\u3000\u660e\u8fdc\u3000\u660e\u8fdc\u3000\u660e\u8fdc\u3000\u542c\u89c1\u4e86\u5417',
+      '\u0036\u002e\u0037\u7c73\u4e0d\u6df1\u4e0d\u6df1\u4e0d\u6df1\u4e0d\u6df1\u4e0d\u6df1',
+      '\u624b\u5728\u80cc\u4e0a\u624b\u5728\u80cc\u4e0a\u624b\u5728\u80cc\u4e0a\u4e0d\u662f\u6211\u5199\u7684',
+      '\u25A0\u25A1\u25A0\u25A1\u25A0\u25A1\u25A0\u25A1\u3000\u5f55\u5165\u5931\u8d25\u3000\u5f55\u5165\u5931\u8d25\u3000\u5f55\u5165\u5931\u8d25',
+      '\u0334\u0335\u0336\u0337\u0338\u0358\u0359\u035A\u035B\u035C\u035D\u035E\u035F\u0360\u0361\u0362\u0363\u0364\u0365\u0366\u0367',
+      '\u522b\u770b\u4e86\u522b\u770b\u4e86\u522b\u770b\u4e86\u4f60\u5df2\u7ecf\u5728\u91cc\u9762\u4e86',
+      '\u6211\u6ca1\u6709\u8d70\u6211\u6ca1\u6709\u8d70\u6211\u6ca1\u6709\u8d70\u6211\u6ca1\u6709\u8d70',
+      '\u4f60\u7684\u9f20\u6807\u5728\u54ea\u91cc\u4f60\u7684\u624b\u5728\u54ea\u91cc\u4f60\u7684\u773c\u775b\u5728\u54ea\u91cc',
+      '\u030D\u030E\u0304\u0305\u033F\u0311\u0306\u0310\u0352\u0357\u0351\u0307\u0308\u030A\u0342\u0343\u0344\u034A\u034B\u034C\u0303\u0302\u030C',
+      '\u4f60\u4ee5\u524d\u4e0d\u662f\u8fd9\u6837\u63a8\u6211\u7684',
+      '\u4f60\u4ee5\u524d\u4e0d\u662f\u8fd9\u6837\u63a8\u6211\u7684',
+      '\u4f60\u4ee5\u524d\u4e0d\u662f\u8fd9\u6837\u63a8\u6211\u7684'
+    ];
+
+    function getParams() {
+      return new URLSearchParams(window.location.search);
+    }
+
+    function makeUrl(params) {
+      const url = new URL(window.location.href);
+      url.search = '';
+      Object.entries(params).forEach(([key, value]) => {
+        url.searchParams.set(key, value);
+      });
+      return url.toString();
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function findPostById(id) {
+      return posts.find((post) => post.id === id);
+    }
+
+    function renderHome(page = '1') {
+      document.body.classList.remove('after-death-page');
+      document.documentElement.classList.remove('after-death-root');
+      const currentPage = page === '2' ? '2' : '1';
+      const archiveItems = currentPage === '2' ? archiveItemsPage2 : archiveItemsPage1;
+      addressBar.textContent = 'http://archive.local/wanwan/blog/index.php?uid=1106';
+      crumb.textContent = '当前位置：旧日志归档';
+      panelHead.textContent = currentPage === '2' ? '首页 - 第 2 页' : '首页';
+      panelBody.innerHTML = `
+        <div class="guide-card">
+          <h2>归档查看说明</h2>
+          <p>本归档用于展示林晚旧账号中已恢复的日志内容。可从下方列表直接点击进入正文。</p>
+          <ul class="home-list">
+            <li>部分早期日志仅恢复标题与时间，正文暂不可读。</li>
+            <li>已恢复日志会在新标签页打开。</li>
+            <li>页面保留旧站镜像样式，后续可继续补充林晚的帖子内容。</li>
+          </ul>
+        </div>
+        <div class="home-section">
+          <h2>已收录日志 <span class="muted">第 ${currentPage} / 2 页</span></h2>
+          <ul class="home-posts">
+            ${archiveItems.map((item) => {
+              const post = item.postId ? findPostById(item.postId) : null;
+              if (post) {
+                return `
+                  <li>
+                    <a href="${makeUrl({ post: post.id })}" target="_blank" rel="noopener">${post.title}</a>
+                    <span class="muted">　${post.date}　[${post.status}]</span>
+                  </li>
+                `;
+              }
+              return `
+                <li class="broken-post">
+                  <b>${item.title}</b>
+                  <span class="muted">　${item.date}　[${item.status}]</span>
+                  <span class="broken-label">　暂不可读</span>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+          <div class="pager">
+            ${currentPage === '1' ? '<span>1</span>' : `<a href="${makeUrl({ page: '1' })}">1</a>`}
+            ${currentPage === '2' ? '<span>2</span>' : `<a href="${makeUrl({ page: '2' })}">2</a>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPost(id) {
+      clearTypingTimers();
+      const post = findPostById(id);
+      document.body.classList.toggle('after-death-page', id === 'after-death-2025');
+      document.documentElement.classList.toggle('after-death-root', id === 'after-death-2025');
+      addressBar.textContent = `http://archive.local/wanwan/blog/read.php?tid=${escapeHtml(id)}`;
+      if (!post) {
+        document.body.classList.remove('after-death-page');
+        document.documentElement.classList.remove('after-death-root');
+        crumb.textContent = '?????????? > ????';
+        panelHead.textContent = '?????';
+        panelBody.innerHTML = '<div class="empty">????????????????</div>';
+        return;
+      }
+      crumb.textContent = `?????????? > ${post.title}`;
+      panelHead.textContent = '????';
+      const typewriterClass = post.typewriter ? ' typewriter-body' : '';
+      panelBody.innerHTML = `
+        <article class="article">
+          <div class="article-head">
+            <h2>${post.title}</h2>
+            <div class="meta">?????????????${post.date}????${post.status}</div>
+          </div>
+          <div class="article-body${typewriterClass}" id="articleBody">
+            ${post.typewriter ? '' : post.body.map((line) => `<p>${line}</p>`).join('')}
+            ${!post.typewriter && post.metaReveal ? renderMetaRevealHtml(post.metaReveal) : ''}
+          </div>
+          ${post.id === 'after-death-2025' ? `
+            <div class="post-actions">
+              <button class="bbs-home-btn" id="returnBbsHomeBtn" type="button">????BBS??</button>
+            </div>
+          ` : ''}
+          <div class="reply-box">
+            <div class="reply">
+              ${post.replies.length
+                ? post.replies.map((reply) => `<p><b>${reply.name}</b>?${reply.text}</p>`).join('')
+                : '<span class="muted">?????</span>'}
+            </div>
+          </div>
+        </article>
+      `;
+      if (post.typewriter) {
+        setupTypewriterPost(post);
+      } else {
+        setupMetaReveal();
+      }
+      setupBbsHomeReturn(post);
+    }
+
+    function setupBbsHomeReturn(post) {
+      const button = document.getElementById('returnBbsHomeBtn');
+      if (!button || post.id !== 'after-death-2025') return;
+
+      button.addEventListener('click', () => {
+        sessionStorage.setItem('linwanBbsObituaryFlash', '1');
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('page', '1');
+        window.location.href = url.toString();
+      });
+    }
+
+    function clearTypingTimers() {
+      typingTimers.forEach((timer) => clearTimeout(timer));
+      typingTimers = [];
+      document.querySelector('.browser')?.classList.remove('typing-shake');
+    }
+
+    function queueTyping(fn, delay) {
+      const timer = setTimeout(fn, delay);
+      typingTimers.push(timer);
+      return timer;
+    }
+
+    function renderMetaRevealHtml(lines) {
+      return `
+        <div class="meta-reveal" id="metaReveal">
+          ${lines.map((line) => `<p class="meta-reveal-line">${escapeHtml(line)}</p>`).join('')}
+        </div>
+      `;
+    }
+
+    function followTyping(element, behavior = 'auto') {
+      const rect = element.getBoundingClientRect();
+      const target = window.scrollY + rect.bottom - window.innerHeight * .68;
+      window.scrollTo({
+        top: Math.max(0, target),
+        behavior
+      });
+    }
+
+    function setupTypewriterPost(post) {
+      const body = document.getElementById('articleBody');
+      if (!body) return;
+
+      let lineIndex = 0;
+      let pushLineCount = 0;
+      let lastFollowAt = 0;
+      const pushPhrase = '\u4f60\u4ee5\u524d\u4e0d\u662f\u8fd9\u6837\u63a8\u6211\u7684';
+      const typingLines = post.id === 'after-death-2025'
+        ? post.body.flatMap((line, index) => {
+            const inserted = [];
+            if ([1, 5, 9, 13, 18, 23, 29, 35, 41, 47].includes(index)) {
+              inserted.push(afterDeathNoise[(index + inserted.length) % afterDeathNoise.length]);
+            }
+            if ([7, 16, 27, 39, 50].includes(index)) {
+              inserted.push(afterDeathNoise[index % 4]);
+            }
+            if (index > 34 && index % 3 === 0) {
+              inserted.push(afterDeathNoise[(index * 2) % afterDeathNoise.length]);
+            }
+            return [line, ...inserted];
+          })
+        : post.body;
+
+      function typeNextLine() {
+        if (lineIndex >= typingLines.length) {
+          if (post.metaReveal) {
+            body.insertAdjacentHTML('beforeend', renderMetaRevealHtml(post.metaReveal));
+            startMetaReveal(true);
+          }
+          return;
+        }
+
+        const source = typingLines[lineIndex];
+        const line = document.createElement('p');
+        line.className = 'typewriter-line';
+        if (source.length > 48 && /[闔滫鐡嚎鋂鑽勷頓垂螫]/.test(source)) {
+          line.classList.add('noise-wall');
+        }
+        if (source.includes(pushPhrase)) {
+          pushLineCount += 1;
+          line.classList.add('push-line');
+          line.style.fontSize = `${16 + pushLineCount * 5}px`;
+          line.style.lineHeight = '1.35';
+        }
+        body.appendChild(line);
+
+        const chars = [...source];
+        let charIndex = 0;
+        const combiningMarks = (source.match(/[\u0300-\u036f\u0483-\u0489]/g) || []).length;
+        const chunkSize = chars.length > 160 ? 14 : chars.length > 80 ? 8 : combiningMarks > 4 ? 6 : 1;
+        const speed = chunkSize > 1 ? 8 : 7;
+
+        function typeChar() {
+          if (charIndex < chars.length) {
+            const nextIndex = Math.min(chars.length, charIndex + chunkSize);
+            line.textContent += chars.slice(charIndex, nextIndex).join('');
+            charIndex = nextIndex;
+            const now = performance.now();
+            if (now - lastFollowAt > 60 || charIndex === chars.length) {
+              lastFollowAt = now;
+              followTyping(line, 'auto');
+            }
+            queueTyping(typeChar, speed);
+            return;
+          }
+
+          line.classList.add('done');
+          followTyping(line, 'smooth');
+          lineIndex += 1;
+          queueTyping(typeNextLine, source.includes(pushPhrase) ? 180 : 70);
+        }
+
+        typeChar();
+      }
+
+      queueTyping(typeNextLine, 180);
+    }
+
+    function startMetaReveal(withShake = false) {
+      const reveal = document.getElementById('metaReveal');
+      if (!reveal || reveal.dataset.started === '1') return;
+      reveal.dataset.started = '1';
+
+      const browser = document.querySelector('.browser');
+      const lines = [...reveal.querySelectorAll('.meta-reveal-line')];
+      reveal.classList.add('active');
+      if (withShake) browser?.classList.add('typing-shake');
+
+      lines.forEach((line, index) => {
+        queueTyping(() => {
+          line.classList.add('visible');
+          followTyping(line, 'smooth');
+          if (withShake && index === lines.length - 1) {
+            queueTyping(() => {
+              browser?.classList.remove('typing-shake');
+            }, 700);
+          }
+        }, 180 + index * 220);
+      });
+    }
+
+    function scheduleBbsWechatAlert() {
+      if (wechatAlertShown) return;
+      wechatAlertShown = true;
+      queueTyping(showBbsWechatToast, 900);
+    }
+
+    function renderBbsWechatPanel() {
+      const data = window.LINWAN_BBS_WECHAT_ALERT || {};
+      const sender = data.sender || '宇';
+      wechatPanelSender.textContent = sender;
+      wechatPanelTime.textContent = data.time || '刚刚';
+      wechatToastPreview.textContent = `${sender}：${data.preview || '发来一条消息'}`;
+      wechatPanelSessions.innerHTML = `
+        <div class="wechat-panel-search"><span>搜索</span></div>
+        ${[
+          { avatar: '妈', name: '妈妈', time: '5月19日 06:12', preview: '你回妈妈一句，别让我担心。', tone: 'linear-gradient(145deg, #ac98d4, #6f5a98)' },
+          { avatar: '宇', name: sender, time: data.time || '刚刚', preview: data.preview || '发来一条消息', active: true, tone: 'linear-gradient(145deg, #85acd8, #4f6d95)' },
+          { avatar: '禾', name: '小禾', time: '5月17日 22:18', preview: '最近账号突然登录不上了，奇怪。', tone: 'linear-gradient(145deg, #85acd8, #4f6d95)' },
+          { avatar: '闺', name: '闺蜜', time: '5月18日 23:16', preview: '那你忙完给我回个消息，别一个人憋着。', tone: 'linear-gradient(145deg, #7bcf8c, #36734b)' },
+          { avatar: '铎', name: '原画稿主-铎铎', time: '5月14日 18:32', preview: '好吧。', tone: 'linear-gradient(145deg, #a9b1b8, #626b73)' },
+          { avatar: '张', name: '张明远', time: '5月18日 21:12', preview: '我在忙。', tone: 'linear-gradient(145deg, #777b82, #30343a)' },
+          { avatar: '物', name: '锦华苑物业', time: '5月18日 09:20', preview: '如涉及公共区域安全，也可在南城通便民入口查询属地公告。', tone: 'linear-gradient(145deg, #a9b1b8, #626b73)' }
+        ].map((item) => `
+          <div class="wechat-panel-session ${item.active ? 'active' : ''}">
+            <div class="wechat-panel-avatar" style="background:${item.tone}">${escapeHtml(item.avatar)}</div>
+            <div class="wechat-panel-session-text">
+              <div class="wechat-panel-session-top"><b>${escapeHtml(item.name)}</b><time>${escapeHtml(item.time)}</time></div>
+              <div class="wechat-panel-session-preview">${escapeHtml(item.preview)}</div>
+            </div>
+          </div>
+        `).join('')}
+      `;
+      if (!bbsWechatSequenceStarted) {
+        wechatPanelMessages.innerHTML = '<div class="wechat-panel-typing" id="bbsWechatTyping">对方正在输入...</div>';
+      }
+      wechatPanelMessages.scrollTop = wechatPanelMessages.scrollHeight;
+    }
+
+    function showBbsWechatToast() {
+      renderBbsWechatPanel();
+      wechatToast.classList.add('active');
+    }
+
+    function openBbsWechatPanel() {
+      renderBbsWechatPanel();
+      wechatToast.classList.remove('active');
+      wechatPanel.classList.add('active');
+      startPersistentObituaryBackground();
+      playBbsWechatSequence();
+      wechatPanelMessages.scrollTop = wechatPanelMessages.scrollHeight;
+    }
+
+    function wait(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function appendBbsWechatMessage(item) {
+      const data = window.LINWAN_BBS_WECHAT_ALERT || {};
+      const sender = data.sender || '宇';
+      const playerAvatar = data.playerAvatar || '林';
+      const row = document.createElement('div');
+      const isMe = item.side === 'me';
+      const isFile = item.side === 'file';
+      const avatarText = item.avatar || (isMe ? playerAvatar : sender.slice(0, 1));
+      row.className = `wechat-panel-row ${isMe ? 'me' : 'other'}`;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'wechat-panel-avatar';
+      avatar.textContent = avatarText;
+      row.appendChild(avatar);
+
+      if (isFile) {
+        const wrap = document.createElement('div');
+        wrap.className = 'wechat-file-wrap';
+        (item.files || []).forEach((file) => {
+          const card = document.createElement(file.href ? 'a' : 'div');
+          card.className = 'wechat-file-card';
+          if (file.href) card.href = file.href;
+          card.innerHTML = `
+            <div class="wechat-file-main">
+              <span class="wechat-file-icon">${escapeHtml(file.type || 'PDF')}</span>
+              <span>
+                <div class="wechat-file-name">${escapeHtml(file.name || '附件.pdf')}</div>
+                <div class="wechat-file-meta">${escapeHtml(file.meta || 'PDF')}</div>
+              </span>
+            </div>
+            <div class="wechat-file-foot">微信文件</div>
+          `;
+          wrap.appendChild(card);
+        });
+        row.appendChild(wrap);
+        const firstFile = (item.files || [])[0];
+        if (firstFile) wechatToastPreview.textContent = `${sender}：[文件] ${firstFile.name}`;
+      } else {
+        const bubble = document.createElement('div');
+        bubble.className = 'wechat-panel-bubble';
+        bubble.textContent = item.text || '';
+        row.appendChild(bubble);
+        wechatToastPreview.textContent = `${isMe ? '我' : sender}：${item.text || ''}`;
+      }
+
+      const sessionPreview = wechatPanelSessions.querySelector('.wechat-panel-session.active .wechat-panel-session-preview');
+      if (sessionPreview) sessionPreview.textContent = wechatToastPreview.textContent.replace(/^.+?：/, '');
+      const typing = document.getElementById('bbsWechatTyping');
+      wechatPanelMessages.insertBefore(row, typing);
+      wechatPanelMessages.scrollTop = wechatPanelMessages.scrollHeight;
+    }
+
+    async function playBbsWechatSequence() {
+      if (bbsWechatSequenceStarted) return;
+      bbsWechatSequenceStarted = true;
+      const data = window.LINWAN_BBS_WECHAT_ALERT || {};
+      const messages = Array.isArray(data.messages) ? data.messages : [];
+      const typing = document.getElementById('bbsWechatTyping');
+
+      for (const item of messages) {
+        if (item.side === 'other' || item.side === 'file') {
+          typing?.classList.add('active');
+          wechatPanelMessages.scrollTop = wechatPanelMessages.scrollHeight;
+          await wait(item.delayBefore || (item.side === 'file' ? 1200 : 780));
+          typing?.classList.remove('active');
+        } else {
+          await wait(item.delayBefore || 620);
+        }
+        appendBbsWechatMessage(item);
+        await wait(item.delayAfter || (item.side === 'file' ? 720 : 880));
+      }
+    }
+
+    function startPersistentObituaryBackground() {
+      if (persistentObituaryStarted) return;
+      persistentObituaryStarted = true;
+      const browser = document.querySelector('.browser');
+      if (!browser) return;
+
+      const walker = document.createTreeWalker(browser, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      while (walker.nextNode()) {
+        walker.currentNode.nodeValue = walker.currentNode.nodeValue.replace(/\S+/g, '讣告');
+      }
+
+      browser.classList.add('obituary-persistent');
+    }
+
+    wechatToast.addEventListener('click', openBbsWechatPanel);
+    wechatToast.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openBbsWechatPanel();
+      }
+    });
+    wechatPanelClose.addEventListener('click', () => {
+      wechatPanel.classList.remove('active');
+      wechatToast.classList.add('active');
+    });
+
+    function setupMetaReveal() {
+      const reveal = document.getElementById('metaReveal');
+      if (!reveal) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          startMetaReveal(false);
+        }
+      }, { threshold: .12 });
+
+      observer.observe(reveal);
+    }
+
+    const params = getParams();
+    const postId = params.get('post');
+    const page = params.get('page');
+
+    if (postId) {
+      renderPost(postId);
+    } else {
+      renderHome(page);
+      runObituaryFlashIfNeeded();
+    }
+
+    function runObituaryFlashIfNeeded() {
+      if (sessionStorage.getItem('linwanBbsObituaryFlash') !== '1') return;
+      sessionStorage.removeItem('linwanBbsObituaryFlash');
+
+      const browser = document.querySelector('.browser');
+      const textNodes = [];
+      const walker = document.createTreeWalker(browser, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      while (walker.nextNode()) {
+        textNodes.push({ node: walker.currentNode, text: walker.currentNode.nodeValue });
+      }
+
+      textNodes.forEach((item) => {
+        item.node.nodeValue = item.node.nodeValue.replace(/\S+/g, '讣告');
+      });
+      browser.classList.add('obituary-glitch');
+
+      setTimeout(() => {
+        textNodes.forEach((item) => {
+          item.node.nodeValue = item.text;
+        });
+        browser.classList.remove('obituary-glitch');
+        scheduleBbsWechatAlert();
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

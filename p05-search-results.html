@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P05-SEARCH-RESULTS">
+  <meta name="trigger" content="P05 南城通搜索固定关键词后展示结果预览">
+  <title>南城通 - 搜索结果</title>
+  <style>
+    * { box-sizing: border-box; }
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #1f2b35;
+      background: #eef3f6;
+    }
+    button { font-family: inherit; }
+    .chrome { background: #f1f3f4; border-bottom: 1px solid #d8dde3; }
+    .tab-strip { height: 36px; display: flex; align-items: flex-end; padding: 6px 12px 0; }
+    .tab {
+      width: min(250px, 70vw);
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 8px 8px 0 0;
+      background: #fff;
+      border: 1px solid #d9dde2;
+      border-bottom-color: #fff;
+      color: #3c4043;
+      font-size: 12px;
+    }
+    .favicon { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #0f72a8, #42a981); }
+    .toolbar {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px 9px;
+      background: #fff;
+    }
+    .nav-buttons,
+    .toolbar-tools { display: flex; gap: 6px; }
+    .circle-btn {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      color: #5f6368;
+      background: transparent;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .circle-btn:hover { background: #f0f2f4; }
+    .address-bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      border-radius: 18px;
+      background: #f1f3f4;
+      padding: 0 14px;
+      color: #5f6368;
+      font-size: 13px;
+    }
+    .address-bar span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .page {
+      min-height: calc(100vh - 84px);
+      padding: 28px 14px 46px;
+      background: linear-gradient(180deg, #f8fbfc 0, #eef4f7 260px, #e1e9ee 100%);
+    }
+    .inner {
+      width: min(960px, 100%);
+      margin: 0 auto;
+    }
+    .search-head {
+      border: 1px solid #d5dee5;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(46,70,86,.06);
+      padding: 20px;
+    }
+    .crumb {
+      margin-bottom: 12px;
+      color: #61707c;
+      font-size: 13px;
+    }
+    .crumb button {
+      border: 0;
+      padding: 0;
+      color: #0f668c;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      color: #18364d;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    .summary {
+      margin: 0;
+      color: #61707c;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+    .result-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .result-card {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 16px;
+      border: 1px solid #d5dee5;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(46,70,86,.06);
+      padding: 14px;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .result-card:hover {
+      border-color: #8fb9c4;
+      box-shadow: 0 10px 26px rgba(46,70,86,.1);
+    }
+    .thumb {
+      min-height: 112px;
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(6,72,100,.08), rgba(6,72,100,.28)),
+        linear-gradient(135deg, #a9d8e5 0 42%, #d5e4c2 43% 64%, #486b5d 65%);
+      position: relative;
+      overflow: hidden;
+    }
+    .thumb::after {
+      content: "景区主图占位";
+      position: absolute;
+      left: 10px;
+      bottom: 9px;
+      color: rgba(255,255,255,.9);
+      font-size: 12px;
+      text-shadow: 0 1px 3px rgba(0,0,0,.4);
+    }
+    .result-title {
+      margin: 0 0 8px;
+      color: #0f668c;
+      font-size: 19px;
+      line-height: 1.32;
+    }
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: #7a8792;
+      font-size: 12px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #3d4f5d;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+    .tag {
+      border-radius: 999px;
+      padding: 4px 8px;
+      color: #365868;
+      background: #edf5f7;
+      font-size: 12px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .home-btn {
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 14px;
+      color: #fff;
+      background: #0f668c;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    @media (max-width: 680px) {
+      .toolbar,
+      .result-card { grid-template-columns: 1fr; }
+      .nav-buttons,
+      .toolbar-tools { display: none; }
+      .thumb { min-height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="chrome" aria-label="浏览器窗口">
+    <div class="tab-strip">
+      <div class="tab"><span class="favicon"></span><span>南城通 - 搜索结果</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="nav-buttons">
+        <button class="circle-btn" id="backBtn" aria-label="返回南城通">‹</button>
+        <button class="circle-btn" aria-label="前进">›</button>
+        <button class="circle-btn" aria-label="刷新">↻</button>
+      </div>
+      <div class="address-bar">
+        <span>锁</span>
+        <span id="addressText">https://www.nanchengtong.local/search</span>
+      </div>
+      <div class="toolbar-tools">
+        <button class="circle-btn" aria-label="收藏">☆</button>
+        <button class="circle-btn" aria-label="菜单">⋮</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="inner">
+      <section class="search-head">
+        <div class="crumb"><button id="homeCrumb">南城通首页</button> / 搜索结果</div>
+        <h1>搜索结果</h1>
+        <p class="summary" id="resultSummary">正在读取搜索词。</p>
+      </section>
+
+      <section class="result-list" id="resultList" aria-label="搜索结果列表">
+      </section>
+
+      <div class="actions">
+        <button class="home-btn" id="homeBtn">返回首页</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function goHome() {
+      window.location.href = 'p05-nancheng-tong.html';
+    }
+
+    const resultList = document.getElementById('resultList');
+    const addressText = document.getElementById('addressText');
+    const params = new URLSearchParams(location.search);
+    const keyword = params.get('q') || '黎明湖';
+    const normalizedKeyword = keyword.replace(/\s+/g, '');
+    addressText.textContent = `https://www.nanchengtong.local/search?q=${encodeURIComponent(keyword)}`;
+
+    const results = [
+      {
+        href: 'p05-search-liming-lake.html',
+        title: '【景区推介】黎明湖风景区——城市绿心，南城会客厅',
+        source: '南城文化旅游网',
+        category: '景区景点',
+        date: '2024-03-12',
+        views: '8,467',
+        excerpt: '黎明湖风景区位于南城市吴桥区西北部，是南城市中心城区最大的天然淡水湖泊，也是市级重点生态保护区和国家AAA级旅游景区。',
+        tags: ['黎明湖', '文旅', '公共信息', '景区景点'],
+        keywords: ['黎明湖']
+      },
+      {
+        href: 'p05-notice-drowning.html',
+        title: '关于5月20日湖区溺水事件的情况通报',
+        source: '南城市黎明湖风景区管理处',
+        category: '通知公告',
+        date: '2025-05-22',
+        views: '14,203',
+        excerpt: '2025年5月20日深夜，黎明湖湖域发生一起溺水事件。通报披露了黎塘旧径步道、夜间照明、防护栏杆、整改措施及电子资料提交回执等情况。',
+        tags: ['溺水', '通知公告', '景区安全'],
+        keywords: ['溺水']
+      },
+      {
+        href: 'p05-forensic-code.html',
+        title: '吴桥区人民医院司法鉴定中心司法案例查询入口',
+        source: '吴桥区人民医院司法鉴定中心',
+        category: '司法鉴定',
+        date: '2025-05-28',
+        views: '内部系统',
+        excerpt: '该入口用于查询司法鉴定相关案例及法医影像归档资料。访问前需输入对应司法案例16位编码。',
+        tags: ['司法鉴定中心', '司法案例', '编码查询'],
+        keywords: ['司法鉴定中心']
+      }
+    ];
+
+    const matchedResults = results.filter((result) => {
+      return result.keywords.some((item) => normalizedKeyword === item);
+    });
+
+    function renderResult(result) {
+      return `
+        <a class="result-card" href="${result.href}" target="_blank" rel="noopener">
+          <div class="thumb"></div>
+          <div>
+            <h2 class="result-title">${result.title}</h2>
+            <div class="result-meta">
+              <span>${result.source}</span>
+              <span>${result.category}</span>
+              <span>${result.date}</span>
+              <span>浏览次数：${result.views}</span>
+            </div>
+            <p class="excerpt">${result.excerpt}</p>
+            <div class="tag-row">
+              ${result.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    if (matchedResults.length === 0) {
+      window.open(`p05-search-no-result.html?q=${encodeURIComponent(keyword)}`, '_blank', 'noopener');
+    } else {
+      document.getElementById('resultSummary').textContent = `搜索词：${keyword}。共找到 ${matchedResults.length} 条相关词条，请点击结果查看详情。`;
+      resultList.innerHTML = matchedResults.map(renderResult).join('');
+    }
+    document.getElementById('backBtn').addEventListener('click', goHome);
+    document.getElementById('homeBtn').addEventListener('click', goHome);
+    document.getElementById('homeCrumb').addEventListener('click', goHome);
+  </script>
+</body>
+</html>

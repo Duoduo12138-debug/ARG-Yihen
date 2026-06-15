@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P05-FORENSIC-CODE">
+  <meta name="trigger" content="P05 搜索司法鉴定中心后进入司法案例编码查询">
+  <title>吴桥区人民医院司法鉴定中心 - 司法案例查询</title>
+  <style>
+    * { box-sizing: border-box; }
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #1f2b35;
+      background: #eef3f6;
+    }
+    button,
+    input { font-family: inherit; }
+    .chrome { background: #f1f3f4; border-bottom: 1px solid #d8dde3; }
+    .tab-strip { height: 36px; display: flex; align-items: flex-end; padding: 6px 12px 0; }
+    .tab {
+      width: min(360px, 76vw);
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 8px 8px 0 0;
+      background: #fff;
+      border: 1px solid #d9dde2;
+      border-bottom-color: #fff;
+      color: #3c4043;
+      font-size: 12px;
+    }
+    .favicon { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #0f72a8, #42a981); }
+    .toolbar {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px 9px;
+      background: #fff;
+    }
+    .nav-buttons,
+    .toolbar-tools { display: flex; gap: 6px; }
+    .circle-btn {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      color: #5f6368;
+      background: transparent;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .circle-btn:hover { background: #f0f2f4; }
+    .address-bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      border-radius: 18px;
+      background: #f1f3f4;
+      padding: 0 14px;
+      color: #5f6368;
+      font-size: 13px;
+    }
+    .address-bar span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .page {
+      min-height: calc(100vh - 84px);
+      background: linear-gradient(180deg, #f8fbfc 0, #eef4f7 300px, #dfe8ed 100%);
+      padding: 28px 14px 46px;
+    }
+    .inner {
+      width: min(860px, 100%);
+      margin: 0 auto;
+    }
+    .masthead {
+      margin-bottom: 16px;
+      padding: 22px 24px;
+      border-radius: 10px;
+      color: #fff;
+      background:
+        linear-gradient(120deg, rgba(7,75,113,.95), rgba(42,135,119,.82)),
+        linear-gradient(160deg, #0b4e73, #3f8c70);
+      box-shadow: 0 10px 28px rgba(46,70,86,.12);
+    }
+    .masthead h1 {
+      margin: 0 0 7px;
+      font-size: clamp(25px, 4vw, 38px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+    .masthead p { margin: 0; color: rgba(255,255,255,.82); line-height: 1.7; font-size: 14px; }
+    .panel {
+      border: 1px solid #d5dee5;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(46,70,86,.06);
+      overflow: hidden;
+    }
+    .query-box {
+      padding: 24px;
+    }
+    .crumb {
+      margin-bottom: 14px;
+      color: #61707c;
+      font-size: 13px;
+    }
+    .crumb button {
+      border: 0;
+      padding: 0;
+      color: #0f668c;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      color: #18364d;
+      font-size: 26px;
+      letter-spacing: 0;
+    }
+    .prompt {
+      margin: 0 0 18px;
+      color: #465965;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+    .code-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .code-input {
+      min-width: 0;
+      height: 44px;
+      border: 1px solid #b9c8d2;
+      border-radius: 7px;
+      padding: 0 13px;
+      color: #17364b;
+      background: #fbfdfe;
+      font-size: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      outline: none;
+    }
+    .code-input:focus {
+      border-color: #0f72a8;
+      box-shadow: 0 0 0 3px rgba(15,114,168,.12);
+    }
+    .submit-btn {
+      height: 44px;
+      border: 0;
+      border-radius: 7px;
+      padding: 0 18px;
+      color: #fff;
+      background: #0f668c;
+      cursor: pointer;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .error {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid #e2b9b5;
+      border-radius: 7px;
+      color: #8b2f28;
+      background: #fff3f1;
+      font-size: 13px;
+    }
+    .error.active { display: block; }
+    .note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e3ebf0;
+      color: #71808b;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+    .glitch-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 1px, transparent 1px 5px),
+        linear-gradient(rgba(4, 9, 13, .18), rgba(1, 4, 7, .62));
+      overflow: hidden;
+    }
+    .glitch-layer::before,
+    .glitch-layer::after {
+      content: "";
+      position: absolute;
+      inset: -8%;
+      opacity: .75;
+      mix-blend-mode: screen;
+    }
+    .glitch-layer::before {
+      background:
+        linear-gradient(90deg, transparent 0 18%, rgba(122, 190, 220, .16) 18% 20%, transparent 20% 56%, rgba(255,255,255,.1) 56% 58%, transparent 58%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 9px);
+      animation: glitchSweep .16s steps(2, end) infinite;
+    }
+    .glitch-layer::after {
+      background:
+        radial-gradient(circle at 48% 44%, rgba(112, 154, 174, .18), transparent 18%),
+        linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.72));
+      animation: coldPulse .11s steps(2, end) infinite;
+    }
+    .cold-text {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(920px, calc(100vw - 36px));
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      color: #e9f7ff;
+      font-family: "KaiTi", "STKaiti", "Microsoft YaHei", serif;
+      font-size: clamp(34px, 7vw, 88px);
+      line-height: 1.1;
+      text-align: center;
+      letter-spacing: 0;
+      text-shadow:
+        3px 0 rgba(74, 172, 215, .65),
+        -3px 0 rgba(37, 56, 70, .85),
+        0 0 22px rgba(185, 223, 241, .42);
+      animation: coldText .92s steps(2, end) forwards;
+      animation-delay: .38s;
+    }
+    body.archive-glitch {
+      background: #05080a;
+    }
+    body.archive-glitch .glitch-layer {
+      display: block;
+      animation: layerCut .96s steps(1, end) forwards;
+    }
+    body.archive-glitch .chrome,
+    body.archive-glitch .page {
+      animation: pageSlip .08s steps(2, end) 14;
+      filter: grayscale(.64) contrast(1.48) brightness(.58) saturate(.42);
+    }
+    body.archive-glitch .page {
+      background:
+        linear-gradient(rgba(5, 8, 10, .34), rgba(0, 0, 0, .76)),
+        linear-gradient(180deg, #d9e1e4 0, #b8c2c8 280px, #1b2328 100%);
+    }
+    body.archive-glitch .masthead {
+      background:
+        linear-gradient(120deg, rgba(9,21,30,.96), rgba(19,52,59,.88)),
+        linear-gradient(160deg, #102638, #192a2e);
+    }
+    body.archive-glitch .panel {
+      background: #d9e0e3;
+      border-color: #7c8c93;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.16), 0 18px 48px rgba(0,0,0,.34);
+    }
+    @keyframes pageSlip {
+      0% { transform: translate(0, 0) skewX(0); }
+      18% { transform: translate(18px, -7px) skewX(-1deg); }
+      34% { transform: translate(-22px, 5px) skewX(1.4deg); }
+      52% { transform: translate(9px, 12px) skewX(.6deg); }
+      70% { transform: translate(-13px, -10px) skewX(-.8deg); }
+      100% { transform: translate(0, 0) skewX(0); }
+    }
+    @keyframes glitchSweep {
+      0% { transform: translateX(-12%) translateY(0); opacity: .15; }
+      20% { transform: translateX(18%) translateY(-4%); opacity: .9; }
+      45% { transform: translateX(-8%) translateY(7%); opacity: .35; }
+      70% { transform: translateX(5%) translateY(-9%); opacity: .86; }
+      100% { transform: translateX(0) translateY(0); opacity: .22; }
+    }
+    @keyframes coldPulse {
+      0%, 100% { opacity: .12; filter: brightness(.7); }
+      22% { opacity: .92; filter: brightness(1.35); }
+      46% { opacity: .24; filter: brightness(.58); }
+      64% { opacity: .78; filter: brightness(1.12); }
+    }
+    @keyframes layerCut {
+      0% { opacity: 0; }
+      8% { opacity: .96; }
+      16% { opacity: .1; }
+      24% { opacity: .9; }
+      34% { opacity: .2; }
+      45% { opacity: 1; }
+      58% { opacity: .38; }
+      72% { opacity: .96; }
+      100% { opacity: 1; }
+    }
+    @keyframes coldText {
+      0% { opacity: 0; transform: translate(-50%, -48%) scale(1.02); filter: blur(5px); }
+      18% { opacity: .18; transform: translate(calc(-50% + 21px), calc(-50% - 8px)) scale(1); filter: blur(0); }
+      28% { opacity: 0; transform: translate(calc(-50% - 17px), calc(-50% + 5px)) scale(.99); }
+      42% { opacity: .96; transform: translate(-50%, -50%) scale(1); }
+      55% { opacity: .22; transform: translate(calc(-50% + 8px), calc(-50% + 2px)) scale(1.01); }
+      66% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+    }
+    @media (max-width: 620px) {
+      .toolbar,
+      .code-form { grid-template-columns: 1fr; }
+      .nav-buttons,
+      .toolbar-tools { display: none; }
+      .submit-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="chrome" aria-label="浏览器窗口">
+    <div class="tab-strip">
+      <div class="tab"><span class="favicon"></span><span>司法案例查询</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="nav-buttons">
+        <button class="circle-btn" id="backBtn" aria-label="返回搜索结果">‹</button>
+        <button class="circle-btn" aria-label="前进">›</button>
+        <button class="circle-btn" aria-label="刷新">↻</button>
+      </div>
+      <div class="address-bar">
+        <span>锁</span>
+        <span>https://www.nanchengtong.local/forensic/case-query.html</span>
+      </div>
+      <div class="toolbar-tools">
+        <button class="circle-btn" aria-label="收藏">☆</button>
+        <button class="circle-btn" aria-label="菜单">⋮</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="inner">
+      <section class="masthead">
+        <h1>吴桥区人民医院司法鉴定中心</h1>
+        <p>司法案例查询 / 法医影像归档系统入口</p>
+      </section>
+
+      <section class="panel query-box">
+        <div class="crumb"><button id="homeCrumb">南城通首页</button> / 搜索结果 / 司法案例查询</div>
+        <h2>请输入需要查询的司法案例16位编码</h2>
+        <p class="prompt">系统将根据编码查询对应司法案例材料。编码校验通过后，可进入法医影像归档系统。</p>
+        <form class="code-form" id="codeForm">
+          <input class="code-input" id="caseCode" autocomplete="off" maxlength="19" placeholder="请输入16位编码" aria-label="司法案例16位编码">
+          <button class="submit-btn" type="submit">查询</button>
+        </form>
+        <div class="error" id="errorMsg">未查询到对应司法案例。请核对16位编码后重试。</div>
+        <div class="note">编码格式示例：字母与数字组合共16位。系统会自动忽略横杠与空格。</div>
+      </section>
+    </div>
+  </main>
+
+  <div class="glitch-layer" aria-hidden="true">
+    <div class="cold-text">明远 我好冷</div>
+  </div>
+
+  <script>
+    const VALID_CODE = 'WQSF2025PB001247';
+    const codeForm = document.getElementById('codeForm');
+    const caseCode = document.getElementById('caseCode');
+    const errorMsg = document.getElementById('errorMsg');
+    const initialCode = new URLSearchParams(window.location.search).get('code');
+    let archiveTransitioning = false;
+
+    function normalizeCode(value) {
+      return value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    function enterForensicReport() {
+      if (archiveTransitioning) return;
+      archiveTransitioning = true;
+      errorMsg.classList.remove('active');
+      document.body.classList.add('archive-glitch');
+
+      setTimeout(() => {
+        window.open('p05-forensic-opinion.html?code=' + encodeURIComponent(VALID_CODE), '_blank', 'noopener');
+      }, 1320);
+    }
+
+    codeForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const normalized = normalizeCode(caseCode.value);
+      if (normalized === VALID_CODE) {
+        enterForensicReport();
+        return;
+      }
+      errorMsg.classList.add('active');
+      caseCode.select();
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      window.location.href = 'p05-search-results.html?q=%E5%8F%B8%E6%B3%95%E9%89%B4%E5%AE%9A%E4%B8%AD%E5%BF%83';
+    });
+
+    document.getElementById('homeCrumb').addEventListener('click', () => {
+      window.location.href = 'p05-nancheng-tong.html';
+    });
+
+    if (initialCode) {
+      caseCode.value = initialCode;
+      caseCode.focus();
+      caseCode.select();
+    }
+  </script>
+</body>
+</html>

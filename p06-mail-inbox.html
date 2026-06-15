@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P06">
+  <title>邮箱 - Lin Wan</title>
+  <style>
+    :root {
+      --bg: #f2f4f7;
+      --surface: #ffffff;
+      --surface-dim: #f8f9fb;
+      --sidebar: #eef0f4;
+      --border: #e2e5ea;
+      --border-light: #eef0f3;
+      --text: #1a1c1e;
+      --text-secondary: #5f6368;
+      --text-muted: #80868b;
+      --accent: #2569a8;
+      --accent-light: #e8f0f8;
+      --accent-subtle: #f3f7fb;
+      --unread: #1a6fd4;
+      --star: #e8a81c;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md: 0 2px 8px rgba(0,0,0,.06);
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      --transition: .18s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button, input { font-family: inherit; font-size: inherit; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #ccd1d8; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #b0b6bf; }
+
+    /* ── App Shell ── */
+    .mail-app {
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 52px 1fr;
+      background: var(--bg);
+    }
+
+    /* ── Top Bar ── */
+    .mail-topbar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mail-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      user-select: none;
+    }
+
+    .mail-logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3478c7 0%, #1a5ba0 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(26,91,160,.25);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .back-link::before {
+      content: "←";
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .back-link:hover {
+      background: #f1f3f6;
+      color: var(--text);
+    }
+
+    .topbar-spacer { flex: 1; }
+
+    .sync-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .sync-info::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34a853;
+      box-shadow: 0 0 6px rgba(52,168,83,.35);
+    }
+
+    /* ── 3-panel Layout ── */
+    .mail-shell {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 236px 380px minmax(0, 1fr);
+    }
+
+    /* ── Folder Sidebar ── */
+    .folders {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .folders-section-label {
+      padding: 8px 12px 6px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .folder {
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 13.5px;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .folder:hover { background: rgba(0,0,0,.04); }
+
+    .folder.active {
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .folder-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      line-height: 1;
+      opacity: .7;
+      transition: opacity var(--transition);
+    }
+
+    .folder.active .folder-icon { opacity: 1; }
+
+    .folder-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .folder-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 10px;
+      background: #dde2e8;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      transition: all var(--transition);
+    }
+
+    .folder.active .folder-count {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* ── Mail List ── */
+    .mail-list {
+      background: var(--surface-dim);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .mail-list-header {
+      padding: 14px 16px 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-light);
+      user-select: none;
+    }
+
+    .mail-item {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--border-light);
+      background: transparent;
+      text-align: left;
+      padding: 14px 16px;
+      cursor: pointer;
+      color: var(--text);
+      display: grid;
+      grid-template-columns: 8px 1fr auto;
+      grid-template-rows: auto auto;
+      gap: 3px 12px;
+      align-items: start;
+      transition: background var(--transition);
+    }
+
+    .mail-item:hover { background: rgba(0,0,0,.025); }
+
+    .mail-item.active {
+      background: var(--accent-subtle);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .mail-item-unread-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--unread);
+      margin-top: 5px;
+      grid-row: 1;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .mail-item.unread .mail-item-unread-dot { opacity: 1; }
+
+    .mail-item-sender {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .mail-item.unread .mail-item-sender { font-weight: 600; color: #111; }
+
+    .mail-item-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      grid-column: 3;
+      grid-row: 1;
+      align-self: start;
+      margin-top: 1px;
+    }
+
+    .mail-item-subject {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      grid-column: 2 / 4;
+      grid-row: 2;
+    }
+
+    .mail-item.unread .mail-item-subject { color: var(--text); }
+
+    .mail-item-preview {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      grid-column: 2 / 4;
+      grid-row: 3;
+      margin-top: 1px;
+    }
+
+    /* hide preview row when not needed (compact) */
+    .mail-item:not(.unread) .mail-item-preview { display: none; }
+    .mail-item.active .mail-item-preview { display: block; }
+
+    /* ── Reader Panel ── */
+    .reader {
+      min-width: 0;
+      background: var(--surface);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reader-empty {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .reader-empty-inner {
+      text-align: center;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+
+    .reader-empty-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #f1f3f6;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      color: #c4cad2;
+    }
+
+    .reader-head {
+      padding: 32px 40px 20px;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--surface);
+    }
+
+    .reader-head h1 {
+      margin: 0 0 16px;
+      color: #111;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+    }
+
+    .reader-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
+    }
+
+    .reader-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .reader-meta-label {
+      color: var(--text-muted);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .reader-meta-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6b8eaa, #3d6280);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .reader-body {
+      flex: 1;
+      padding: 28px 40px 80px;
+      color: #2c2c2c;
+      line-height: 1.82;
+      font-size: 14.5px;
+    }
+
+    .reader-body p { margin: 0 0 12px; }
+    .reader-body p:last-child { margin-bottom: 0; }
+
+    .reader-body ul { margin: 0 0 16px; padding-left: 20px; }
+    .reader-body li { margin: 4px 0; }
+
+    .tag {
+      display: inline-block;
+      margin: 0 6px 14px 0;
+      padding: 3px 10px;
+      border-radius: 12px;
+      color: var(--accent);
+      background: var(--accent-light);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .01em;
+    }
+
+    .notice-box {
+      margin: 20px 0;
+      padding: 18px 20px;
+      border: 1px solid #dce6f0;
+      border-radius: var(--radius);
+      background: #f7f9fc;
+      line-height: 1.7;
+    }
+
+    .notice-box p { margin: 0 0 4px; }
+    .notice-box p:last-child { margin-bottom: 0; }
+
+    .archive-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      margin: 6px 0 16px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 2px 8px rgba(26,91,160,.2);
+    }
+
+    .archive-link::after { content: "→"; font-size: 15px; }
+
+    .archive-link:hover {
+      background: #1e5590;
+      box-shadow: 0 4px 14px rgba(26,91,160,.28);
+      transform: translateY(-1px);
+    }
+
+    .mail-signature {
+      margin-top: 28px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 18px;
+    }
+
+    .mail-signature p { margin: 0 0 2px; }
+
+    /* ── Credential Error Page ── */
+    .credential-wall {
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+    }
+
+    .credential-card {
+      text-align: center;
+      padding: 48px 40px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      max-width: 420px;
+      width: calc(100vw - 48px);
+    }
+
+    .credential-card-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e8eaee, #d5d9df);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+    }
+
+    .credential-card h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+    .credential-card p { color: var(--text-secondary); line-height: 1.6; margin: 0; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      .mail-shell { grid-template-columns: 200px 300px minmax(0, 1fr); }
+      .reader-head { padding: 24px 24px 16px; }
+      .reader-body { padding: 20px 24px 60px; }
+    }
+
+    @media (max-width: 860px) {
+      body { overflow-y: auto; }
+      .mail-app { height: auto; min-height: 100vh; }
+      .mail-shell { grid-template-columns: 1fr; }
+      .folders, .mail-list { border-right: 0; border-bottom: 1px solid var(--border); }
+      .folders { max-height: 200px; }
+      .mail-list { max-height: 360px; }
+      .reader { min-height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+  <main class="mail-app">
+    <div class="mail-topbar">
+      <button class="back-link" id="backBtn">返回电脑桌面</button>
+      <div class="mail-logo">
+        <span class="mail-logo-icon">✉</span>
+        <span>Lin Wan Mail</span>
+      </div>
+      <span class="topbar-spacer"></span>
+      <span class="sync-info">上次同步：5月19日 02:31</span>
+    </div>
+
+    <section class="mail-shell">
+      <aside class="folders" aria-label="邮箱文件夹">
+        <div class="folders-section-label">文件夹</div>
+        <button class="folder active" data-folder="inbox">
+          <span class="folder-icon">📥</span>
+          <span class="folder-name">收件箱</span>
+          <span class="folder-count">12</span>
+        </button>
+        <button class="folder" data-folder="starred">
+          <span class="folder-icon">⭐</span>
+          <span class="folder-name">星标邮件</span>
+          <span class="folder-count">2</span>
+        </button>
+        <button class="folder" data-folder="sent">
+          <span class="folder-icon">📤</span>
+          <span class="folder-name">已发送</span>
+          <span class="folder-count">8</span>
+        </button>
+        <button class="folder" data-folder="subscriptions">
+          <span class="folder-icon">📋</span>
+          <span class="folder-name">订阅通知</span>
+          <span class="folder-count">31</span>
+        </button>
+        <button class="folder" data-folder="spam">
+          <span class="folder-icon">🗑</span>
+          <span class="folder-name">垃圾邮件</span>
+          <span class="folder-count">0</span>
+        </button>
+      </aside>
+
+      <section class="mail-list" id="mailList" aria-label="邮件列表">
+        <div class="mail-list-header" id="mailListHeader">收件箱 · 12 封</div>
+      </section>
+
+      <article class="reader">
+        <div class="reader-head">
+          <h1 id="readerTitle"></h1>
+          <div class="reader-meta">
+            <span class="reader-meta-item">
+              <span class="reader-meta-label">发件人</span>
+              <span id="readerFrom"></span>
+            </span>
+            <span class="reader-meta-item">
+              <span class="reader-meta-label">时间</span>
+              <span id="readerTime"></span>
+            </span>
+            <span class="reader-meta-item">
+              <span class="reader-meta-label">收件人</span>
+              <span id="readerTo"></span>
+            </span>
+          </div>
+        </div>
+        <div class="reader-body" id="readerBody"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const MAIL_CACHE_KEY = 'linwanMailLocalCredentialUnlocked';
+    const hasCredentialParam = new URLSearchParams(window.location.search).get('credential') === 'local-cache';
+
+    if (hasCredentialParam) {
+      sessionStorage.setItem(MAIL_CACHE_KEY, '1');
+    }
+
+    if (sessionStorage.getItem(MAIL_CACHE_KEY) !== '1') {
+      document.body.innerHTML = `
+        <main class="credential-wall">
+          <div class="credential-card">
+            <div class="credential-card-icon">🔒</div>
+            <h1>需要本机凭据</h1>
+            <p>邮件客户端未检测到可用会话。<br>请先在林晚电脑中通过全盘搜索定位相关邮件缓存，再使用本机保存凭据进入邮箱。</p>
+          </div>
+        </main>
+      `;
+      throw new Error('mail credential required');
+    }
+
+    const mails = [
+      { title: '云空间容量提醒', from: '云服务 <no-reply@cloud.local>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月2日 08:30', starred: false, preview: '你的云空间容量即将不足。', folder: 'inbox', body: '<span class="tag">系统提醒</span><p>你的云空间容量即将不足。建议清理重复照片或升级容量。</p>' },
+      { title: '物业服务评价', from: '锦华苑物业 <service@jhy.local>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月4日 09:13', starred: false, preview: '感谢你对本次线上报修服务进行评价。', folder: 'inbox', body: '<span class="tag">物业通知</span><p>感谢你使用锦华苑物业线上服务。你的反馈对我们很重要。</p><p>如本次问题仍未解决，可在物业论坛继续补充说明。</p>' },
+      { title: '购物订单发货提醒', from: '网购平台 <notice@shop.local>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月6日 11:43', starred: false, preview: '你购买的收纳箱、证件袋、文件夹已发货。', folder: 'inbox', body: '<span class="tag">订单通知</span><p>你的订单已发货。</p><ul><li>透明收纳箱 x 2</li><li>证件袋 x 1</li><li>A4 文件夹 x 3</li></ul><p>预计送达时间：2025 年 5 月 7 日。</p>' },
+      { title: '2025年5月社会保险缴纳明细', from: '锦华明远建筑工程有限公司 人事部 <hr@jhmypc.local>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月7日 16:10', starred: false, preview: '5月社保已缴纳，个人部分合计1,287.60元。', folder: 'inbox', body: '<span class="tag">社保通知</span><p>林晚女士：</p><p>锦华明远建筑工程有限公司已为你缴纳 2025 年 5 月社会保险，明细如下：</p><div class="notice-box"><p><b>养老保险：</b>个人 680.00 元 | 单位 1,360.00 元</p><p><b>医疗保险：</b>个人 170.00 元 | 单位 510.00 元</p><p><b>失业保险：</b>个人 42.50 元 | 单位 42.50 元</p><p><b>工伤保险：</b>单位 34.00 元</p><p><b>生育保险：</b>单位 34.00 元</p><p style="margin-top:8px;"><b>个人合计：1,287.60 元</b></p></div><p>如有疑问请联系人事部。</p><div class="mail-signature"><p>锦华明远建筑工程有限公司 人事部</p></div>' },
+      { title: '【转发】中老年一定要知道的十个养生知识', from: '妈妈 <linwans_mom@mail.local>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月8日 20:44', starred: false, preview: '晚晚你看看这个，别总熬夜，眼睛又该疼了。', folder: 'inbox', body: '<span class="tag">转发</span><p><em>—— 以下是转发内容 ——</em></p><p><b>中老年一定要知道的十个养生知识</b></p><p>一、早起一杯温开水，清肠又养胃……</p><p>二、晚上十一点前必须睡觉，肝经当令……</p><p>三、少吃寒凉食物，女性尤其要注意……</p><p>（中间省略四条）</p><p>八、每天走六千步以上……</p><p>九、泡脚水温不要超过四十二度……</p><p>十、保持心情愉快，比什么补药都强。</p><p><em>—— 转发结束 ——</em></p><div class="notice-box"><p>妈妈附言：晚晚你看看这个，别总熬夜，眼睛又该疼了。这个文章写得挺好的，你照着做。爱你的妈妈。</p></div>' },
+      { title: '插画平台：恭喜！你的作品入选本周精选', from: '画萌网 <notice@huameng.art>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月9日 10:00', starred: true, preview: '你的作品《旧照片》已入选本周编辑精选，将获得首页推荐。', folder: 'inbox', body: '<span class="tag">平台通知</span><p>林晚，恭喜你！</p><p>你的作品 <b>《旧照片》</b> 已被选为本周编辑精选，将获得 5 月 9 日 - 5 月 15 日的首页推荐位。</p><p>本周共有 8 幅作品入选，你的作品被编辑评为"画面怀旧安静，有一种说不出的故事感"。</p><div class="mail-signature"><p>画萌网编辑团队</p></div>' },
+      { title: '插画平台：你收到了一条新评论', from: '画萌网 <notice@huameng.art>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月10日 14:33', starred: false, preview: '用户"铎铎"评论了你的作品《湖边》。', folder: 'inbox', body: '<span class="tag">互动通知</span><p>林晚，你好：</p><p>用户 <b>铎铎</b> 评论了你的作品 <b>《湖边》</b>：</p><div class="notice-box"><p>"姐姐这张的光影真的绝了，水面的反光处理得太细腻了。我已经推荐给朋友了！"</p></div><p>点击查看作品页并回复。</p><div class="mail-signature"><p>画萌网</p></div>' },
+      { title: '5月信用卡电子账单', from: '南城银行信用卡中心 <credit@nancheng-bank.local>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月12日 07:00', starred: false, preview: '你的信用卡5月账单已生成，还款日5月28日，应还3,246.80元。', folder: 'inbox', body: '<span class="tag">账单提醒</span><p>尊敬的林晚客户：</p><p>你的尾号 6201 信用卡 2025 年 5 月账单已生成：</p><div class="notice-box"><p><b>账单周期：</b>2025年4月12日 - 5月11日</p><p><b>应还金额：</b>人民币 3,246.80 元</p><p><b>最低还款：</b>人民币 324.68 元</p><p><b>还款日：</b>2025 年 5 月 28 日</p></div><p>本期消费共 14 笔，点击查看明细。</p><div class="mail-signature"><p>南城银行信用卡中心</p></div>' },
+      { title: '工资到账提醒', from: '南城银行 <noreply@nancheng-bank.local>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月15日 09:22', starred: false, preview: '你的尾号3387储蓄卡于5月15日转入人民币8,500.00元。', folder: 'inbox', body: '<span class="tag">账户通知</span><p>尊敬的林晚客户：</p><p>你的尾号 3387 储蓄卡于 2025 年 5 月 15 日 09:18 转入人民币 <b>8,500.00</b> 元，摘要：工资。</p><p>当前账户余额：人民币 32,614.73 元。</p><p>如有疑问，请拨打客服热线 95533。</p><div class="mail-signature"><p>南城银行</p></div>' },
+      { title: '密码修改成功提醒', from: '晚点再说账号服务 <support@later-talk.net>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月17日 19:05', starred: false, unread: true, preview: '你的晚点再说账号密码已于 5月17日 19:04 修改成功。', folder: 'inbox', body: '<span class="tag">账号安全</span><p>林晚，你好：</p><p>你的"晚点再说"账号密码已于 2025 年 5 月 17 日 19:04 修改成功。</p><p>若非本人操作，请立即通过下方链接冻结账号。</p><div class="mail-signature"><p>晚点再说账号服务</p></div>' },
+      { title: '账号安全提醒：旧邮箱验证已完成', from: '晚点再说账号服务 <support@later-talk.net>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月17日 21:12', starred: false, unread: true, preview: '你的旧邮箱验证已完成，账号找回申请进入人工审核。', folder: 'inbox', body: '<span class="tag">安全验证</span><p>林晚女士，你好：</p><p>你提交的旧邮箱验证已完成。账号找回申请已进入人工审核流程，审核结果将通过本邮箱通知。</p><p>若非本人操作，请尽快重置邮箱密码并撤销该申请。</p><div class="mail-signature"><p>晚点再说账号服务</p></div>' },
+      { title: '【晚点再说】账号申诉已通过，旧日志归档已恢复', from: '晚点再说账号服务 <support@later-talk.net>', to: '林晚 <linwanamy@mail.local>', time: '2025年5月18日 23:47', starred: true, unread: true, preview: '你提交的旧账号找回申请已审核通过。可通过临时链接查看归档内容。', folder: 'inbox', body: '<span class="tag">账号找回</span><span class="tag">旧站归档</span><p>林晚女士，你好：</p><p>你在 2025 年 5 月 17 日提交的"晚点再说"旧账号找回申请已通过人工审核。系统已根据你提供的注册邮箱、早期昵称及旧日志标题信息，恢复该账号下可读取的公开日志归档。</p><div class="notice-box"><p><b>恢复账号：</b>晚点再说 / 林晚</p><p><b>归档范围：</b>旧博客正文、公开 BBS 帖、部分评论索引</p><p><b>最后同步：</b>2025 年 5 月 18 日 23:59</p></div><p>请通过下方链接进入归档页面。该链接仅用于查看已恢复内容，暂不支持继续发布、删除或修改原始日志。</p><p><a class="archive-link" href="p07-linwan-old-blog-bbs.html" target="_blank" rel="noopener">打开旧日志归档</a></p><p>如需继续补全缺失页面，请在 7 日内保留本邮件。超过有效期后，临时归档地址可能会重新生成。</p><div class="mail-signature"><p>晚点再说账号服务</p><p>这是一封系统通知邮件，请勿直接回复。</p></div>' }
+    ];
+
+    const sentMails = [
+      { title: '生日快乐', to: '张明远 <zhangmingyuan@mail.local>', time: '2025年4月3日 00:03', preview: '明远，生日快乐。蛋糕在冰箱里。', folder: 'sent', body: '<span class="tag">已发送</span><p>明远，生日快乐。</p><p>蛋糕在冰箱里，是你喜欢的那种芝士的。我试了三次才做成型，卖相不太好但味道还行。你回来记得吃。</p><p>晚上等你回来。</p><p>晚。</p>' },
+      { title: '关于照明问题的补充说明', to: '锦华苑物业 <service@jhy.local>', time: '2025年4月18日 19:55', preview: '8栋西侧走廊灯已经不亮三天了，麻烦尽快处理。', folder: 'sent', body: '<span class="tag">已发送</span><p>补充说明：8栋西侧一层到三层走廊照明全部不亮，不是单层问题。已经三天了，老人小孩晚上出行很不安全。请尽快安排师傅检修，不要只回复收到就没了下文。谢谢。</p><p>林晚 / 8栋1202。</p>' },
+      { title: 'Re: 你上次说的那个画材店', to: '小禾 <xiaohe@mail.local>', time: '2025年4月25日 21:33', preview: '地址发你了，就在南城老街那边。', folder: 'sent', body: '<span class="tag">已发送</span><p>地址发你了，就在南城老街那边，文化宫旁边的小巷子里。老板是个退休的美术老师，东西比网上便宜很多。周六下午我有空，可以一起去。</p><p>晚。</p>' },
+      { title: '4月水电费分摊确认', to: '锦华苑物业 <service@jhy.local>', time: '2025年5月1日 11:20', preview: '已核对，确认无误。', folder: 'sent', body: '<span class="tag">已发送</span><p>4月账单已核对，水电费 187.40 元，公摊 42.10 元，合计 229.50 元，确认无误。已通过线上缴费完成。</p><p>林晚 / 8栋1202。</p>' },
+      { title: 'Re: 云空间容量提醒', to: '云服务 <no-reply@cloud.local>', time: '2025年5月2日 10:05', preview: '自动回复：已收到，我会尽快清理。', folder: 'sent', body: '<span class="tag">已发送</span><p>已收到容量提醒。近期我会清理一些旧备份文件。</p><p>林晚。</p>' },
+      { title: '插画委托确认：湖边系列第二张', to: '铎铎 <duoduo@mail.local>', time: '2025年5月3日 15:42', preview: '收到你的委托了，具体需求我确认一下。', folder: 'sent', body: '<span class="tag">已发送</span><span class="tag">工作</span><p>铎铎你好：收到你的委托了。湖边系列第二张我理解是延续第一张的风格，色调偏冷，主体还是湖面和远山对吗？交稿时间 5 月 20 日没问题，但最晚确认需求的时间是 5 月 15 日，之后我就排不开了。定金 30% 打到之前的账号就行。</p><p>林晚。</p>' },
+      { title: 'Re: 中老年一定要知道的十个养生知识', to: '妈妈 <linwans_mom@mail.local>', time: '2025年5月9日 09:14', preview: '收到啦妈妈，我会注意的。', folder: 'sent', body: '<span class="tag">已发送</span><p>收到啦妈妈，我会注意的。最近工作上有点忙，等这阵子过去我回去看你们。你跟我爸也注意身体。</p><p>晚晚。</p>' },
+      { title: 'Re: 婚礼场地照片', to: '闺蜜 <bestie@mail.local>', time: '2025年5月16日 22:51', preview: '好漂亮！！这个厅的灯光好好，你们定了吗？', folder: 'sent', body: '<span class="tag">已发送</span><p>好漂亮！！这个厅的灯光好好，你们定了吗？改天我们一起去看。不过最近我可能有点忙，旧账号那边出了点问题，等我弄好了跟你说。还有你上次说的事……到时候见面聊吧。</p><p>晚。</p>' }
+    ];
+
+    const subscriptionMails = [
+      { title: '南城一周天气预报（5月19日 - 5月25日）', from: '南城气象 <weather@nancheng.local>', time: '2025年5月19日 06:00', preview: '本周以多云为主，周三周四有阵雨，最高气温28°C。', folder: 'subscriptions', body: '<span class="tag">天气预报</span><p>南城一周天气预报（5月19日 - 5月25日）：</p><div class="notice-box"><p>周一 多云 18°C ~ 26°C</p><p>周二 多云转阴 19°C ~ 27°C</p><p>周三 阵雨 17°C ~ 24°C</p><p>周四 小到中雨 16°C ~ 22°C</p><p>周五 阴转多云 17°C ~ 25°C</p><p>周六 晴 18°C ~ 28°C</p><p>周日 晴转多云 19°C ~ 28°C</p></div><p>周三周四出行请携带雨具。黎明湖区域风力较大，请注意安全。</p><div class="mail-signature"><p>南城气象局</p></div>' },
+      { title: '南城一周天气预报（5月12日 - 5月18日）', from: '南城气象 <weather@nancheng.local>', time: '2025年5月12日 06:00', preview: '本周气温回升，周末最高可达30°C。', folder: 'subscriptions', body: '<span class="tag">天气预报</span><p>本周天气晴好为主，气温逐步回升，周末最高可达 30°C，请注意防暑。</p>' },
+      { title: '南城一周天气预报（5月5日 - 5月11日）', from: '南城气象 <weather@nancheng.local>', time: '2025年5月5日 06:00', preview: '五一假期后天气转凉，周二有零星小雨。', folder: 'subscriptions', body: '<span class="tag">天气预报</span><p>假期后天气转凉，周二有零星小雨，其余时间以多云为主。</p>' },
+      { title: '南城一周天气预报（4月28日 - 5月4日）', from: '南城气象 <weather@nancheng.local>', time: '2025年4月28日 06:00', preview: '五一假期天气晴好，适宜出行。', folder: 'subscriptions', body: '<span class="tag">天气预报</span><p>五一假期天气晴好，气温 18°C ~ 27°C，适宜出行。</p>' },
+      { title: '你的周报：画萌网本周热门作品速递', from: '画萌网 <digest@huameng.art>', time: '2025年5月18日 09:00', preview: '本周精选：水彩风景、古风人物、萌宠合集。', folder: 'subscriptions', body: '<span class="tag">平台周报</span><p>画萌网本周热门作品速递：水彩风景系列获最多收藏、古风人物插画持续霸榜、萌宠合集互动量破万。</p>' },
+      { title: '你的周报：画萌网本周热门作品速递', from: '画萌网 <digest@huameng.art>', time: '2025年5月11日 09:00', preview: '本周精选：光影练习、街景速写、食物水彩。', folder: 'subscriptions', body: '<span class="tag">平台周报</span><p>本周热门：光影练习类作品关注度上升、街景速写成新趋势。</p>' },
+      { title: '你的周报：画萌网本周热门作品速递', from: '画萌网 <digest@huameng.art>', time: '2025年5月4日 09:00', preview: '本周精选：五一特辑，出游写生作品精选。', folder: 'subscriptions', body: '<span class="tag">平台周报</span><p>五一特辑：出游写生作品精选，户外风景类投稿量翻倍。</p>' },
+      { title: '【限时特惠】南城银行信用卡五一专属优惠', from: '南城银行信用卡中心 <promo@nancheng-bank.local>', time: '2025年5月1日 10:00', preview: '五一期间刷卡享双倍积分，指定商户满200减30。', folder: 'subscriptions', body: '<span class="tag">银行促销</span><p>五一期间（5月1日 - 5月5日）刷南城银行信用卡享双倍积分，指定餐饮商户满 200 减 30。详情点击查看。</p>' },
+      { title: '【理财推荐】南城银行稳健理财季报', from: '南城银行理财部 <wealth@nancheng-bank.local>', time: '2025年4月20日 14:00', preview: '第二季度稳健理财产品上线，年化收益3.2%-4.5%。', folder: 'subscriptions', body: '<span class="tag">理财推广</span><p>第二季度稳健理财产品已上线，年化收益 3.2% - 4.5%，起购金额 1 万元。详询客服热线。</p>' },
+      { title: '锦华苑物业月报（4月）', from: '锦华苑物业 <bulletin@jhy.local>', time: '2025年5月1日 08:00', preview: '4月公共维修基金使用明细、5月消杀安排、电梯年检通知。', folder: 'subscriptions', body: '<span class="tag">物业月报</span><p>一、4月公共维修基金使用明细：8栋电梯更换照明灯 320 元、小区南门道闸维修 1,200 元。二、5月消杀安排：5月16日上午九点至十一点。三、电梯年检将于5月20日进行。</p>' },
+      { title: '锦华苑物业月报（3月）', from: '锦华苑物业 <bulletin@jhy.local>', time: '2025年4月1日 08:00', preview: '3月公共维修基金使用明细、4月绿化修剪通知。', folder: 'subscriptions', body: '<span class="tag">物业月报</span><p>3月维修基金使用明细及4月绿化修剪安排。</p>' },
+      { title: '锦华苑物业月报（2月）', from: '锦华苑物业 <bulletin@jhy.local>', time: '2025年3月1日 08:00', preview: '2月公共维修基金使用明细、春节期间安保安排。', folder: 'subscriptions', body: '<span class="tag">物业月报</span><p>2月维修基金使用明细及春节期间安保安排。</p>' },
+      { title: '南城通：你关注的"黎明湖"有新的政务公开信息', from: '南城通 <alert@nancheng-tong.local>', time: '2025年5月19日 10:15', preview: '黎明湖区域改造工程第二阶段将于5月25日启动。', folder: 'subscriptions', body: '<span class="tag">政务提醒</span><p>你关注的"黎明湖"标签有更新：黎明湖区域改造工程第二阶段将于 2025 年 5 月 25 日启动，施工期间南侧步道临时封闭。详情请登录南城通查看。</p>' },
+      { title: '南城通：你关注的"照明"有新的政务公开信息', from: '南城通 <alert@nancheng-tong.local>', time: '2025年5月18日 08:30', preview: '锦华苑8栋西侧照明问题已转交属地街道处理。', folder: 'subscriptions', body: '<span class="tag">政务提醒</span><p>你关注的"照明"标签有更新：锦华苑 8 栋西侧公共区域照明问题工单已转交属地街道，预计 5 个工作日内现场勘查。</p>' },
+      { title: '网购平台：你关注的"收纳"类商品有促销', from: '网购平台 <deals@shop.local>', time: '2025年5月15日 18:00', preview: '收纳用品满199减40，限时3天。', folder: 'subscriptions', body: '<span class="tag">促销通知</span><p>你关注的"收纳"类商品正在促销：满 199 减 40，限时 3 天。品牌包括你常买的乐扣、宜家等。</p>' },
+      { title: '网购平台：你关注的"画材"类商品有促销', from: '网购平台 <deals@shop.local>', time: '2025年5月8日 18:00', preview: '水彩纸、丙烯颜料限时8折。', folder: 'subscriptions', body: '<span class="tag">促销通知</span><p>你关注的"画材"类商品正在促销：水彩纸、丙烯颜料限时 8 折，部分品牌买二送一。</p>' },
+      { title: '网购平台：你关注的"厨具"类商品有促销', from: '网购平台 <deals@shop.local>', time: '2025年4月28日 18:00', preview: '不粘锅、料理机五一特价。', folder: 'subscriptions', body: '<span class="tag">促销通知</span><p>五一特价：不粘锅低至 99 元，料理机全场 7 折。</p>' },
+      { title: '云服务：你的照片备份已完成', from: '云服务 <no-reply@cloud.local>', time: '2025年5月16日 03:12', preview: '本次备份新增 47 张照片，当前已用空间 14.2GB / 15GB。', folder: 'subscriptions', body: '<span class="tag">备份提醒</span><p>你的自动照片备份已完成。本次新增 47 张照片，当前已用空间 14.2GB / 15GB，即将达到上限。</p>' },
+      { title: '云服务：你的照片备份已完成', from: '云服务 <no-reply@cloud.local>', time: '2025年5月9日 03:18', preview: '本次备份新增 23 张照片，当前已用空间 12.8GB / 15GB。', folder: 'subscriptions', body: '<span class="tag">备份提醒</span><p>自动备份完成，新增 23 张照片，已用 12.8GB / 15GB。</p>' },
+      { title: '云服务：你的照片备份已完成', from: '云服务 <no-reply@cloud.local>', time: '2025年5月2日 03:05', preview: '本次备份新增 31 张照片，当前已用空间 11.5GB / 15GB。', folder: 'subscriptions', body: '<span class="tag">备份提醒</span><p>自动备份完成，新增 31 张照片，已用 11.5GB / 15GB。</p>' },
+      { title: '南城晚报 · 每日新闻速览', from: '南城晚报 <news@nancheng-wanbao.local>', time: '2025年5月19日 07:30', preview: '黎明湖改造二期即将启动 / 南城三小获评市级示范校 / 本周天气。', folder: 'subscriptions', body: '<span class="tag">新闻速览</span><p><b>今日要闻：</b></p><p>· 黎明湖区域改造工程第二阶段将于 5 月 25 日启动，南侧步道将临时封闭约 45 天。</p><p>· 南城第三小学获评市级示范校。</p><p>· 南城至省城高铁新增早晚班次，6 月 1 日起运行。</p><p>· 本周三周四有降雨，出行请注意。</p>' },
+      { title: '南城晚报 · 每日新闻速览', from: '南城晚报 <news@nancheng-wanbao.local>', time: '2025年5月18日 07:30', preview: '锦华苑业主论坛活跃度全市第三 / 南城新增三个社区公园。', folder: 'subscriptions', body: '<span class="tag">新闻速览</span><p><b>今日要闻：</b></p><p>· 各小区业主论坛活跃度排名公布，锦华苑位列全市第三。</p><p>· 南城新增三个社区公园，分别位于城东、城南和黎明湖片区。</p><p>· 5·20 临近，鲜花预定激增。</p>' },
+      { title: '南城晚报 · 每日新闻速览', from: '南城晚报 <news@nancheng-wanbao.local>', time: '2025年5月17日 07:30', preview: '南城一季度GDP增长5.2% / 黎明湖水质检测达标。', folder: 'subscriptions', body: '<span class="tag">新闻速览</span><p><b>今日要闻：</b>南城一季度 GDP 增长 5.2%、黎明湖水质检测全部达标、南城老街改造方案征求意见中。</p>' },
+      { title: '画材店会员月刊 · 5月', from: '南城艺林画材 <newsletter@yilin-art.local>', time: '2025年5月1日 12:00', preview: '本月推荐：樱花水彩纸、温莎丙烯新品试用。', folder: 'subscriptions', body: '<span class="tag">商家 newsletter</span><p>本月推荐：樱花水彩纸新批次到货，温莎丙烯新品到店可免费试用。会员享 9 折。</p>' },
+      { title: '画材店会员月刊 · 4月', from: '南城艺林画材 <newsletter@yilin-art.local>', time: '2025年4月1日 12:00', preview: '本月推荐：荷尔拜因限定色、获多福水彩纸。', folder: 'subscriptions', body: '<span class="tag">商家 newsletter</span><p>本月推荐：荷尔拜因春季限定色到货，获多福水彩纸补货。</p>' },
+      { title: '画材店会员月刊 · 3月', from: '南城艺林画材 <newsletter@yilin-art.local>', time: '2025年3月1日 12:00', preview: '本月推荐：史明克水彩、炭笔素描套装。', folder: 'subscriptions', body: '<span class="tag">商家 newsletter</span><p>本月推荐：史明克水彩全系到货，入门炭笔素描套装特价。</p>' },
+      { title: '您的电子发票已开具', from: '网购平台 <invoice@shop.local>', time: '2025年5月7日 15:22', preview: '订单号 20250506438291 的电子发票已开具。', folder: 'subscriptions', body: '<span class="tag">发票通知</span><p>订单号 20250506438291 的电子发票已开具，金额 127.60 元。点击下载。</p>' },
+      { title: '您的电子发票已开具', from: '网购平台 <invoice@shop.local>', time: '2025年4月22日 16:10', preview: '订单号 20250422410922 的电子发票已开具。', folder: 'subscriptions', body: '<span class="tag">发票通知</span><p>订单号 20250422410922 的电子发票已开具，金额 89.00 元。</p>' },
+      { title: '账户安全提醒：检测到新设备登录', from: '画萌网 <security@huameng.art>', time: '2025年5月17日 19:12', preview: '你的账号于5月17日 19:11 在一台新设备上登录。', folder: 'subscriptions', body: '<span class="tag">安全提醒</span><p>你的画萌网账号于 2025 年 5 月 17 日 19:11 在一台新设备上登录。设备：Windows PC / Chrome 浏览器。地点：南城市。若非本人操作，请立即修改密码。</p>' },
+      { title: '账户安全提醒：密码修改成功', from: '画萌网 <security@huameng.art>', time: '2025年5月17日 19:15', preview: '你的画萌网账号密码已于5月17日修改。', folder: 'subscriptions', body: '<span class="tag">安全提醒</span><p>你的画萌网账号密码已于 2025 年 5 月 17 日 19:15 修改成功。若非本人操作，请联系客服。</p>' },
+      { title: '你的4月水电气费账单', from: '锦华苑物业 <billing@jhy.local>', time: '2025年5月1日 08:01', preview: '4月水电费187.40元 + 公摊42.10元 = 合计229.50元。', folder: 'subscriptions', body: '<span class="tag">物业账单</span><p>锦华苑 8栋1202 2025年4月费用明细：</p><div class="notice-box"><p>水费：32.80 元</p><p>电费：154.60 元</p><p>公摊电费：42.10 元</p><p><b>合计：229.50 元</b></p></div><p>已通过线上缴费完成，感谢您的配合。</p><div class="mail-signature"><p>锦华苑物业管理处</p></div>' }
+    ];
+
+    const allMailFolders = {
+      inbox: mails,
+      starred: mails.filter(function(m) { return m.starred; }),
+      sent: sentMails,
+      subscriptions: subscriptionMails,
+      spam: []
+    };
+
+    const mailList = document.getElementById('mailList');
+    const mailListHeader = document.getElementById('mailListHeader');
+    const readerTitle = document.getElementById('readerTitle');
+    const readerFrom = document.getElementById('readerFrom');
+    const readerTime = document.getElementById('readerTime');
+    const readerTo = document.getElementById('readerTo');
+    const readerBody = document.getElementById('readerBody');
+
+    var currentFolder = 'inbox';
+    var currentMailIndex = 0;
+
+    function getCurrentFolderMails() {
+      return allMailFolders[currentFolder] || [];
+    }
+
+    var folderLabels = {
+      inbox: '收件箱',
+      starred: '星标邮件',
+      sent: '已发送',
+      subscriptions: '订阅通知',
+      spam: '垃圾邮件'
+    };
+
+    function updateFolderCounts() {
+      document.querySelectorAll('.folder').forEach(function(btn) {
+        var folderName = btn.getAttribute('data-folder');
+        var count = (allMailFolders[folderName] || []).length;
+        var countEl = btn.querySelector('.folder-count');
+        if (countEl) countEl.textContent = count;
+      });
+    }
+
+    function renderList() {
+      var folderMails = getCurrentFolderMails();
+      mailList.innerHTML = folderMails.map(function(mail, index) {
+        var cls = 'mail-item';
+        if (index === currentMailIndex) cls += ' active';
+        if (mail.unread) cls += ' unread';
+        var sender = currentFolder === 'sent' ? ('收件人：' + mail.to) : mail.from;
+        var shortTime = mail.time.split(' ')[0]; // just the date part for list
+        var timeDisplay = mail.time.replace('2025年', '').replace(/0(\d)月/, '$1月').replace(/日/, '日 ');
+        return '<button class="' + cls + '" data-index="' + index + '">'
+          + '<span class="mail-item-unread-dot"></span>'
+          + '<span class="mail-item-sender">' + sender + '</span>'
+          + '<span class="mail-item-time">' + timeDisplay + '</span>'
+          + '<span class="mail-item-subject">' + mail.title + '</span>'
+          + '<span class="mail-item-preview">' + mail.preview + '</span>'
+          + '</button>';
+      }).join('');
+    }
+
+    function openMail(index) {
+      var folderMails = getCurrentFolderMails();
+      if (index < 0 || index >= folderMails.length) return;
+      currentMailIndex = index;
+      var mail = folderMails[index];
+      readerTitle.textContent = mail.title;
+      if (currentFolder === 'sent') {
+        readerFrom.textContent = mail.to;
+        readerTime.textContent = mail.time;
+        readerTo.textContent = '林晚 <linwanamy@mail.local>';
+      } else {
+        readerFrom.textContent = mail.from || '';
+        readerTime.textContent = mail.time;
+        readerTo.textContent = mail.to || '林晚 <linwanamy@mail.local>';
+      }
+      readerBody.innerHTML = mail.body || '';
+      document.querySelectorAll('.mail-item').forEach(function(item) {
+        item.classList.toggle('active', Number(item.dataset.index) === index);
+      });
+    }
+
+    function switchFolder(folderName) {
+      if (!allMailFolders[folderName]) return;
+      currentFolder = folderName;
+      currentMailIndex = 0;
+      document.querySelectorAll('.folder').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-folder') === folderName);
+      });
+      var folderMails = getCurrentFolderMails();
+      mailListHeader.textContent = (folderLabels[folderName] || folderName) + ' · ' + folderMails.length + ' 封';
+      renderList();
+      if (folderMails.length > 0) {
+        openMail(0);
+      } else {
+        readerTitle.textContent = '暂无邮件';
+        readerFrom.textContent = '';
+        readerTime.textContent = '';
+        readerTo.textContent = '';
+        readerBody.innerHTML = '<div class="reader-empty"><div class="reader-empty-inner"><div class="reader-empty-icon">📭</div><p>该文件夹暂无邮件</p></div></div>';
+      }
+    }
+
+    document.querySelectorAll('.folder').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        switchFolder(btn.getAttribute('data-folder'));
+      });
+    });
+
+    updateFolderCounts();
+    renderList();
+    openMail(0);
+
+    mailList.addEventListener('click', function(event) {
+      var item = event.target.closest('.mail-item');
+      if (!item) return;
+      openMail(Number(item.dataset.index));
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      window.location.href = 'p02-linwan-computer-hub.html';
+    });
+  </script>
+</body>
+</html>

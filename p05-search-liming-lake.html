@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P05-SEARCH-LIMING-LAKE">
+  <meta name="trigger" content="P05 南城通搜索结果页点击黎明湖词条预览">
+  <title>南城通 - 黎明湖风景区</title>
+  <style>
+    * { box-sizing: border-box; }
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #1f2b35;
+      background: #eef3f6;
+    }
+    button { font-family: inherit; }
+    .chrome { background: #f1f3f4; border-bottom: 1px solid #d8dde3; }
+    .tab-strip { height: 36px; display: flex; align-items: flex-end; padding: 6px 12px 0; }
+    .tab {
+      width: min(290px, 70vw);
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 8px 8px 0 0;
+      background: #fff;
+      border: 1px solid #d9dde2;
+      border-bottom-color: #fff;
+      color: #3c4043;
+      font-size: 12px;
+    }
+    .favicon { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #0f72a8, #42a981); }
+    .toolbar {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px 9px;
+      background: #fff;
+    }
+    .nav-buttons,
+    .toolbar-tools { display: flex; gap: 6px; }
+    .circle-btn {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      color: #5f6368;
+      background: transparent;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .circle-btn:hover { background: #f0f2f4; }
+    .address-bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      border-radius: 18px;
+      background: #f1f3f4;
+      padding: 0 14px;
+      color: #5f6368;
+      font-size: 13px;
+    }
+    .address-bar span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .page {
+      min-height: calc(100vh - 84px);
+      background: linear-gradient(180deg, #f8fbfc 0, #eef4f7 280px, #e1e9ee 100%);
+    }
+    .inner {
+      width: min(1080px, calc(100vw - 28px));
+      margin: 0 auto;
+    }
+    .masthead {
+      padding: 30px 0 26px;
+      color: #fff;
+      background:
+        linear-gradient(120deg, rgba(7,75,113,.92), rgba(42,135,119,.82)),
+        linear-gradient(160deg, #0b4e73, #3f8c70);
+    }
+    .masthead h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+    .masthead p { margin: 0; color: rgba(255,255,255,.84); line-height: 1.7; }
+    .breadcrumb {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #61707c;
+      font-size: 13px;
+    }
+    .breadcrumb button {
+      border: 0;
+      padding: 0;
+      color: #0f668c;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 18px;
+      padding-bottom: 42px;
+    }
+    .panel {
+      border: 1px solid #d5dee5;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(46,70,86,.06);
+      overflow: hidden;
+    }
+    .article-head {
+      padding: 20px 22px 18px;
+      border-bottom: 1px solid #e4ebf0;
+    }
+    .article-head h2 {
+      margin: 0 0 12px;
+      color: #18364d;
+      font-size: 26px;
+      line-height: 1.24;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #7a8792;
+      font-size: 13px;
+    }
+    .content {
+      padding: 22px;
+      line-height: 1.92;
+      color: #344655;
+      font-size: 14px;
+    }
+    .content h3 {
+      margin: 26px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #1b7f76;
+      color: #17364b;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+    .content h4 {
+      margin: 18px 0 6px;
+      color: #20485f;
+      font-size: 16px;
+    }
+    .content p { margin: 0 0 12px; }
+    .content ul,
+    .content ol { margin: 8px 0 14px 22px; padding: 0; }
+    .content li { margin: 6px 0; }
+    .lead {
+      margin: 0 0 16px;
+      color: #263c4d;
+      font-size: 15px;
+    }
+    .source-line {
+      display: grid;
+      gap: 4px;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-left: 4px solid #0f72a8;
+      background: #f1f7fa;
+      color: #3e5363;
+      font-size: 13px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+    .article-photo {
+      margin: 18px 0 20px;
+      border: 1px solid rgba(16,92,104,.22);
+      border-radius: 8px;
+      background: #f7fbfc;
+      overflow: hidden;
+    }
+    .article-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .photo-grid .article-photo {
+      margin: 0;
+    }
+    .note {
+      margin: 18px 0;
+      padding: 12px 14px;
+      border: 1px solid #dce8ed;
+      border-radius: 8px;
+      background: #fbfdfe;
+      color: #566873;
+      font-size: 13px;
+    }
+    .footer-source {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #e3ebf0;
+      color: #71808b;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .side {
+      padding: 15px;
+    }
+    .side h3 {
+      margin: 0 0 12px;
+      color: #18364d;
+      font-size: 16px;
+    }
+    .side-list {
+      display: grid;
+      gap: 10px;
+      color: #52616d;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .side-card {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e3ebf0;
+    }
+    .side-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #18364d;
+      font-size: 14px;
+    }
+    .back-home {
+      margin-top: 18px;
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 14px;
+      color: #fff;
+      background: #0f668c;
+      cursor: pointer;
+    }
+    @media (max-width: 860px) {
+      .toolbar,
+      .layout,
+      .photo-grid { grid-template-columns: 1fr; }
+      .nav-buttons,
+      .toolbar-tools { display: none; }
+      .content { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="chrome" aria-label="浏览器窗口">
+    <div class="tab-strip">
+      <div class="tab"><span class="favicon"></span><span>南城通 - 黎明湖风景区</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="nav-buttons">
+        <button class="circle-btn" id="backBtn" aria-label="返回南城通">‹</button>
+        <button class="circle-btn" aria-label="前进">›</button>
+        <button class="circle-btn" aria-label="刷新">↻</button>
+      </div>
+      <div class="address-bar">
+        <span>锁</span>
+        <span>https://www.nanchengtong.local/search/liming-lake</span>
+      </div>
+      <div class="toolbar-tools">
+        <button class="circle-btn" aria-label="收藏">☆</button>
+        <button class="circle-btn" aria-label="菜单">⋮</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="masthead">
+      <div class="inner">
+        <h1>黎明湖风景区</h1>
+        <p>南城文化旅游网 &gt; 景区景点 &gt; 黎明湖风景区</p>
+      </div>
+    </section>
+
+    <div class="inner breadcrumb">
+      <button id="homeCrumb">南城通首页</button>
+      <span>/</span>
+      <span>搜索结果</span>
+      <span>/</span>
+      <span>黎明湖</span>
+    </div>
+
+    <div class="inner layout">
+      <article class="panel">
+        <div class="article-head">
+          <h2>【景区推介】黎明湖风景区——城市绿心，南城会客厅</h2>
+          <div class="meta">
+            <span>发布单位：南城市文化和旅游局</span>
+            <span>发布时间：2024-03-12</span>
+            <span>浏览次数：8,467</span>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="source-line">
+            <span>栏目：南城文旅 / 景区景点</span>
+            <span>检索关键词：黎明湖</span>
+          </div>
+
+          <figure class="article-photo">
+            <img src="assets/Liming Lake/黎明湖风景区主视觉.png" alt="黎明湖风景区主视觉">
+          </figure>
+
+          <p class="lead">黎明湖风景区位于南城市吴桥区西北部，总占地面积约2,160亩，其中湖域面积1,280亩，是南城市中心城区最大的天然淡水湖泊，也是市级重点生态保护区和国家AAA级旅游景区。自2009年景观改造工程竣工开放以来，黎明湖已成为南城市民休闲健身、亲子游憩、情侣打卡的首选目的地之一，年均接待游客逾120万人次。</p>
+
+          <h3>◆ 景区概况</h3>
+          <p>黎明湖古称“黎塘”，始见于清嘉庆《南城县志》，因湖东岸原有黎姓渔村聚居而得名。民间另有一说，称此湖朝东开阔，每逢晴日，天光最早映入湖面，“黎明先至此处”，故而得名。此说虽无文献佐证，但因意象优美，在本地居民中流传甚广，也被许多游客视为黎明湖最动人的注脚。</p>
+          <p>2003年，黎明湖纳入南城市城市生态总体规划。2006年至2009年间完成三期景观改造工程，包括环湖绿道铺设、岸线生态修复、景观植被优化及配套设施建设等，总投资约1.2亿元。2011年获评国家AAA级旅游景区，2019年入选“南城市十大城市名片”市民票选第三名。</p>
+          <p>湖区平均水深3.2米，最深处位于湖心西北侧水域，约6.7米，系原河道冲刷形成的天然深槽。水质常年维持在地表水Ⅲ类标准，湖中分区种植有菖蒲、芦苇、荷花、睡莲等水生植物带共计约85亩，兼具生态净化与景观功能。每年6月下旬至8月，湖西南侧荷花区进入盛花期，是景区夏季的标志性景观。</p>
+
+          <h3>◆ 主要景点</h3>
+          <div class="photo-grid">
+            <figure class="article-photo">
+              <img src="assets/Liming Lake/环湖绿道.png" alt="环湖绿道">
+            </figure>
+            <figure class="article-photo">
+              <img src="assets/Liming Lake/湖心浮桥.png" alt="湖心浮桥">
+            </figure>
+          </div>
+
+          <h4>▸ 环湖绿道</h4>
+          <p>全长约6.8公里，路面宽2.5米，全程平坦无台阶，采用透水混凝土铺装，适宜步行、慢跑及骑行。沿途设有休憩亭廊12座、木质观景平台5处、生态观鸟台3处。绿道两侧交替分布银杏、水杉、垂柳、樱花等乔木约3,400株，四季景观各有特色。春季樱花段（南门至东门段，约1.2公里）尤为热门，花期通常在3月中旬至4月上旬，盛花期日均游客量可达8,000人次。</p>
+
+          <h4>▸ 黎明晨曦观景台</h4>
+          <p>位于湖东岸地势最高点，海拔约47米，是景区标志性打卡地点。因面朝湖面正东方向，日出时水天一色，光线从湖面尽头铺展而来，被本地摄影爱好者称为“南城最美日出机位”。晨曦观景台同时也是夜间观赏城市天际线的理想地点，天气晴好时可远眺吴桥区及市中心灯光带。</p>
+
+          <h4>▸ 湖心浮桥</h4>
+          <p>连接南北两岸，全长约220米，桥面宽1.8米，距水面约1.2米。桥体为钢结构浮筒组合，行走时有轻微浮动感，步行通过约需8分钟。浮桥中段设有一处六角观景亭，可近距离观赏湖心水域。因桥面较窄，高峰时段将实施单向通行管理。</p>
+
+          <h4>▸ 芦荡湿地区</h4>
+          <p>位于湖西北角，面积约120亩，地势低洼，常年水位较浅，是天然的湿地滩涂生态系统。该区域为候鸟栖息保护区，每年11月至次年2月有白鹭、苍鹭、绿头鸭等越冬水鸟栖息，观测记录显示物种数量达40余种。为保护生态环境，芦荡湿地区设有专用木栈观鸟道，游客须沿栈道通行，禁止进入滩涂区域。</p>
+
+          <h4>▸ 南岸长椅带</h4>
+          <p>南门入园后沿湖岸向西延伸约800米的步道沿线，等距设置木质景观长椅共32座，面朝湖面，背靠垂柳。因视野开阔、环境安静，这一区域深受情侣和家庭游客喜爱，周末及节假日午后常有较高使用率。不少本地市民将此处称为“表白长椅带”——据景区2023年游客调查，约有17%的受访情侣表示曾在此区域有过“重要的感情经历”。</p>
+
+          <h3>◆ 浪漫文化与城市记忆</h3>
+          <div class="photo-grid">
+            <figure class="article-photo">
+              <img src="assets/Liming Lake/湖南岸长椅带.png" alt="南岸长椅带">
+            </figure>
+          </div>
+          <p>黎明湖在南城本地的情感文化中占有独特位置。</p>
+          <p>“黎明”二字本身即带有“新的开始”的美好寓意，加之湖区环境宜人、四季景致优美，黎明湖长期以来是南城市民约会、散步、求婚的热门场所。据不完全统计，景区自开放以来已累计见证超过200场求婚活动。2022年“520”期间，景区与南城市民政局联合举办“黎明之约”户外集体颁证仪式，共有36对新人在湖畔领取结婚证书，相关报道被多家省级媒体转载。</p>
+          <p>每年七夕前后，景区会在环湖绿道悬挂景观灯带，南岸长椅带区域增设临时花艺装置，并延长夜间开放时间至23:00。该活动已连续举办四届，成为南城本地颇具影响力的节庆品牌，2024年七夕夜单日入园游客达1.6万人次，创景区单日客流新高。</p>
+          <p>此外，湖心浮桥因“走过浮桥，感情不摇”的谐音梗在社交媒体上走红，成为年轻情侣的热门打卡项目。不少游客在浮桥中段观景亭的栏杆上系挂同心锁或许愿丝带。景区对此持开放态度，每季度进行一次统一清理回收，并将回收物品在景区服务中心展示一周，供物主认领。</p>
+          <p>在本地社交平台及生活类APP上，“南城约会去哪里”的推荐帖中，黎明湖常年位居前三。有网友总结称：“在南城谈恋爱，没去过黎明湖，等于没谈过。”</p>
+
+          <h3>◆ 交通指引</h3>
+          <ul>
+            <li><strong>公交：</strong>乘坐17路、52路、环城6路至“黎明湖南门”站下车，步行约3分钟可达南门入口。乘坐28路、63路至“吴桥公园”站下车，步行约8分钟可达东门入口。</li>
+            <li><strong>自驾：</strong>导航至“黎明湖风景区南门停车场”，车位约280个，收费标准为小型车5元/小时，大型车10元/小时，24小时最高收费30元。东门停车场车位约80个，收费标准相同。</li>
+            <li><strong>地铁：</strong>2号线黎明湖站B出口，沿吴桥西路向北步行约10分钟至景区东门。</li>
+            <li><strong>共享单车/电动车：</strong>景区南门、东门外均设有共享单车及电动车停放点。</li>
+          </ul>
+
+          <h3>◆ 开放时间及票务</h3>
+          <p>景区全年免费开放，无需预约。</p>
+          <p>常规开放时间：</p>
+          <ul>
+            <li>4月1日—10月31日　05:30—22:00</li>
+            <li>11月1日—次年3月31日　06:30—21:00</li>
+            <li>特殊节庆活动期间开放时间另行公告</li>
+          </ul>
+          <p>景区内公共卫生间开放时间与景区同步，南门、东门、湖心浮桥北端及芦荡湿地区栈道入口处各设一处。</p>
+
+          <h3>◆ 安全须知及游览提示</h3>
+          <figure class="article-photo">
+            <img src="assets/Liming Lake/湖西北侧或芦荡湿地区警示区域.png" alt="湖西北侧湿地警示区域">
+          </figure>
+          <ol>
+            <li>景区湖域面积较大，水岸线全长约7.5公里。目前已完成护栏安装的岸段约占总岸线的58%，主要集中在南门至东门段及长椅带区域。<strong>其余岸段，特别是芦荡湿地区周边及湖西北侧步道，部分路段紧邻水面且未设置物理隔离设施</strong>，请游客自觉遵守安全警示标志，勿靠近水边、勿翻越警示带。</li>
+            <li><strong>湖区夜间照明方面：</strong>南门至东门段环湖绿道及南岸长椅带区域已实现全覆盖景观照明；东门至北门段部分路段为间隔照明；<strong>湖西北侧步道及芦荡湿地周边目前尚未纳入照明工程</strong>，夜间光线条件较差。据景区管理处统计，景区总体夜间照明覆盖率约为62%。<strong>建议夜间游览选择照明条件较好的主要道路，避免进入偏僻路段，结伴同行。</strong></li>
+            <li>湖区禁止下列行为：野泳（湖区全域）；非指定区域垂钓；向湖中投放或放生任何生物；在非指定区域使用明火及烧烤设备；攀爬景观设施、雕塑及护栏。</li>
+            <li>未成年人须在成年监护人陪同下入园游览。</li>
+            <li>湖心浮桥遇4级以上大风或雷雨天气将临时关闭，以景区现场公告为准。</li>
+            <li>如遇突发情况，请第一时间联系最近的景区工作人员或拨打以下电话：景区管理处值班电话 0512-XXXX-3190；景区南门警务室 0512-XXXX-3191；急救/报警 120 / 110。</li>
+          </ol>
+
+          <h3>◆ 周边配套</h3>
+          <ul>
+            <li>景区南门外商业街设有餐饮店铺约15家，便利店2家，提供基础餐饮及购物服务。</li>
+            <li>南门停车场旁设有公共卫生间、母婴室及无障碍通道。</li>
+            <li>景区东门外500米处有吴桥区人民医院急诊中心。</li>
+            <li>景区内暂不提供自行车及游船租赁服务（相关项目规划中）。</li>
+          </ul>
+
+          <h3>◆ 联系方式</h3>
+          <ul>
+            <li>景区管理处：0512-XXXX-3190</li>
+            <li>投诉建议：0512-XXXX-3199</li>
+            <li>官方微信公众号：南城黎明湖风景区</li>
+          </ul>
+
+          <div class="footer-source">
+            <div>来源：南城市文化和旅游局</div>
+            <div>编辑：市文旅局宣传科　刘洋</div>
+            <div>审核：吴桥区文旅发展中心</div>
+            <div>最后更新：2024-03-12</div>
+          </div>
+
+          <button class="back-home" id="homeBtn">返回南城通首页</button>
+        </div>
+      </article>
+
+      <aside class="panel side">
+        <h3>词条信息</h3>
+        <div class="side-list">
+          <span>名称：黎明湖风景区</span>
+          <span>分类：景区景点</span>
+          <span>等级：国家AAA级旅游景区</span>
+          <span>位置：南城市吴桥区西北部</span>
+          <span>开放：全年免费开放</span>
+          <span>检索方式：固定关键词“黎明湖”</span>
+        </div>
+        <div class="side-card side-list">
+          <strong>重点信息</strong>
+          <span>湖西北侧最深水域约6.7米</span>
+          <span>湖西北侧步道及芦荡湿地周边夜间光线较差</span>
+          <span>部分临水路段未设置物理隔离设施</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    function goHome() {
+      window.location.href = 'p05-nancheng-tong.html';
+    }
+    document.getElementById('backBtn').addEventListener('click', goHome);
+    document.getElementById('homeBtn').addEventListener('click', goHome);
+    document.getElementById('homeCrumb').addEventListener('click', goHome);
+  </script>
+</body>
+</html>

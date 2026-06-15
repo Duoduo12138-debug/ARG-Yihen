@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P01-COMPUTER">
+  <meta name="owner" content="Lin Wan">
+  <title>林晚的电脑</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #edf4fb;
+      background: #0b1117;
+      overflow: hidden;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .computer {
+      min-height: 100vh;
+      position: relative;
+      background:
+        linear-gradient(rgba(15, 24, 31, .28), rgba(6, 8, 10, .72)),
+        radial-gradient(circle at 72% 34%, rgba(215, 231, 243, .18), transparent 11%),
+        radial-gradient(circle at 77% 40%, rgba(110, 150, 172, .3), transparent 28%),
+        linear-gradient(135deg, #233848, #121920 54%, #0d0d10);
+    }
+
+    .computer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,.026) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: .18;
+    }
+
+    .topbar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: relative;
+      z-index: 3;
+      background: rgba(8, 12, 16, .66);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: 13px;
+      color: #eaf1f8;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      white-space: nowrap;
+    }
+
+    .system-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #dfe8f1;
+      box-shadow: 0 0 12px rgba(255,255,255,.5);
+    }
+
+    .desktop {
+      position: relative;
+      z-index: 1;
+      min-height: calc(100vh - 34px);
+      padding: 26px;
+    }
+
+    .icons {
+      width: 232px;
+      display: grid;
+      grid-template-columns: repeat(2, 96px);
+      gap: 18px 28px;
+    }
+
+    .desktop-icon {
+      width: 96px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #f4f8fc;
+      text-align: center;
+      cursor: pointer;
+      text-shadow: 0 1px 5px rgba(0,0,0,.68);
+    }
+
+    .desktop-icon:hover .icon-box,
+    .desktop-icon:focus-visible .icon-box {
+      outline: 2px solid rgba(255,255,255,.72);
+      outline-offset: 4px;
+      transform: translateY(-2px);
+    }
+
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 8px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,.25);
+      box-shadow: 0 10px 22px rgba(0,0,0,.28);
+      transition: transform .18s ease;
+    }
+
+    .icon-name {
+      display: block;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .mail { background: linear-gradient(160deg, #4b8fe0, #183d71); }
+    .photo { background: linear-gradient(160deg, #d67970, #743151); }
+    .note { background: linear-gradient(160deg, #e8c35f, #8b702b); }
+    .wechat { background: linear-gradient(160deg, #71ca7a, #23603f); }
+    .cloud { background: linear-gradient(160deg, #9fb3c1, #4f5c66); }
+    .trash { background: linear-gradient(160deg, #c6ccd2, #555d66); }
+    .search { background: linear-gradient(160deg, #58b9b8, #29566b); }
+    .folder { background: linear-gradient(160deg, #75717f, #302e36); }
+    .browser { background: linear-gradient(160deg, #ffd84f, #2f7dd3 58%, #3aac65); }
+
+    .calendar-widget {
+      position: absolute;
+      right: 28px;
+      top: 28px;
+      width: min(360px, calc(100vw - 56px));
+      padding: 0;
+      text-align: left;
+      border-radius: 8px;
+      background: rgba(10, 14, 18, .48);
+      border: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(16px);
+      color: #e6eef6;
+      box-shadow: 0 18px 42px rgba(0,0,0,.24);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .calendar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.055);
+      font-size: 13px;
+    }
+
+    .calendar-body {
+      padding: 13px 14px 15px;
+    }
+
+    .date-big {
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .date-list {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: #c6d2de;
+    }
+
+    .date-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      padding-bottom: 7px;
+    }
+
+    .date-item b {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .notice {
+      position: absolute;
+      left: 26px;
+      bottom: 92px;
+      width: min(390px, calc(100vw - 52px));
+      padding: 13px 15px;
+      border-radius: 9px;
+      background: rgba(6, 9, 12, .54);
+      border: 1px solid rgba(255,255,255,.11);
+      backdrop-filter: blur(14px);
+      color: #dfe8f0;
+      line-height: 1.65;
+      font-size: 13px;
+    }
+
+    .dock {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(236, 242, 247, .16);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(18px);
+    }
+
+    .dock-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 6px 14px rgba(0,0,0,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .dock-icon::before {
+      content: "";
+      width: 28px;
+      height: 28px;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,.28));
+    }
+
+    .dock-icon.mail::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='9' y='16' width='46' height='34' rx='5' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M12 20l20 17L52 20' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .dock-icon.note::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M17 10h24l8 8v36H17z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M40 10v11h11M24 31h18M24 41h16' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    .dock-icon.wechat::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M27 20c-10 0-18 6-18 14 0 4 2 7 5 10l-2 7 8-4c2 1 5 1 7 1 10 0 18-6 18-14S37 20 27 20z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M38 30c9 1 16 6 16 13 0 3-2 6-5 8l2 5-7-3c-2 1-4 1-6 1-5 0-10-2-13-5' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='34' r='2.5' fill='%23fff'/%3E%3Ccircle cx='32' cy='34' r='2.5' fill='%23fff'/%3E%3C/svg%3E");
+    }
+
+    .dock-icon.search::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='28' cy='28' r='16' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M40 40l13 13' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    .dock-icon.cloud::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M22 47h24c6 0 11-4 11-10 0-5-4-9-9-10-2-8-8-13-17-13-8 0-14 5-16 12-5 1-8 5-8 10 0 6 5 11 15 11z' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .dock-icon.photo::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='11' y='14' width='42' height='36' rx='5' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='42' cy='25' r='4' fill='%23fff'/%3E%3Cpath d='M16 45l12-13 9 9 6-6 7 10' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .dock-icon.trash::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 21h24M26 21V15h12v6M25 28v17M32 28v17M39 28v17M22 21l3 31h14l3-31' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .dock-icon.browser::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M10 32h44M32 10c7 7 10 14 10 22s-3 15-10 22M32 10c-7 7-10 14-10 22s3 15 10 22' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .window-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .app-window {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: min(760px, calc(100vw - 36px));
+      max-height: min(720px, calc(100vh - 70px));
+      display: none;
+      flex-direction: column;
+      color: #1e2932;
+      background: #f3f5f7;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 10px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.52);
+      pointer-events: auto;
+      overflow: hidden;
+    }
+
+    .app-window.active {
+      display: flex;
+    }
+
+    .window-head {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 13px;
+      background: linear-gradient(#f9fafb, #dce2e7);
+      border-bottom: 1px solid #c0c9d1;
+    }
+
+    .traffic {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .close-btn {
+      border: 0;
+      background: #ff6058;
+      cursor: pointer;
+    }
+
+    .yellow { background: #ffbd2e; }
+    .green { background: #28c840; }
+
+    .window-title {
+      margin-left: 8px;
+      color: #46515b;
+      font-size: 13px;
+    }
+
+    .window-body {
+      padding: 18px;
+      overflow-y: auto;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 16px;
+      min-height: 430px;
+    }
+
+    .side-list {
+      border-right: 1px solid #d5dce2;
+      padding-right: 12px;
+    }
+
+    .list-item {
+      width: 100%;
+      border: 0;
+      border-radius: 6px;
+      padding: 10px;
+      background: transparent;
+      text-align: left;
+      color: #26323d;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .list-item.active,
+    .list-item:hover {
+      background: #dfe8f0;
+    }
+
+    .muted {
+      color: #65717d;
+    }
+
+    .login-box {
+      max-width: 380px;
+      margin: 36px auto;
+      padding: 26px;
+      border-radius: 10px;
+      border: 1px solid #d0d8df;
+      background: #fff;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 32%, #f6d7c4 0 22%, transparent 23%),
+        radial-gradient(circle at 50% 76%, #3d4650 0 34%, transparent 35%),
+        #8fa6b8;
+    }
+
+    .wechat-login-avatar {
+      width: 78px;
+      height: 78px;
+      background: url("assets/linwan-wechat-avatar.png") center / cover no-repeat;
+      box-shadow: 0 0 0 1px rgba(36, 49, 60, .08);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .account-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      color: #40505e;
+      text-align: left;
+    }
+
+    .account-value {
+      border: 1px solid #c8d1da;
+      border-radius: 5px;
+      padding: 10px 12px;
+      background: #f4f7fa;
+      color: #24313c;
+      word-break: break-all;
+    }
+
+    .input-row input,
+    .search-box input {
+      flex: 1;
+      min-width: 140px;
+      border: 1px solid #c8d1da;
+      border-radius: 5px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .primary {
+      border: 0;
+      border-radius: 5px;
+      background: #2d6fae;
+      color: #fff;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .status {
+      min-height: 22px;
+      margin-top: 10px;
+      color: #9b2f2f;
+      font-size: 13px;
+    }
+
+    .status.success {
+      color: #2f6f4f;
+    }
+
+    .cached-credential {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid #c7d9e8;
+      border-radius: 6px;
+      background: #f3f8fc;
+      color: #2d4558;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .cached-credential.active {
+      display: block;
+    }
+
+    .cached-credential button {
+      margin-top: 8px;
+    }
+
+    .mail-row,
+    .file-row,
+    .chat-row,
+    .note-row {
+      border-bottom: 1px solid #d9e0e6;
+      padding: 11px 0;
+    }
+
+    .mail-row b,
+    .file-row b,
+    .chat-row b,
+    .note-row b {
+      display: block;
+      color: #1f2b35;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .empty-state {
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #74808b;
+      border: 1px dashed #c7d1da;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .locked-panel {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 1px dashed #c6d0da;
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.92), rgba(238,243,247,.88)),
+        #fff;
+      color: #33414d;
+      padding: 28px;
+    }
+
+    .locked-panel h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .locked-panel p {
+      max-width: 440px;
+      margin: 6px auto;
+    }
+
+    .lock-mark {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(160deg, #6d7b88, #27333f);
+      box-shadow: 0 14px 28px rgba(40, 51, 61, .18);
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 12px;
+    }
+
+    .photo-tile {
+      aspect-ratio: 4 / 3;
+      border: 1px solid #d4dce3;
+      border-radius: 7px;
+      background: #fff;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      padding: 6px;
+      color: #4f5d69;
+      font-size: 12px;
+      box-shadow: 0 8px 18px rgba(36, 49, 60, .08);
+      cursor: pointer;
+      appearance: none;
+      text-align: left;
+    }
+
+    .photo-tile:hover {
+      border-color: #9fb5c6;
+      transform: translateY(-1px);
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: 5px;
+      object-fit: cover;
+      background: #e9eef3;
+    }
+
+    .photo-tile span {
+      padding: 7px 2px 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      background: rgba(5, 8, 12, .92);
+      backdrop-filter: blur(4px);
+    }
+
+    .photo-lightbox[hidden] {
+      display: none;
+    }
+
+    .photo-lightbox-inner {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      width: 100vw;
+      height: 100vh;
+      color: #eef4f8;
+    }
+
+    .photo-lightbox img {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      object-fit: contain;
+      background: #0f151b;
+    }
+
+    .photo-lightbox-caption {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      border-radius: 4px;
+      padding: 6px 9px;
+      background: rgba(10, 16, 22, .68);
+      font-size: 13px;
+      color: #d8e1e8;
+    }
+
+    .photo-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: #f4f7fa;
+      color: #1e2a33;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .note-card {
+      background: #fffdf2;
+      border: 1px solid #ded6a4;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.06);
+    }
+
+    #wechatWindow {
+      width: min(980px, calc(100vw - 36px));
+    }
+
+    #wechatWindow .window-body {
+      padding: 0;
+      background: #d9dadb;
+      overflow: hidden;
+    }
+
+    .wechat-desktop {
+      height: min(650px, calc(100vh - 132px));
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 56px 282px minmax(0, 1fr);
+      min-width: 0;
+      overflow: hidden;
+      background: #f5f5f5;
+    }
+
+    .wechat-rail {
+      background: #2d2f33;
+      border-right: 1px solid #22252a;
+      padding: 18px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .rail-avatar,
+    .rail-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: #6d8792;
+    }
+
+    .rail-avatar {
+      background: url("assets/linwan-wechat-avatar.png") center / cover no-repeat;
+    }
+
+    .rail-dot {
+      width: 24px;
+      height: 24px;
+      opacity: .55;
+      background: #777d85;
+    }
+
+    .wechat-sessions {
+      min-width: 0;
+      background: #ebe8e6;
+      border-right: 1px solid #d2d0cf;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wechat-searchbar {
+      padding: 12px;
+      border-bottom: 1px solid #d9d6d4;
+    }
+
+    .wechat-searchbar span {
+      display: block;
+      height: 28px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      background: #dbd8d6;
+      color: #817d79;
+      font-size: 12px;
+    }
+
+    .wechat-contact {
+      width: 100%;
+      min-height: 72px;
+      border: 0;
+      border-bottom: 1px solid #d8d5d2;
+      background: transparent;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .wechat-contact.active {
+      background: #d3d0cd;
+    }
+
+    .wechat-avatar,
+    .message-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.92);
+      font-size: 15px;
+      font-weight: 600;
+      flex: 0 0 auto;
+      background: linear-gradient(145deg, #8eacbd, #526f7e);
+    }
+
+    .avatar-green { background: linear-gradient(145deg, #7bcf8c, #36734b); }
+    .avatar-blue { background: linear-gradient(145deg, #85acd8, #4f6d95); }
+    .avatar-purple { background: linear-gradient(145deg, #ac98d4, #6f5a98); }
+    .avatar-gray { background: linear-gradient(145deg, #a9b1b8, #626b73); }
+    .avatar-dark { background: linear-gradient(145deg, #777b82, #30343a); }
+
+    .wechat-contact-text {
+      min-width: 0;
+    }
+
+    .wechat-contact-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #24272b;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .wechat-contact-top time {
+      color: #8a8580;
+      font-size: 11px;
+      flex: 0 0 auto;
+    }
+
+    .wechat-contact-preview {
+      margin-top: 5px;
+      color: #827e7a;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wechat-chat {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f5f5f5;
+    }
+
+    .wechat-chat-head {
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 22px;
+      color: #222;
+      background: #f5f5f5;
+      border-bottom: 1px solid #dedede;
+    }
+
+    .wechat-chat-head b {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .wechat-chat-head small {
+      margin-top: 4px;
+      color: #8c8c8c;
+      font-size: 12px;
+    }
+
+    .messages {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 22px 26px 16px;
+      background: #f5f5f5;
+    }
+
+    .empty-chat {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9a9a9a;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .message-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .message-time {
+      margin: 4px 0 14px;
+      color: #9a9a9a;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .message-row.me {
+      flex-direction: row-reverse;
+    }
+
+    .message-row.me .message-avatar {
+      background: linear-gradient(145deg, #98b5be, #566f79);
+    }
+
+    .bubble {
+      max-width: min(72%, 520px);
+      padding: 9px 11px;
+      border-radius: 4px;
+      background: #fff;
+      color: #202a33;
+      font-size: 13px;
+      line-height: 1.55;
+      box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    }
+
+    .message-row.me .bubble {
+      background: #95ec69;
+    }
+
+    .wechat-input {
+      flex: 0 0 104px;
+      height: 104px;
+      padding: 10px 16px;
+      background: #f5f5f5;
+      border-top: 1px solid #dedede;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .wechat-tools {
+      display: flex;
+      gap: 14px;
+      color: #8e8e8e;
+      margin-bottom: 12px;
+    }
+
+    .wechat-compose {
+      height: 44px;
+      border-radius: 4px;
+      background: #fff;
+      border: 1px solid #ececec;
+    }
+
+    .search-panel {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .search-result {
+      display: none;
+      padding: 14px;
+      border: 1px solid #ccd6df;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .search-result.active {
+      display: block;
+    }
+
+    .search-result.locked-result {
+      border-color: #d3c5b0;
+      background: #fff8ed;
+    }
+
+    .search-history {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #d4dce4;
+    }
+
+    .history-title {
+      margin-bottom: 8px;
+      color: #5f6d79;
+      font-size: 13px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 32px;
+    }
+
+    .history-item {
+      border: 1px solid #c7d1da;
+      border-radius: 16px;
+      padding: 6px 10px;
+      background: #fff;
+      color: #273541;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .history-item.no-result {
+      color: #7a5660;
+      border-color: #dbc7cc;
+      background: #fff7f8;
+    }
+
+    .small {
+      font-size: 12px;
+      color: #7d8893;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        overflow-y: auto;
+      }
+
+      .computer {
+        min-height: 100dvh;
+      }
+
+      .desktop {
+        padding-bottom: 130px;
+      }
+
+      .calendar-widget {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 26px 0;
+      }
+
+      .icons {
+        grid-template-columns: repeat(3, 86px);
+        gap: 16px;
+        width: auto;
+      }
+
+      .desktop-icon {
+        width: 86px;
+      }
+
+      .notice {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        margin-top: 18px;
+      }
+
+      .split,
+      .wechat-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-list,
+      .wechat-list {
+        border-right: 0;
+        border-bottom: 1px solid #d7dde3;
+        padding-right: 0;
+        padding-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="computer">
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="system-dot"></span>
+        <b>Lin Wan</b>
+        <span>文件</span>
+        <span>编辑</span>
+        <span>查看</span>
+      </div>
+      <div class="topbar-right">
+        <span>Wi-Fi</span>
+        <span>电量 64%</span>
+        <span>今日 6月02日 20:17</span>
+        <span>本机上次同步 5月19日 02:31</span>
+      </div>
+    </div>
+
+    <section class="desktop">
+      <div class="icons">
+        <button class="desktop-icon" data-open="searchWindow">
+          <span class="icon-box search">搜</span>
+          <span class="icon-name">全盘搜索</span>
+        </button>
+        <button class="desktop-icon" data-href="p03-browser-yellow-pages.html">
+          <span class="icon-box browser">网</span>
+          <span class="icon-name">浏览器</span>
+        </button>
+        <button class="desktop-icon" data-open="wechatWindow">
+          <span class="icon-box wechat">微</span>
+          <span class="icon-name">微信</span>
+        </button>
+        <button class="desktop-icon" data-open="mailWindow">
+          <span class="icon-box mail">邮</span>
+          <span class="icon-name">邮箱</span>
+        </button>
+        <button class="desktop-icon" data-open="notesWindow">
+          <span class="icon-box note">记</span>
+          <span class="icon-name">备忘录</span>
+        </button>
+        <button class="desktop-icon" data-open="trashWindow">
+          <span class="icon-box trash">删</span>
+          <span class="icon-name">回收站</span>
+        </button>
+        <button class="desktop-icon" data-open="photoWindow">
+          <span class="icon-box photo">相</span>
+          <span class="icon-name">相册</span>
+        </button>
+      </div>
+
+      <button class="calendar-widget" data-open="calendarWindow">
+        <div class="calendar-head">
+          <span>桌面日历</span>
+          <span>已标注 12 个日期</span>
+        </div>
+        <div class="calendar-body">
+          <div class="date-big">6月02日</div>
+          <div class="date-list">
+            <div class="date-item"><b>今日</b><span>从医院回家</span></div>
+            <div class="date-item"><b>5月19日</b><span>本机最后活动 02:31</span></div>
+            <div class="date-item"><b>5月20日</b><span>南城东站 07:40</span></div>
+            <div class="date-item"><b>9月14日</b><span>明远生日</span></div>
+            <div class="date-item"><b>11月06日</b><span>林晚生日</span></div>
+          </div>
+        </div>
+      </button>
+
+      <div class="dock" aria-hidden="true">
+        <span class="dock-icon search"></span>
+        <span class="dock-icon browser"></span>
+        <span class="dock-icon wechat"></span>
+        <span class="dock-icon mail"></span>
+        <span class="dock-icon note"></span>
+        <span class="dock-icon trash"></span>
+        <span class="dock-icon photo"></span>
+      </div>
+    </section>
+  </main>
+
+  <div class="window-layer">
+    <section class="app-window" id="photoWindow">
+      <div class="window-head">
+        <button class="traffic close-btn" data-close aria-label="关闭"></button>
+        <span class="traffic yellow"></span>
+        <span class="traffic green"></span>
+        <span class="window-title">相册</span>
+      </div>
+      <div class="window-body">
+        <div class="photo-grid" aria-label="相册照片">
+          <button class="photo-tile" type="button" data-photo="assets/album/photo-01-certificate.png" data-caption="IMG_0412_01">
+            <img src="assets/album/photo-01-certificate.png" alt="IMG_0412_01">
+            <span>IMG_0412_01</span>
+          </button>
+          <button class="photo-tile" type="button" data-photo="assets/album/photo-02-wedding.png" data-caption="IMG_0916_02">
+            <img src="assets/album/photo-02-wedding.png" alt="IMG_0916_02">
+            <span>IMG_0916_02</span>
+          </button>
+          <button class="photo-tile" type="button" data-photo="assets/album/photo-03-ring.png" data-caption="IMG_1011_03">
+            <img src="assets/album/photo-03-ring.png" alt="IMG_1011_03">
+            <span>IMG_1011_03</span>
+          </button>
+          <button class="photo-tile" type="button" data-photo="assets/album/photo-04-daily.png" data-caption="IMG_1128_04">
+            <img src="assets/album/photo-04-daily.png" alt="IMG_1128_04">
+            <span>IMG_1128_04</span>
+          </button>
+          <button class="photo-tile" type="button" data-photo="assets/album/photo-05-canvas-shoes.png" data-caption="IMG_0206_05">
+            <img src="assets/album/photo-05-canvas-shoes.png" alt="IMG_0206_05">
+            <span>IMG_0206_05</span>
+          </button>
+          <button class="photo-tile" type="button" data-photo="assets/album/photo-06-back-view.png" data-caption="IMG_0317_06">
+            <img src="assets/album/photo-06-back-view.png" alt="IMG_0317_06">
+            <span>IMG_0317_06</span>
+          </button>
+          <button class="photo-tile" type="button" data-photo="assets/album/photo-07-lake.png" data-caption="IMG_0427_07">
+            <img src="assets/album/photo-07-lake.png" alt="IMG_0427_07">
+            <span>IMG_0427_07</span>
+          </button>
+          <button class="photo-tile" type="button" data-photo="assets/album/photo-08-flowerpot.png" data-caption="IMG_0515_08">
+            <img src="assets/album/photo-08-flowerpot.png" alt="IMG_0515_08">
+            <span>IMG_0515_08</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-window" id="notesWindow">
+      <div class="window-head">
+        <button class="traffic close-btn" data-close aria-label="关闭"></button>
+        <span class="traffic yellow"></span>
+        <span class="traffic green"></span>
+        <span class="window-title">备忘录</span>
+      </div>
+      <div class="window-body">
+        <div class="split">
+          <div class="side-list">
+            <button class="list-item active" data-note="passwordNote">随手记</button>
+            <button class="list-item" data-note="dateNote">冰箱</button>
+            <button class="list-item" data-note="dailyNote">清单</button>
+            <button class="list-item" data-note="giftNote">待办</button>
+          </div>
+          <div>
+            <div class="note-card" id="passwordNote">
+              <h2>随手记</h2>
+              <p>把玄关灯泡换掉。昨天又闪了一下。</p>
+              <p>楼下粉店周三休息，别再白跑。</p>
+              <p class="small">旧雨伞在鞋柜最里面，不要再买第三把。</p>
+            </div>
+            <div class="note-card" id="dateNote" style="display:none">
+              <h2>冰箱</h2>
+              <div class="note-row"><b>鸡蛋</b><span class="muted">还剩 4 个。</span></div>
+              <div class="note-row"><b>牛奶</b><span class="muted">周五前喝完。</span></div>
+              <div class="note-row"><b>青菜</b><span class="muted">不要放到烂。</span></div>
+            </div>
+            <div class="note-card" id="dailyNote" style="display:none">
+              <h2>清单</h2>
+              <p>洗衣液、垃圾袋、牙线、厨房纸。</p>
+              <p>把客房床单洗了。妈妈说下周有空可能过来。</p>
+              <p>抽空帮老公整理一下财务<strong>报表</strong>。</p>
+              <p>5月20日 南城。</p>
+            </div>
+            <div class="note-card" id="giftNote" style="display:none">
+              <h2>待办</h2>
+              <p>取快递。退掉那件太薄的外套。</p>
+              <p>微信先别换了，还是老办法：名字小写加生日，省得我又记混。</p>
+              <p>把桌面截图清一清。</p>
+              <p class="small">周末如果不下雨，去修包带。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-window" id="calendarWindow">
+      <div class="window-head">
+        <button class="traffic close-btn" data-close aria-label="关闭"></button>
+        <span class="traffic yellow"></span>
+        <span class="traffic green"></span>
+        <span class="window-title">日历</span>
+      </div>
+      <div class="window-body">
+        <div class="file-row"><b>3月02日</b><span class="muted">第一次去海边</span></div>
+        <div class="file-row"><b>5月19日</b><span class="muted">林晚电脑最后活动 / 本机上次同步 02:31</span></div>
+        <div class="file-row"><b>5月20日</b><span class="muted">南城东站 07:40</span></div>
+        <div class="file-row"><b>5月25日</b><span class="muted">物业群：楼道消杀</span></div>
+        <div class="file-row"><b>6月02日</b><span class="muted">牙科复诊 15:30</span></div>
+        <div class="file-row"><b>6月09日</b><span class="muted">还书：区图书馆</span></div>
+        <div class="file-row"><b>7月18日</b><span class="muted">电饭煲保修到期</span></div>
+        <div class="file-row"><b>8月03日</b><span class="muted">妈妈体检报告</span></div>
+        <div class="file-row"><b>9月14日</b><span class="muted">明远生日</span></div>
+        <div class="file-row"><b>10月01日</b><span class="muted">值班调休，待确认</span></div>
+        <div class="file-row"><b>11月06日</b><span class="muted">林晚生日</span></div>
+        <div class="file-row"><b>12月24日</b><span class="muted">买围巾，别买浅色</span></div>
+      </div>
+    </section>
+
+    <section class="app-window" id="wechatWindow">
+      <div class="window-head">
+        <button class="traffic close-btn" data-close aria-label="关闭"></button>
+        <span class="traffic yellow"></span>
+        <span class="traffic green"></span>
+        <span class="window-title">微信</span>
+      </div>
+      <div class="window-body">
+        <div class="login-box" id="wechatLogin">
+          <div class="avatar wechat-login-avatar"></div>
+          <p class="muted">需要输入账号和密码。</p>
+          <div class="input-row">
+            <input id="wechatAccount" autocomplete="off" placeholder="输入微信账号">
+            <input id="wechatPassword" type="password" placeholder="输入微信密码">
+            <button class="primary" id="wechatLoginBtn">登录</button>
+          </div>
+          <div class="status" id="wechatStatus"></div>
+        </div>
+        <div class="wechat-desktop" id="wechatApp" hidden>
+          <aside class="wechat-rail" aria-hidden="true">
+            <span class="rail-avatar"></span>
+            <span class="rail-dot"></span>
+            <span class="rail-dot"></span>
+            <span class="rail-dot"></span>
+          </aside>
+          <nav class="wechat-sessions" aria-label="微信会话列表">
+            <div class="wechat-searchbar"><span>搜索</span></div>
+            <button class="wechat-contact" data-chat="mom"></button>
+            <button class="wechat-contact" data-chat="liuboyu"></button>
+            <button class="wechat-contact" data-chat="xiaohe"></button>
+            <button class="wechat-contact active" data-chat="friend"></button>
+            <button class="wechat-contact" data-chat="workgroup"></button>
+            <button class="wechat-contact" data-chat="zhang"></button>
+            <button class="wechat-contact" data-chat="property"></button>
+          </nav>
+          <section class="wechat-chat">
+            <div class="wechat-chat-head">
+              <b id="wechatChatName">闺蜜</b>
+              <small id="wechatChatMeta">最近聊天记录</small>
+            </div>
+            <div class="messages" id="wechatMessages"></div>
+            <div class="wechat-input">
+              <div class="wechat-tools"><span>表情</span><span>截图</span><span>文件</span></div>
+              <div class="wechat-compose"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-window" id="mailWindow">
+      <div class="window-head">
+        <button class="traffic close-btn" data-close aria-label="关闭"></button>
+        <span class="traffic yellow"></span>
+        <span class="traffic green"></span>
+        <span class="window-title">邮箱</span>
+      </div>
+      <div class="window-body">
+        <div class="login-box">
+          <div class="avatar"></div>
+          <h2>Lin Wan Mail</h2>
+          <div class="input-row">
+            <input id="mailAccount" autocomplete="off" placeholder="输入邮箱账号">
+            <input id="mailPassword" type="password" placeholder="输入邮箱密码">
+            <button class="primary" id="mailLoginBtn">登录</button>
+          </div>
+          <div class="status" id="mailStatus"></div>
+          <div class="cached-credential" id="cachedCredentialPanel">
+            <b>检测到本机保存的邮箱凭据</b>
+            <p>全盘搜索命中了 Lin Wan Mail 的本地缓存索引。可使用本机凭据继续查看相关邮件。</p>
+            <button class="primary" id="useCachedCredentialBtn" type="button">使用本机保存凭据</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-window" id="trashWindow">
+      <div class="window-head">
+        <button class="traffic close-btn" data-close aria-label="关闭"></button>
+        <span class="traffic yellow"></span>
+        <span class="traffic green"></span>
+        <span class="window-title">回收站</span>
+      </div>
+      <div class="window-body">
+        <div class="file-row"><b>屏幕截图 2024-12-08 21.13.02.png</b><span class="muted">删除时间：5月12日 10:22</span></div>
+        <div class="file-row"><b>电影票二维码.jpeg</b><span class="muted">删除时间：5月13日 19:04</span></div>
+        <div class="file-row"><b>未命名文档 3.pages</b><span class="muted">删除时间：5月14日 08:16</span></div>
+        <div class="file-row"><b>快递面单-退货.pdf</b><span class="muted">删除时间：5月14日 22:41</span></div>
+        <div class="file-row"><b>桌面整理前.zip</b><span class="muted">删除时间：5月15日 00:12</span></div>
+        <div class="file-row"><b>菜谱_番茄牛腩.txt</b><span class="muted">删除时间：5月16日 17:55</span></div>
+        <div class="file-row"><b>截图副本 2.png</b><span class="muted">删除时间：5月17日 09:33</span></div>
+        <div class="file-row"><b>会议纪要_旧.docx</b><span class="muted">删除时间：5月17日 18:20</span></div>
+        <div class="file-row"><b>购物清单-old.numbers</b><span class="muted">删除时间：5月18日 12:09</span></div>
+        <div class="file-row"><b>下载缓存.tmp</b><span class="muted">删除时间：5月18日 23:11</span></div>
+      </div>
+    </section>
+
+    <section class="app-window" id="searchWindow">
+      <div class="window-head">
+        <button class="traffic close-btn" data-close aria-label="关闭"></button>
+        <span class="traffic yellow"></span>
+        <span class="traffic green"></span>
+        <span class="window-title">全盘搜索</span>
+      </div>
+      <div class="window-body">
+        <div class="search-panel">
+          <h2>全盘搜索</h2>
+          <p class="muted">输入完整关键词。每个关键词只会返回一个最相关结果。</p>
+          <div class="search-box">
+            <input id="globalSearchInput" placeholder="输入关键词">
+            <button class="primary" id="globalSearchBtn">搜索</button>
+          </div>
+          <a class="search-result" id="globalSearchResult" href="#" target="_blank" rel="noopener">
+            <b id="resultTitle">如何在电脑中搜索文件</b>
+            <p class="muted" id="resultDesc">本机帮助文档：输入关键词后点击唯一匹配结果。</p>
+          </a>
+          <div class="status" id="searchStatus"></div>
+          <div class="search-history">
+            <div class="history-title">搜索历史</div>
+            <div class="history-list" id="searchHistoryList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="photo-lightbox" id="photoLightbox" hidden>
+    <div class="photo-lightbox-inner" role="dialog" aria-modal="true" aria-label="照片预览">
+      <button class="photo-lightbox-close" id="photoLightboxClose" type="button" aria-label="关闭照片预览">×</button>
+      <img id="photoLightboxImage" src="" alt="">
+      <div class="photo-lightbox-caption" id="photoLightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="assets/wechat-threads.js"></script>
+  <script>
+    const windows = document.querySelectorAll('.app-window');
+    const photoLightbox = document.getElementById('photoLightbox');
+    const photoLightboxImage = document.getElementById('photoLightboxImage');
+    const photoLightboxCaption = document.getElementById('photoLightboxCaption');
+    const photoLightboxClose = document.getElementById('photoLightboxClose');
+
+    function openWindow(id) {
+      windows.forEach((win) => {
+        win.classList.toggle('active', win.id === id);
+      });
+      if (id === 'mailWindow') refreshMailCredentialPrompt();
+    }
+
+    function closeWindows() {
+      windows.forEach((win) => win.classList.remove('active'));
+    }
+
+    function openPhotoLightbox(src, caption) {
+      photoLightboxImage.src = src;
+      photoLightboxImage.alt = caption;
+      photoLightboxCaption.textContent = caption;
+      photoLightbox.hidden = false;
+    }
+
+    function closePhotoLightbox() {
+      photoLightbox.hidden = true;
+      photoLightboxImage.src = '';
+      photoLightboxImage.alt = '';
+      photoLightboxCaption.textContent = '';
+    }
+
+    document.querySelectorAll('[data-open]').forEach((button) => {
+      button.addEventListener('click', () => openWindow(button.dataset.open));
+    });
+
+    document.querySelectorAll('[data-href]').forEach((button) => {
+      button.addEventListener('click', () => {
+        window.open(button.dataset.href, '_blank', 'noopener');
+      });
+    });
+
+    document.querySelectorAll('[data-close]').forEach((button) => {
+      button.addEventListener('click', closeWindows);
+    });
+
+    document.querySelectorAll('[data-photo]').forEach((button) => {
+      button.addEventListener('click', () => {
+        openPhotoLightbox(button.dataset.photo, button.dataset.caption || '');
+      });
+    });
+
+    photoLightboxClose.addEventListener('click', closePhotoLightbox);
+    photoLightbox.addEventListener('click', (event) => {
+      if (event.target === photoLightbox) closePhotoLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (!photoLightbox.hidden) {
+          closePhotoLightbox();
+          return;
+        }
+        closeWindows();
+      }
+    });
+
+    document.querySelectorAll('[data-note]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-note]').forEach((item) => item.classList.remove('active'));
+        button.classList.add('active');
+        ['passwordNote', 'dateNote', 'dailyNote', 'giftNote'].forEach((id) => {
+          document.getElementById(id).style.display = id === button.dataset.note ? 'block' : 'none';
+        });
+      });
+    });
+
+    const wechatThreads = window.LINWAN_WECHAT_THREADS;
+
+    const wechatContacts = document.querySelectorAll('[data-chat]');
+    const wechatMessages = document.getElementById('wechatMessages');
+    const wechatChatName = document.getElementById('wechatChatName');
+    const wechatChatMeta = document.getElementById('wechatChatMeta');
+    const wechatLogin = document.getElementById('wechatLogin');
+    const wechatApp = document.getElementById('wechatApp');
+    const wechatAccount = document.getElementById('wechatAccount');
+    const wechatPassword = document.getElementById('wechatPassword');
+    const wechatLoginBtn = document.getElementById('wechatLoginBtn');
+    const wechatStatus = document.getElementById('wechatStatus');
+    let activeWechatThread = 'friend';
+    let isWechatUnlocked = false;
+
+    function getThreadPreview(thread) {
+      const lastMessage = thread.messages[thread.messages.length - 1];
+      return lastMessage ? lastMessage.text : (thread.emptyPreview || '');
+    }
+
+    function renderWechatContact(button) {
+      const thread = wechatThreads[button.dataset.chat];
+      button.innerHTML = `
+        <span class="wechat-avatar ${thread.tone}">${thread.avatar}</span>
+        <span class="wechat-contact-text">
+          <span class="wechat-contact-top"><b>${thread.name}</b><time>${thread.meta}</time></span>
+          <span class="wechat-contact-preview">${getThreadPreview(thread)}</span>
+        </span>
+      `;
+    }
+
+    function renderWechatThread(id) {
+      const thread = wechatThreads[id];
+      wechatChatName.textContent = thread.name;
+      wechatChatMeta.textContent = thread.meta;
+      if (!thread.messages.length) {
+        wechatMessages.innerHTML = `<div class="empty-chat">${thread.emptyText || '暂无聊天记录'}</div>`;
+        return;
+      }
+      wechatMessages.innerHTML = thread.messages.map((message) => `
+        ${message.side === 'time' ? `<div class="message-time">${message.text}</div>` : `
+        <div class="message-row ${message.side === 'me' ? 'me' : 'other'}">
+          <span class="message-avatar ${message.side === 'me' ? '' : thread.tone}">${message.avatar}</span>
+          <div class="bubble">${message.text}</div>
+        </div>
+        `}
+      `).join('');
+      wechatMessages.scrollTop = wechatMessages.scrollHeight;
+    }
+
+    function selectWechatThread(id) {
+      activeWechatThread = id;
+      wechatContacts.forEach((item) => item.classList.toggle('active', item.dataset.chat === id));
+      renderWechatThread(id);
+    }
+
+    wechatContacts.forEach((button) => {
+      renderWechatContact(button);
+      button.addEventListener('click', () => {
+        selectWechatThread(button.dataset.chat);
+      });
+    });
+    renderWechatThread(activeWechatThread);
+
+    function tryWechatLogin() {
+      const account = wechatAccount.value.trim().toLowerCase();
+      const password = wechatPassword.value.trim().toLowerCase();
+      if (account === 'linwanamy' && password === 'linwan1106') {
+        isWechatUnlocked = true;
+        wechatStatus.classList.add('success');
+        wechatStatus.textContent = '已登录。';
+        wechatLogin.hidden = true;
+        wechatApp.hidden = false;
+        selectWechatThread('liuboyu');
+      } else {
+        isWechatUnlocked = false;
+        wechatStatus.classList.remove('success');
+        wechatStatus.textContent = account || password
+          ? '账号或密码错误。'
+          : '请输入账号和密码。';
+      }
+    }
+
+    wechatLoginBtn.addEventListener('click', tryWechatLogin);
+    wechatAccount.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') tryWechatLogin();
+    });
+    wechatPassword.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') tryWechatLogin();
+    });
+
+    const MAIL_CACHE_KEY = 'linwanMailLocalCredentialUnlocked';
+    const mailAccount = document.getElementById('mailAccount');
+    const mailPassword = document.getElementById('mailPassword');
+    const mailLoginBtn = document.getElementById('mailLoginBtn');
+    const mailStatus = document.getElementById('mailStatus');
+    const cachedCredentialPanel = document.getElementById('cachedCredentialPanel');
+    const useCachedCredentialBtn = document.getElementById('useCachedCredentialBtn');
+
+    function hasMailCredential() {
+      return sessionStorage.getItem(MAIL_CACHE_KEY) === '1';
+    }
+
+    function refreshMailCredentialPrompt() {
+      const unlocked = hasMailCredential();
+      cachedCredentialPanel.classList.toggle('active', unlocked);
+      if (unlocked) {
+        mailStatus.classList.add('success');
+        mailStatus.textContent = '本机邮件缓存已定位到相关账号服务通知。';
+      } else {
+        cachedCredentialPanel.classList.remove('active');
+      }
+    }
+
+    function tryMailLogin() {
+      const account = mailAccount.value.trim().toLowerCase();
+      const password = mailPassword.value.trim();
+      mailStatus.classList.remove('success');
+      mailStatus.textContent = account || password
+        ? '当前无法通过账号密码登录。请检查本机缓存或恢复通知。'
+        : '请输入账号和密码。';
+    }
+
+    useCachedCredentialBtn.addEventListener('click', () => {
+      if (!hasMailCredential()) return;
+      window.open('p06-mail-inbox.html?credential=local-cache', '_blank', 'noopener');
+    });
+
+    mailLoginBtn.addEventListener('click', tryMailLogin);
+    mailAccount.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') tryMailLogin();
+    });
+    mailPassword.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') tryMailLogin();
+    });
+
+    const searchInput = document.getElementById('globalSearchInput');
+    const searchBtn = document.getElementById('globalSearchBtn');
+    const searchResult = document.getElementById('globalSearchResult');
+    const searchStatus = document.getElementById('searchStatus');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultDesc = document.getElementById('resultDesc');
+    const searchHistoryList = document.getElementById('searchHistoryList');
+    let activeSearchResult = null;
+    const SEARCH_HISTORY_KEY = 'linwanGlobalSearchHistory';
+    let searchHistory = [];
+
+    const demoResults = {
+      '全盘搜索': {
+        title: '本机帮助：如何使用全盘搜索',
+        desc: '输入页面上明确出现的关键词。每次只输入一个词，点击唯一匹配结果进入下一步。',
+        status: '帮助文档无法在当前窗口预览。'
+      },
+      '林晚': {
+        title: '林晚简历',
+        desc: '会计、审计、财务主管与自由插画履历。',
+        href: 'p02-linwan-resume.html'
+      },
+      '报表': {
+        title: '老公公司财务核算',
+        desc: '锦华明远建筑工程有限公司财务核算简表。',
+        href: 'p02-zhang-company-financials.html'
+      },
+      '人身意外险': {
+        title: '人身意外险条款解读',
+        desc: '保险责任、免责条款与理赔材料摘录。',
+        href: 'p02-accident-insurance-terms.html'
+      },
+      '意外险': {
+        title: '人身意外险条款解读',
+        desc: '保险责任、免责条款与理赔材料摘录。',
+        href: 'p02-accident-insurance-terms.html'
+      },
+      '微信': {
+        title: '应用：微信',
+        desc: '需要账号和密码。',
+        windowId: 'wechatWindow',
+        locked: true
+      },
+      '邮箱': {
+        title: '应用：邮箱',
+        desc: '需要密码。',
+        windowId: 'mailWindow',
+        locked: true
+      },
+      '旧博客账号': {
+        title: 'Lin Wan Mail - 旧博客账号恢复通知（本地缓存）',
+        desc: '全盘搜索在邮件客户端缓存索引中找到相关账号服务通知。点击后可尝试使用本机保存凭据查看。',
+        windowId: 'mailWindow',
+        locked: true,
+        unlockMailCredential: true
+      }
+    };
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
+    function renderSearchHistory() {
+      searchHistoryList.innerHTML = searchHistory.map((item, index) => `
+        <button class="history-item ${item.found ? '' : 'no-result'}" type="button" data-history-index="${index}">
+          ${escapeHtml(item.keyword)}
+        </button>
+      `).join('');
+    }
+
+    function loadSearchHistory() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || '[]');
+        if (Array.isArray(saved)) {
+          searchHistory = saved
+            .filter((item) => item && typeof item.keyword === 'string')
+            .map((item) => ({ keyword: item.keyword, found: Boolean(item.found) }));
+        }
+      } catch (error) {
+        searchHistory = [];
+      }
+      renderSearchHistory();
+    }
+
+    function saveSearchHistory() {
+      localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(searchHistory));
+    }
+
+    function addSearchHistory(keyword, found) {
+      if (!keyword) return;
+      searchHistory.unshift({ keyword, found });
+      searchHistory = searchHistory.slice(0, 30);
+      saveSearchHistory();
+      renderSearchHistory();
+    }
+
+    function runSearch(options = {}) {
+      const keyword = searchInput.value.trim();
+      const result = demoResults[keyword];
+      if (!options.fromHistory) addSearchHistory(keyword, Boolean(result));
+      if (result) {
+        activeSearchResult = result;
+        resultTitle.textContent = result.title;
+        resultDesc.textContent = result.desc;
+        searchResult.classList.add('active');
+        searchResult.classList.toggle('locked-result', Boolean(result.locked));
+        searchResult.setAttribute('href', result.href || '#');
+        searchStatus.textContent = '';
+      } else {
+        activeSearchResult = null;
+        searchResult.classList.remove('active');
+        searchResult.classList.remove('locked-result');
+        searchResult.setAttribute('href', '#');
+        searchStatus.textContent = keyword ? `没有找到与“${keyword}”完全匹配的结果。` : '请输入关键词。';
+      }
+    }
+
+    searchBtn.addEventListener('click', runSearch);
+    searchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') runSearch();
+    });
+
+    searchHistoryList.addEventListener('click', (event) => {
+      const item = event.target.closest('[data-history-index]');
+      if (!item) return;
+      const entry = searchHistory[Number(item.dataset.historyIndex)];
+      if (!entry) return;
+      searchInput.value = entry.keyword;
+      runSearch({ fromHistory: true });
+    });
+
+    searchResult.addEventListener('click', (event) => {
+      if (!activeSearchResult) return;
+      if (activeSearchResult.href) {
+        return;
+      }
+      event.preventDefault();
+      if (activeSearchResult.windowId) {
+        if (activeSearchResult.unlockMailCredential) {
+          sessionStorage.setItem(MAIL_CACHE_KEY, '1');
+        }
+        openWindow(activeSearchResult.windowId);
+        return;
+      }
+      searchStatus.textContent = activeSearchResult.status || '该结果暂时没有后续页面。';
+    });
+    loadSearchHistory();
+  </script>
+</body>
+</html>

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-id" content="P05-FORENSIC-OPINION">
+  <meta name="trigger" content="P05 通知公告点击吴桥区人民医院司法鉴定中心">
+  <title>吴桥区人民医院司法鉴定中心 - 司法鉴定意见书</title>
+  <style>
+    * { box-sizing: border-box; }
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #1f2b35;
+      background: #eef3f6;
+    }
+    button { font-family: inherit; }
+    a { color: #0f668c; text-decoration: underline; text-underline-offset: 3px; }
+    .chrome { background: #f1f3f4; border-bottom: 1px solid #d8dde3; }
+    .tab-strip { height: 36px; display: flex; align-items: flex-end; padding: 6px 12px 0; }
+    .tab {
+      width: min(380px, 78vw);
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 8px 8px 0 0;
+      background: #fff;
+      border: 1px solid #d9dde2;
+      border-bottom-color: #fff;
+      color: #3c4043;
+      font-size: 12px;
+    }
+    .favicon { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #0f72a8, #42a981); }
+    .toolbar {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px 9px;
+      background: #fff;
+    }
+    .nav-buttons,
+    .toolbar-tools { display: flex; gap: 6px; }
+    .circle-btn {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      color: #5f6368;
+      background: transparent;
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .circle-btn:hover { background: #f0f2f4; }
+    .address-bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      border-radius: 18px;
+      background: #f1f3f4;
+      padding: 0 14px;
+      color: #5f6368;
+      font-size: 13px;
+    }
+    .address-bar span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .page {
+      min-height: calc(100vh - 84px);
+      background: linear-gradient(180deg, #f8fbfc 0, #eef4f7 280px, #e1e9ee 100%);
+    }
+    .masthead {
+      padding: 28px 0 24px;
+      color: #fff;
+      background:
+        linear-gradient(120deg, rgba(7,75,113,.95), rgba(42,135,119,.82)),
+        linear-gradient(160deg, #0b4e73, #3f8c70);
+    }
+    .inner {
+      width: min(1080px, calc(100vw - 28px));
+      margin: 0 auto;
+    }
+    .masthead h1 {
+      margin: 0 0 8px;
+      font-size: clamp(25px, 4vw, 38px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+    .masthead p { margin: 0; color: rgba(255,255,255,.82); line-height: 1.7; font-size: 14px; }
+    .breadcrumb {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #61707c;
+      font-size: 13px;
+    }
+    .breadcrumb button {
+      border: 0;
+      padding: 0;
+      color: #0f668c;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 292px;
+      gap: 18px;
+      padding-bottom: 42px;
+    }
+    .panel {
+      border: 1px solid #d5dee5;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(46,70,86,.06);
+      overflow: hidden;
+    }
+    .article-head {
+      padding: 24px 26px 18px;
+      border-bottom: 1px solid #e4ebf0;
+      text-align: center;
+    }
+    .article-head h2 {
+      margin: 0 0 6px;
+      color: #18364d;
+      font-size: 28px;
+      line-height: 1.28;
+    }
+    .article-head h3 {
+      margin: 0 0 14px;
+      color: #315064;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      color: #7a8792;
+      font-size: 13px;
+    }
+    .content {
+      padding: 24px 26px 28px;
+      line-height: 1.9;
+      color: #344655;
+      font-size: 15px;
+    }
+    .warning-box {
+      margin-bottom: 18px;
+      padding: 15px 16px;
+      border: 1px solid #d7c5a5;
+      border-left: 5px solid #9f6a1f;
+      border-radius: 8px;
+      background: #fff8ea;
+      color: #58442a;
+      line-height: 1.75;
+    }
+    .warning-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .primary-btn,
+    .ghost-btn,
+    .archive-btn {
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .primary-btn,
+    .archive-btn { color: #fff; background: #0f668c; }
+    .ghost-btn { color: #30566c; background: #e7f0f4; }
+    .archive-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 10px;
+      text-decoration: none;
+      background: #163e57;
+    }
+    .report.hidden { display: none; }
+    .paper-line {
+      display: grid;
+      gap: 4px;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-left: 4px solid #0f72a8;
+      background: #f1f7fa;
+      color: #3e5363;
+      font-size: 13px;
+    }
+    .content h3 {
+      margin: 26px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #1b7f76;
+      color: #17364b;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+    .content h4 {
+      margin: 16px 0 6px;
+      color: #20485f;
+      font-size: 16px;
+    }
+    .content p { margin: 0 0 12px; }
+    .content ul,
+    .content ol { margin: 8px 0 16px 22px; padding: 0; }
+    .content li { margin: 7px 0; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+    .data-table th,
+    .data-table td {
+      border: 1px solid #d8e1e8;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th {
+      width: 168px;
+      color: #24445b;
+      background: #f0f6f8;
+      font-weight: 700;
+    }
+    .divider { height: 1px; margin: 20px 0; background: #e3ebf0; }
+    .signature {
+      margin-top: 20px;
+      text-align: right;
+      color: #344655;
+    }
+    .related-entry {
+      margin-top: 22px;
+      padding: 16px;
+      border: 1px solid #cddce4;
+      border-radius: 8px;
+      background: #f6fafc;
+    }
+    .related-entry h3 {
+      margin-top: 0;
+    }
+    .side {
+      padding: 15px;
+    }
+    .side h3 {
+      margin: 0 0 12px;
+      color: #18364d;
+      font-size: 16px;
+    }
+    .side-list {
+      display: grid;
+      gap: 10px;
+      color: #52616d;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .side-card {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e3ebf0;
+    }
+    .side-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #18364d;
+      font-size: 14px;
+    }
+    .glitch-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 1px, transparent 1px 5px),
+        linear-gradient(rgba(4, 9, 13, .18), rgba(1, 4, 7, .62));
+      overflow: hidden;
+    }
+    .glitch-layer::before,
+    .glitch-layer::after {
+      content: "";
+      position: absolute;
+      inset: -8%;
+      opacity: .75;
+      mix-blend-mode: screen;
+    }
+    .glitch-layer::before {
+      background:
+        linear-gradient(90deg, transparent 0 18%, rgba(122, 190, 220, .16) 18% 20%, transparent 20% 56%, rgba(255,255,255,.1) 56% 58%, transparent 58%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 9px);
+      animation: glitchSweep .16s steps(2, end) infinite;
+    }
+    .glitch-layer::after {
+      background:
+        radial-gradient(circle at 48% 44%, rgba(112, 154, 174, .18), transparent 18%),
+        linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.72));
+      animation: coldPulse .11s steps(2, end) infinite;
+    }
+    .cold-text {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(920px, calc(100vw - 36px));
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      color: #e9f7ff;
+      font-family: "KaiTi", "STKaiti", "Microsoft YaHei", serif;
+      font-size: clamp(34px, 7vw, 88px);
+      line-height: 1.1;
+      text-align: center;
+      letter-spacing: 0;
+      text-shadow:
+        3px 0 rgba(74, 172, 215, .65),
+        -3px 0 rgba(37, 56, 70, .85),
+        0 0 22px rgba(185, 223, 241, .42);
+      animation: coldText .92s steps(2, end) forwards;
+      animation-delay: .38s;
+    }
+    body.archive-glitch {
+      background: #05080a;
+    }
+    body.archive-glitch .glitch-layer {
+      display: block;
+      animation: layerCut .96s steps(1, end) forwards;
+    }
+    body.archive-glitch .chrome,
+    body.archive-glitch .page {
+      animation: pageSlip .08s steps(2, end) 14;
+      filter: grayscale(.64) contrast(1.48) brightness(.58) saturate(.42);
+    }
+    body.archive-glitch .page {
+      background:
+        linear-gradient(rgba(5, 8, 10, .34), rgba(0, 0, 0, .76)),
+        linear-gradient(180deg, #d9e1e4 0, #b8c2c8 280px, #1b2328 100%);
+    }
+    body.archive-glitch .masthead {
+      background:
+        linear-gradient(120deg, rgba(9,21,30,.96), rgba(19,52,59,.88)),
+        linear-gradient(160deg, #102638, #192a2e);
+    }
+    body.archive-glitch .panel {
+      background: #d9e0e3;
+      border-color: #7c8c93;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.16), 0 18px 48px rgba(0,0,0,.34);
+    }
+    @keyframes pageSlip {
+      0% { transform: translate(0, 0) skewX(0); }
+      18% { transform: translate(18px, -7px) skewX(-1deg); }
+      34% { transform: translate(-22px, 5px) skewX(1.4deg); }
+      52% { transform: translate(9px, 12px) skewX(.6deg); }
+      70% { transform: translate(-13px, -10px) skewX(-.8deg); }
+      100% { transform: translate(0, 0) skewX(0); }
+    }
+    @keyframes glitchSweep {
+      0% { transform: translateX(-12%) translateY(0); opacity: .15; }
+      20% { transform: translateX(18%) translateY(-4%); opacity: .9; }
+      45% { transform: translateX(-8%) translateY(7%); opacity: .35; }
+      70% { transform: translateX(5%) translateY(-9%); opacity: .86; }
+      100% { transform: translateX(0) translateY(0); opacity: .22; }
+    }
+    @keyframes coldPulse {
+      0%, 100% { opacity: .12; filter: brightness(.7); }
+      22% { opacity: .92; filter: brightness(1.35); }
+      46% { opacity: .24; filter: brightness(.58); }
+      64% { opacity: .78; filter: brightness(1.12); }
+    }
+    @keyframes layerCut {
+      0% { opacity: 0; }
+      8% { opacity: .96; }
+      16% { opacity: .1; }
+      24% { opacity: .9; }
+      34% { opacity: .2; }
+      45% { opacity: 1; }
+      58% { opacity: .38; }
+      72% { opacity: .96; }
+      100% { opacity: 1; }
+    }
+    @keyframes coldText {
+      0% { opacity: 0; transform: translate(-50%, -48%) scale(1.02); filter: blur(5px); }
+      18% { opacity: .18; transform: translate(calc(-50% + 21px), calc(-50% - 8px)) scale(1); filter: blur(0); }
+      28% { opacity: 0; transform: translate(calc(-50% - 17px), calc(-50% + 5px)) scale(.99); }
+      42% { opacity: .96; transform: translate(-50%, -50%) scale(1); }
+      55% { opacity: .22; transform: translate(calc(-50% + 8px), calc(-50% + 2px)) scale(1.01); }
+      66% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+    }
+    @media (max-width: 860px) {
+      .toolbar,
+      .layout { grid-template-columns: 1fr; }
+      .nav-buttons,
+      .toolbar-tools { display: none; }
+      .content { padding: 18px; }
+      .article-head { padding: 20px 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="chrome" aria-label="浏览器窗口">
+    <div class="tab-strip">
+      <div class="tab"><span class="favicon"></span><span>司法鉴定意见书 - 吴桥区人民医院</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="nav-buttons">
+        <button class="circle-btn" id="backBtn" aria-label="返回公告">‹</button>
+        <button class="circle-btn" aria-label="前进">›</button>
+        <button class="circle-btn" aria-label="刷新">↻</button>
+      </div>
+      <div class="address-bar">
+        <span>锁</span>
+        <span>https://www.nanchengtong.local/forensic/wqsf-2025-pb-001247.html</span>
+      </div>
+      <div class="toolbar-tools">
+        <button class="circle-btn" aria-label="收藏">☆</button>
+        <button class="circle-btn" aria-label="菜单">⋮</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="masthead">
+      <div class="inner">
+        <h1>吴桥区人民医院司法鉴定中心</h1>
+        <p>司法鉴定意见书 / 法医病理鉴定 / 案件材料摘要</p>
+      </div>
+    </section>
+
+    <div class="inner breadcrumb">
+      <button id="homeCrumb">南城通首页</button>
+      <span>/</span>
+      <button id="noticeCrumb">通知公告</button>
+      <span>/</span>
+      <span>司法鉴定意见书</span>
+    </div>
+
+    <div class="inner layout">
+      <article class="panel">
+        <div class="article-head">
+          <h2>吴桥区人民医院司法鉴定中心</h2>
+          <h3>司法鉴定意见书</h3>
+          <div class="meta">
+            <span>鉴定文书编号：WQSF-2025-PB-001247</span>
+            <span>鉴定类别：法医病理鉴定（死因鉴定）</span>
+          </div>
+        </div>
+
+        <div class="content">
+          <section class="warning-box" id="summaryBox">
+            <strong>内容提示：</strong>本报告包含尸表检验及解剖检验的文字记录，并关联法医影像归档入口。内容可能引起强烈不适，请确认后查看。
+            <div class="warning-actions">
+              <button class="primary-btn" id="confirmBtn">确认查看</button>
+              <button class="ghost-btn" id="summaryBtn">返回摘要</button>
+            </div>
+          </section>
+
+          <div class="paper-line">
+            <span>委托单位：南城市公安局吴桥区分局刑事侦查大队</span>
+            <span>委托日期：2025年5月21日　受理日期：2025年5月21日</span>
+          </div>
+
+          <section class="report hidden" id="report">
+            <h3>一、基本信息</h3>
+            <table class="data-table">
+              <tr><th>死者姓名</th><td>林晚</td></tr>
+              <tr><th>性别 / 年龄</th><td>女 / 29岁</td></tr>
+              <tr><th>身份证号</th><td>320XXXX19940XXXX024</td></tr>
+              <tr><th>身高 / 体重</th><td>162.0 cm / 47.5 kg</td></tr>
+              <tr><th>死亡地点</th><td>南城市吴桥区黎明湖风景区湖域</td></tr>
+              <tr><th>死亡时间</th><td>2025年5月21日00时44分（医学宣布死亡）</td></tr>
+              <tr><th>推断死亡发生时间</th><td>2025年5月20日23时40分至5月21日0时10分之间</td></tr>
+              <tr><th>尸体检验时间</th><td>2025年5月21日09时30分</td></tr>
+              <tr><th>尸体检验地点</th><td>吴桥区人民医院司法鉴定中心第二解剖室</td></tr>
+            </table>
+
+            <h3>二、案情摘要</h3>
+            <p>据委托单位介绍：2025年5月20日23时40分许，死者林晚在南城市黎明湖风景区湖西北侧黎塘旧径步道附近落入湖中。事发后有人报警。经救援打捞送医，抢救无效死亡。</p>
+            <p>公安机关要求对死者进行系统尸体检验，明确死亡原因。</p>
+
+            <h3>三、尸表检验</h3>
+            <h4>（一）一般状况</h4>
+            <p>尸体呈仰卧位置于检验台上，已脱去全部衣物。尸僵已全身形成，分布均匀。尸斑呈暗紫红色，分布于背部、腰臀部及四肢背侧未受压处，指压不褪色。角膜中度混浊。口唇发绀。双侧瞳孔散大，直径约0.6cm，等大等圆。</p>
+            <p>面部皮肤轻度肿胀，面色灰白。口腔及鼻腔内可见少量淡粉色泡沫状液体溢出。</p>
+
+            <h4>（二）衣着及随身物品</h4>
+            <table class="data-table">
+              <tr><th>外套</th><td>米灰色中长款风衣，面料潮湿，左侧口袋内有纸巾一包（已浸湿）、便利店收据一张（字迹已模糊）。</td></tr>
+              <tr><th>衣物</th><td>白色圆领薄针织衫、深藏蓝色直筒牛仔裤、肤色文胸、白色内裤，均穿着完整。</td></tr>
+              <tr><th>鞋</th><td><strong>右脚着白色帆布鞋一只，左脚赤足，鞋已脱落，未在现场找到。</strong></td></tr>
+              <tr><th>饰品</th><td>银色细项链一条，无吊坠；左手腕银色手链一条，内侧有刻字，经辨认为日期“2017.09.14”；右手腕黑色橡皮发圈一根。</td></tr>
+              <tr><th>其他</th><td>右侧裤袋内有手机一部（已进水无法开机，品牌：华为，型号待确认，已移交技术部门）。</td></tr>
+            </table>
+            <p>衣着完整，无明显撕裂或人为破损痕迹。各纽扣、拉链均处于正常闭合状态。</p>
+
+            <h4>（三）体表损伤检验</h4>
+            <p><strong>头面部：</strong>右侧颞部可见一处2.5cm×1.8cm皮下出血区，左侧额角发际线内可见一处0.8cm线性表皮擦伤。上述两处损伤出血反应明显，判断为生前形成，不能排除入水过程中与岸边石块或硬质地面碰撞所致。</p>
+            <p><strong>颈部：</strong>颈前区及颈两侧未见明显机械性损伤，未见扼痕、勒痕或其他压迫性痕迹。</p>
+            <p><strong>躯干部：</strong>左侧季肋区可见一处4.0cm×2.5cm不规则形皮下出血区。右侧腰部可见一处3.0cm×2.0cm类圆形皮下出血区，颜色呈黄绿色，判断形成时间约为检验前7至14天。背部正中线左侧另有一处淡黄色陈旧性皮下出血痕迹，形成时间约为检验前14至21天。</p>
+            <p><strong>上肢：</strong><strong>左上臂内侧中段可见两处并列的椭圆形皮下出血区，形态、大小及间距特征与指端按压形成的损伤表现一致。</strong>右上臂外侧中段可见一处不规则形皮下出血区。双手指甲完整，甲下未检出皮肤组织、血迹或其他异物，双手掌面及指间未见防御性损伤。</p>
+            <p><strong>下肢：</strong>左膝前部可见表皮擦伤伴少量皮下出血，生前伤。双足趾甲完整，左足底有少量泥沙附着。</p>
+
+            <h3>四、解剖检验</h3>
+            <p><strong>开颅检验：</strong>头皮下右颞部对应处可见出血浸润，颅骨未见骨折。硬膜外及硬膜下未见出血，脑实质无挫伤灶。</p>
+            <p><strong>颈部解剖：</strong>颈部皮下组织、肌层逐层解剖，各层次均未见出血或损伤痕迹。舌骨、甲状软骨及环状软骨完整。</p>
+            <p><strong>胸腹腔检验：</strong>双肺体积明显膨大，肺表面呈灰白与暗红相间的花斑状外观。切面可见大量淡粉色泡沫状液体溢出，<strong>肺泡腔内可见大量水性液体及细小泥沙颗粒。</strong>气管及支气管腔内可见淡粉色泡沫样液体及少量泥沙。</p>
+            <p><strong>胃内容物：</strong><strong>胃内容物约120ml，可见未完全消化的面条状食物残渣及少量蔬菜碎片。根据食物消化程度判断，末次进食时间约为死亡前2至4小时。</strong></p>
+
+            <h3>五、硅藻检验</h3>
+            <ul>
+              <li>肺组织：检出大量硅藻，种类及形态与事发水域水样中检出的硅藻一致。</li>
+              <li>肝组织：检出少量硅藻。</li>
+              <li>肾组织：检出少量硅藻。</li>
+              <li>骨髓：检出微量硅藻。</li>
+            </ul>
+            <p><strong>上述检验结果证实死者系生前溺水，水中硅藻经呼吸进入肺泡后通过血液循环分布至远隔脏器。</strong></p>
+
+            <h3>六、毒物化学检验</h3>
+            <table class="data-table">
+              <tr><th>乙醇（心血 / 尿液）</th><td>未检出</td></tr>
+              <tr><th>常见毒物筛查</th><td>砷、汞、氰化物、有机磷等均未检出</td></tr>
+              <tr><th>常见药物筛查</th><td><strong>检出阿普唑仑（Alprazolam），心血浓度约28ng/ml</strong></td></tr>
+              <tr><th>一氧化碳血红蛋白</th><td>饱和度1.2%，在正常范围内</td></tr>
+            </table>
+            <p><strong>阿普唑仑为苯二氮卓类抗焦虑/镇静药物，检出浓度处于常规治疗剂量范围内，未达到中毒水平。</strong></p>
+
+            <h3>七、分析说明</h3>
+            <ol>
+              <li><strong>死因方面：</strong>死者双肺高度膨胀、含气水肿，肺泡及各级支气管腔内大量水性液体及泥沙，且多脏器硅藻检验阳性，符合生前溺水死亡的典型法医病理学表现。</li>
+              <li><strong>头面部损伤方面：</strong>右颞部皮下出血及左额角线性擦伤均为生前伤，损伤程度较轻。此项损伤非致死性损伤，但形成机制需结合现场勘查情况进一步判断。</li>
+              <li><strong>躯干及上肢损伤方面：</strong>左侧季肋区及右上臂损伤为新鲜生前伤。左上臂内侧两处并列椭圆形皮下出血符合人体指端按压形成的损伤表现。右侧腰部及背部另有不同时期陈旧性皮下出血痕迹。</li>
+              <li><strong>防御伤方面：</strong>死者双手掌面、指间及甲下均未检出与搏斗相关的损伤或异物，未发现典型防御性损伤。</li>
+              <li><strong>毒物方面：</strong>心血中检出阿普唑仑，浓度在治疗范围内。该药物可能对死者落水后的自救能力产生一定程度的不利影响。</li>
+            </ol>
+
+            <h3>八、鉴定意见</h3>
+            <p><strong>死者林晚符合溺水死亡。</strong></p>
+
+            <div class="divider"></div>
+            <div class="signature">
+              <div>鉴定人：李德明　主任法医师　执业证号：320XXXXXXXXXX01</div>
+              <div>鉴定人：周　瑶　副主任法医师　执业证号：320XXXXXXXXXX07</div>
+              <div>复核人：陈志刚　主任法医师</div>
+              <div>鉴定日期：2025年5月28日</div>
+            </div>
+
+            <h3>附件</h3>
+            <ul>
+              <li>附件1：尸表检验影像资料（32张） <strong>需二次确认后查看</strong></li>
+              <li>附件2：解剖检验影像资料（47张） <strong>需二次确认后查看</strong></li>
+              <li>附件3：硅藻检验显微照片（8张）</li>
+              <li>附件4：毒物化学检验报告单</li>
+              <li>附件5：事发水域水样检验报告</li>
+            </ul>
+
+            <section class="related-entry">
+              <h3>相关系统入口</h3>
+              <p>附件1、附件2需二次确认后查看。确认后将进入本案法医影像归档系统。</p>
+              <a class="archive-btn" href="e03-autopsy-archive-demo.html" target="_blank" rel="noopener">查看影像附件 ➜</a>
+              <p style="margin-top:12px;color:#6b7b86;font-size:13px">该系统包含尸表检验影像资料及解剖检验影像资料。内容可能引起强烈不适。</p>
+            </section>
+          </section>
+        </div>
+      </article>
+
+      <aside class="panel side">
+        <h3>文书信息</h3>
+        <div class="side-list">
+          <span>编号：WQSF-2025-PB-001247</span>
+          <span>类别：法医病理鉴定</span>
+          <span>委托：吴桥区公安分局刑侦大队</span>
+          <span>受理：2025-05-21</span>
+          <span>鉴定：2025-05-28</span>
+        </div>
+        <div class="side-card side-list">
+          <strong>关联线索</strong>
+          <span>死者姓名：林晚</span>
+          <span>死亡地点：黎明湖风景区湖域</span>
+          <span>死因意见：符合溺水死亡</span>
+          <span>影像附件：需二次确认</span>
+        </div>
+        <div class="side-card side-list">
+          <strong>附件状态</strong>
+          <a href="p05-notice-drowning.html">返回情况通报</a>
+          <span>阅读全文后可在文末进入影像附件。</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="glitch-layer" id="glitchLayer" aria-hidden="true">
+    <div class="cold-text">明远 我好冷</div>
+  </div>
+
+  <script>
+    const report = document.getElementById('report');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const summaryBtn = document.getElementById('summaryBtn');
+    const archiveLinks = document.querySelectorAll('a[href="e03-autopsy-archive-demo.html"]');
+
+    function goHome() {
+      window.location.href = 'p05-nancheng-tong.html';
+    }
+
+    function goNotice() {
+      window.location.href = 'p05-notice-drowning.html';
+    }
+
+    confirmBtn.addEventListener('click', () => {
+      report.classList.remove('hidden');
+      report.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    summaryBtn.addEventListener('click', () => {
+      report.classList.add('hidden');
+      document.getElementById('summaryBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function enterForensicArchive(event) {
+      event.preventDefault();
+      window.open('e03-autopsy-archive-demo.html', '_blank', 'noopener');
+    }
+
+    archiveLinks.forEach((link) => {
+      link.addEventListener('click', enterForensicArchive);
+    });
+
+    document.getElementById('backBtn').addEventListener('click', goNotice);
+    document.getElementById('homeCrumb').addEventListener('click', goHome);
+    document.getElementById('noticeCrumb').addEventListener('click', goNotice);
+  </script>
+</body>
+</html>

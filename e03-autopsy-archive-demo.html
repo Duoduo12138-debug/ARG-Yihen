@@ -1,0 +1,1871 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="case-id" content="2025-FY-0521-084">
+  <meta name="archive-type" content="forensic-image-archive">
+  <meta name="replacement-photo" content="pending">
+  <title>尸检解剖照片归档</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #e7f2fb;
+      background: #020306;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .archive-screen {
+      min-height: 100vh;
+      position: relative;
+      padding: 22px;
+      background:
+        linear-gradient(rgba(2, 5, 9, .9), rgba(2, 5, 9, .97)),
+        radial-gradient(circle at 18% 10%, rgba(178, 222, 255, .16), transparent 22%),
+        radial-gradient(circle at 70% 86%, rgba(31, 80, 112, .24), transparent 30%),
+        linear-gradient(145deg, #0a1017, #030508 62%);
+      overflow: hidden;
+    }
+
+    .archive-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .22;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,.032) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .archive-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,.035) 0,
+        rgba(255,255,255,.035) 1px,
+        transparent 1px,
+        transparent 5px
+      );
+      mix-blend-mode: screen;
+      opacity: .18;
+    }
+
+    .system-shell {
+      position: relative;
+      z-index: 1;
+      min-height: calc(100vh - 44px);
+      border: 2px solid rgba(122, 153, 174, .72);
+      background: rgba(3, 8, 12, .9);
+      box-shadow: 0 24px 90px rgba(0,0,0,.64);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      font-family: "SimSun", "NSimSun", "Microsoft YaHei", serif;
+    }
+
+    .topbar {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 18px;
+      border-bottom: 2px solid rgba(122, 153, 174, .62);
+      background: #102638;
+      color: #eef6ff;
+      font-size: 13px;
+      letter-spacing: .5px;
+    }
+
+    .topbar strong {
+      font-weight: 500;
+    }
+
+    .status-light {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8bd7ff;
+      box-shadow: 0 0 12px #8bd7ff;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr) 280px;
+      gap: 12px;
+      padding: 12px;
+      min-height: 0;
+    }
+
+    .panel,
+    .viewer,
+    .warning {
+      border: 1px solid rgba(128, 158, 178, .66);
+      background: #07121a;
+      box-shadow: none;
+    }
+
+    .panel {
+      padding: 16px;
+      line-height: 1.78;
+      color: #b9c9d6;
+      font-size: 13px;
+    }
+
+    .panel h1 {
+      margin: 0 0 14px;
+      color: #f0f6fb;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 500;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(136, 166, 186, .24);
+    }
+
+    .field span:first-child {
+      color: #74899a;
+    }
+
+    .sealed {
+      margin-top: 18px;
+      padding: 13px;
+      border: 1px solid rgba(136, 166, 186, .34);
+      background: rgba(220, 234, 242, .04);
+      color: #d7e2ec;
+    }
+
+    .sealed b {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .viewer {
+      display: grid;
+      grid-template-rows: auto auto minmax(300px, 1fr) auto;
+      min-height: 620px;
+      overflow: hidden;
+    }
+
+    .viewer-head {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      color: #a8bdcf;
+      background: #0b1c2a;
+      border-bottom: 1px solid rgba(136, 166, 186, .38);
+      font-size: 13px;
+    }
+
+    .cold-frame {
+      position: relative;
+      min-height: 0;
+      margin: 12px 14px 14px;
+      border: 1px solid rgba(136, 166, 186, .5);
+      background:
+        radial-gradient(circle at 50% 48%, rgba(217, 239, 255, .08), transparent 24%),
+        linear-gradient(135deg, rgba(255,255,255,.06), transparent 28%),
+        linear-gradient(180deg, #05090d, #020406);
+      overflow: hidden;
+      box-shadow: inset 0 0 100px rgba(0,0,0,.8);
+    }
+
+    .cold-frame::before {
+      content: "SEALED / FORENSIC IMAGE";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-14deg);
+      color: rgba(190, 218, 238, .08);
+      font-size: clamp(38px, 6vw, 82px);
+      font-weight: 700;
+      letter-spacing: 3px;
+      white-space: nowrap;
+    }
+
+    .thumb-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(80px, 1fr));
+      gap: 12px;
+      padding: 28px;
+    }
+
+    .thumb {
+      aspect-ratio: 1.25;
+      border: 1px solid rgba(203, 226, 243, .23);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.01) 35%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 5px),
+        rgba(7, 15, 22, .88);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      color: rgba(226, 242, 253, .68);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      text-align: center;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+
+    .thumb::after {
+      content: "LOCKED";
+      position: absolute;
+      right: 6px;
+      bottom: 5px;
+      color: rgba(255,255,255,.28);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .24;
+      background: radial-gradient(circle at 50% 48%, rgba(255,255,255,.18), transparent 34%);
+      pointer-events: none;
+    }
+
+    .thumb:hover,
+    .thumb:focus-visible {
+      border-color: rgba(231, 246, 255, .72);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.02) 36%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 5px),
+        rgba(13, 29, 42, .96);
+      box-shadow: 0 0 0 2px rgba(138, 201, 245, .12), 0 0 24px rgba(122, 196, 247, .16);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .thumb:hover::before,
+    .thumb:focus-visible::before {
+      opacity: .42;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255,255,255,.22), transparent 34%),
+        repeating-linear-gradient(0deg, rgba(160,210,240,.1) 0 1px, transparent 1px 3px);
+    }
+
+    .thumb-code {
+      position: relative;
+      z-index: 1;
+      color: rgba(242, 249, 255, .84);
+      font-weight: 700;
+      letter-spacing: .5px;
+      font-size: 12px;
+    }
+
+    .thumb-caption {
+      position: relative;
+      z-index: 1;
+      color: rgba(207, 226, 239, .82);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .viewer-log {
+      padding: 12px 14px;
+      min-height: 88px;
+      border-top: 1px solid rgba(136, 166, 186, .36);
+      background: #03080c;
+      color: #93aabc;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .warning {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      color: #c2d0dc;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .warning h2 {
+      margin: 0 0 12px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .warning-list {
+      margin: 12px 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .warning-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(136, 166, 186, .26);
+    }
+
+    .corpse-status {
+      position: relative;
+      margin: 14px auto 0;
+      padding: 0;
+      width: calc(100% - 28px);
+      border: 2px solid #6f8798;
+      background: #dbe5ec;
+      color: #101923;
+      box-shadow: 0 10px 24px rgba(0,0,0,.28);
+    }
+
+    .corpse-status h3 {
+      margin: 0;
+      padding: 11px 14px;
+      color: #f4f8fb;
+      background: #142f43;
+      border-bottom: 2px solid #6f8798;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .corpse-status p {
+      margin: 0;
+      padding: 13px 18px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: #16212a;
+      border-top: 1px solid #a8b7c1;
+      background: rgba(255,255,255,.28);
+      font-weight: 700;
+    }
+
+    .corpse-status p:last-child {
+      margin-bottom: 0;
+    }
+
+    .corpse-stamp {
+      position: absolute;
+      right: 16px;
+      top: 56px;
+      transform: rotate(-7deg);
+      padding: 6px 12px;
+      border: 2px solid rgba(125, 28, 28, .7);
+      color: rgba(125, 28, 28, .72);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      pointer-events: none;
+      animation: stampBreathe 3.2s ease-in-out infinite;
+    }
+
+    @keyframes stampBreathe {
+      0%, 100% { border-color: rgba(125, 28, 28, .5); color: rgba(125, 28, 28, .55); }
+      50% { border-color: rgba(155, 22, 22, .82); color: rgba(145, 18, 18, .78); }
+    }
+
+    .open-photo {
+      margin-top: auto;
+      height: 46px;
+      border: 1px solid rgba(221, 236, 247, .42);
+      border-radius: 3px;
+      color: #f5faff;
+      background: rgba(170, 207, 232, .12);
+      cursor: pointer;
+      letter-spacing: 2px;
+      font-size: 14px;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .open-photo:hover {
+      background: rgba(170, 207, 232, .22);
+      border-color: rgba(245, 250, 255, .72);
+    }
+
+    .open-photo:disabled {
+      cursor: default;
+      opacity: .7;
+    }
+
+    .small-note {
+      margin-top: 14px;
+      color: #718799;
+      font-size: 12px;
+    }
+
+    .flash {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(90deg, rgba(95,145,170,.08) 0 1px, transparent 1px 9px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 1px, transparent 1px 7px),
+        radial-gradient(circle at 50% 46%, rgba(255,255,255,1) 0 14%, rgba(255,255,255,.96) 32%, rgba(226,243,255,.9) 58%, rgba(255,255,255,.7) 100%);
+      opacity: 0;
+      transform: scale(1);
+      backdrop-filter: blur(0);
+      mix-blend-mode: screen;
+    }
+
+    .flash.active {
+      animation: whiteout 4.2s ease-out forwards;
+    }
+
+    @keyframes whiteout {
+      0% { opacity: 0; filter: blur(0) brightness(1); }
+      12% { opacity: .7; filter: blur(1px) brightness(1.35); }
+      30% { opacity: .95; filter: blur(4px) brightness(1.9); }
+      48% { opacity: 1; filter: blur(10px) brightness(2.4); }
+      64% { opacity: .88; filter: blur(14px) brightness(1.7); }
+      82% { opacity: .42; filter: blur(18px) brightness(1.15); }
+      100% { opacity: 0; filter: blur(22px) brightness(.9); }
+    }
+
+    .archive-screen.dizzy .system-shell {
+      animation: dizzy 2.4s cubic-bezier(.18, .66, .24, 1) infinite;
+      filter: brightness(1.55) contrast(1.16) blur(1.8px) saturate(.62) hue-rotate(8deg);
+    }
+
+    @keyframes dizzy {
+      0% { transform: translate(0, 0) scale(1) rotate(0); opacity: 1; filter: brightness(1.55) contrast(1.16) blur(1.8px) saturate(.62) hue-rotate(8deg); }
+      25% { filter: brightness(1.7) contrast(1.22) blur(2.2px) saturate(.55) hue-rotate(-5deg); }
+      18% { transform: translate(12px, -5px) scale(1.012) rotate(.2deg); opacity: .95; }
+      42% { transform: translate(-9px, 9px) scale(1.026) rotate(-.3deg); opacity: .86; }
+      50% { filter: brightness(1.4) contrast(1.1) blur(1.4px) saturate(.7) hue-rotate(12deg); }
+      66% { transform: translate(6px, 4px) scale(1.04) rotate(.15deg); opacity: .72; }
+      75% { filter: brightness(1.8) contrast(1.25) blur(2.6px) saturate(.48) hue-rotate(-3deg); }
+      100% { transform: translate(0, 0) scale(1.055) rotate(0); opacity: .38; filter: brightness(1.55) contrast(1.16) blur(1.8px) saturate(.62) hue-rotate(8deg); }
+    }
+
+    .archive-screen.dizzy::after {
+      content: "";
+      position: fixed;
+      inset: -8%;
+      z-index: 28;
+      pointer-events: none;
+      opacity: .58;
+      background:
+        linear-gradient(90deg, transparent 0 12%, rgba(210,242,255,.22) 12% 13%, transparent 13% 47%, rgba(255,255,255,.2) 47% 48%, transparent 48%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(40,92,118,.12) 0 2px, transparent 2px 17px);
+      mix-blend-mode: screen;
+      animation: memoryDataBreak 1.15s steps(3, end) infinite;
+    }
+
+    @keyframes memoryDataBreak {
+      0%, 100% { transform: translate(0, 0); opacity: .16; clip-path: inset(0 0 0 0); }
+      18% { transform: translate(22px, -6px); opacity: .5; clip-path: inset(8% 0 58% 0); }
+      37% { transform: translate(-18px, 9px); opacity: .34; clip-path: inset(46% 0 22% 0); }
+      61% { transform: translate(8px, 15px); opacity: .62; clip-path: inset(20% 0 35% 0); }
+      82% { transform: translate(-5px, -12px); opacity: .28; clip-path: inset(0 0 0 0); }
+    }
+
+    .cold-detail {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, .72);
+    }
+
+    .cold-detail.active {
+      display: flex;
+    }
+
+    .cold-window {
+      width: min(760px, 100%);
+      border: 2px solid #6f8798;
+      background: #dbe5ec;
+      color: #111b24;
+      box-shadow: 0 28px 80px rgba(0,0,0,.62);
+      font-family: "SimSun", "NSimSun", "Microsoft YaHei", serif;
+    }
+
+    .cold-window-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 14px;
+      color: #f4f8fb;
+      background: #142f43;
+      border-bottom: 2px solid #6f8798;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .cold-close {
+      width: 82px;
+      height: 28px;
+      border: 1px solid #9db2c0;
+      color: #0f1c25;
+      background: #dfe8ee;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cold-window-body {
+      padding: 16px;
+    }
+
+    .cold-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .cold-table th,
+    .cold-table td {
+      border: 1px solid #9caeb9;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cold-table th {
+      width: 124px;
+      color: #23313a;
+      background: #c4d3dc;
+      font-weight: 700;
+    }
+
+    .cold-photo-slot {
+      min-height: 190px;
+      border: 1px solid #8ba0ad;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.45), rgba(255,255,255,.06) 36%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 1px, transparent 1px 4px),
+        #b9c7d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #425563;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cold-photo-slot::before {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border: 1px dashed rgba(40, 58, 70, .42);
+    }
+
+    .cold-photo-slot::after {
+      content: "";
+      position: relative;
+      z-index: 1;
+    }
+
+    .cold-photo-slot.has-image {
+      height: min(420px, 52vh);
+      min-height: 320px;
+      padding: 0;
+      background: #050608;
+    }
+
+    .cold-photo-slot.has-image::before,
+    .cold-photo-slot.has-image::after {
+      content: none;
+    }
+
+    .cold-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: saturate(.82) contrast(1.02) brightness(.96);
+    }
+
+    .cold-report {
+      border: 1px solid #9caeb9;
+      background: rgba(255,255,255,.34);
+      padding: 13px 14px;
+      line-height: 1.8;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .cold-muted {
+      margin-top: 12px;
+      color: #4c5f6b;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .memory-screen {
+      display: none;
+      min-height: 100vh;
+      padding: 42px 22px;
+      background:
+        linear-gradient(rgba(255, 246, 232, .48), rgba(42, 30, 24, .8)),
+        radial-gradient(circle at 26% 20%, rgba(255,255,255,.62), transparent 20%),
+        linear-gradient(145deg, #edd2ac, #8a6d5b 58%, #2a211e);
+      color: #2d241f;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .memory-screen.active {
+      display: flex;
+    }
+
+    .memory-screen::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .12;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      mix-blend-mode: overlay;
+    }
+
+    .memory-card {
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: minmax(420px, 650px) minmax(300px, 1fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .photo-frame {
+      background: #fffaf1;
+      padding: 18px 18px 64px;
+      box-shadow: 0 28px 70px rgba(0,0,0,.36);
+      transform: rotate(-2deg);
+      position: relative;
+    }
+
+    .photo-placeholder {
+      aspect-ratio: 4 / 3;
+      display: block;
+      width: 100%;
+      background:
+        radial-gradient(circle at 42% 36%, rgba(255,255,255,.82), transparent 9%),
+        radial-gradient(circle at 52% 35%, rgba(255,255,255,.75), transparent 8%),
+        linear-gradient(180deg, rgba(255,255,255,.2), transparent 48%),
+        linear-gradient(135deg, #c8d8e0, #f2d5a8 48%, #7f9b87);
+      position: relative;
+      overflow: hidden;
+      filter: saturate(.86) contrast(.98);
+    }
+
+    img.photo-placeholder {
+      height: auto;
+      object-fit: cover;
+    }
+
+    .photo-placeholder::before,
+    .photo-placeholder::after {
+      content: "";
+      position: absolute;
+      bottom: 15%;
+      width: 18%;
+      height: 42%;
+      border-radius: 44% 44% 12% 12%;
+      background: rgba(62, 55, 58, .55);
+      filter: blur(.2px);
+    }
+
+    .photo-placeholder::before {
+      left: 35%;
+      transform: rotate(-4deg);
+    }
+
+    .photo-placeholder::after {
+      left: 50%;
+      transform: rotate(5deg);
+      background: rgba(80, 58, 55, .48);
+    }
+
+    .photo-frame figcaption {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      color: #6b5146;
+      font-family: "KaiTi", "STKaiti", serif;
+      font-size: 18px;
+    }
+
+    .photo-collage {
+      position: relative;
+      min-height: 620px;
+    }
+
+    .memory-photo {
+      position: absolute;
+      width: 250px;
+      background: #fffaf1;
+      padding: 12px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.28);
+    }
+
+    .memory-photo:nth-child(1) { left: 8px; top: 12px; transform: rotate(-7deg); z-index: 2; }
+    .memory-photo:nth-child(2) { left: 260px; top: 4px; transform: rotate(5deg); z-index: 1; }
+    .memory-photo:nth-child(3) { left: 130px; top: 130px; transform: rotate(-1deg); z-index: 4; }
+    .memory-photo:nth-child(4) { left: 360px; top: 160px; transform: rotate(8deg); z-index: 3; }
+    .memory-photo:nth-child(5) { left: 18px; top: 285px; transform: rotate(4deg); z-index: 5; }
+    .memory-photo:nth-child(6) { left: 278px; top: 330px; transform: rotate(-8deg); z-index: 6; }
+    .memory-photo:nth-child(7) { left: 112px; top: 438px; transform: rotate(6deg); z-index: 7; }
+    .memory-photo:nth-child(8) { left: 390px; top: 420px; transform: rotate(-4deg); z-index: 8; }
+
+    .memory-photo .photo-placeholder {
+      aspect-ratio: 4 / 3;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .memory-copy {
+      color: #2d241f;
+      line-height: 2;
+    }
+
+    .memory-copy .label {
+      color: rgba(45, 36, 31, .62);
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .memory-copy h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.05;
+      font-weight: 500;
+      color: #241c18;
+    }
+
+    .memory-copy p {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+
+    .back-btn {
+      position: relative;
+      z-index: 31;
+      margin-top: 18px;
+      height: 40px;
+      padding: 0 18px;
+      border: 1px solid rgba(45,36,31,.28);
+      border-radius: 4px;
+      color: #2d241f;
+      background: rgba(255,255,255,.24);
+      cursor: pointer;
+      transition: opacity .22s ease, transform .22s ease, color .35s ease, border-color .35s ease, background .35s ease, box-shadow .35s ease;
+    }
+
+    .back-btn::after {
+      content: attr(data-reveal);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #5b1818;
+      opacity: 0;
+      transition: opacity .35s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .back-btn:hover {
+      color: transparent;
+      border-color: rgba(100, 21, 21, .46);
+      background: rgba(255, 244, 239, .58);
+      box-shadow: 0 0 32px rgba(118, 0, 0, .16);
+      transform: translateY(-2px);
+    }
+
+    .back-btn:hover::after {
+      opacity: 1;
+    }
+
+    .back-btn.remorse-ready {
+      color: #5b1818;
+      border-color: rgba(100, 21, 21, .46);
+      background: rgba(255, 244, 239, .58);
+      box-shadow: 0 0 32px rgba(118, 0, 0, .16);
+      transform: translateY(-2px);
+    }
+
+    .back-btn.remorse-ready::after {
+      display: none;
+    }
+
+    .memory-screen.ending-ready .memory-card {
+      animation: memoryAftershock .72s steps(2, end) both;
+    }
+
+    .accuse-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 29;
+      pointer-events: none;
+      opacity: 0;
+      overflow: hidden;
+      transition: none;
+    }
+
+    .accuse-stage.active {
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .accuse-stage::before,
+    .accuse-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .accuse-stage.dark::before,
+    .accuse-stage.pollute::before {
+      opacity: 1;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(96, 0, 0, .28), transparent 22%),
+        linear-gradient(rgba(0, 0, 0, .48), rgba(0, 0, 0, .9));
+      animation: darkFlicker .46s steps(1, end) infinite;
+    }
+
+    .accuse-stage.pollute::after {
+      inset: -12%;
+      opacity: .45;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,0,0,.14) 0 1px, transparent 1px 6px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 1px, transparent 1px 5px);
+      mix-blend-mode: screen;
+      animation: staticDrag .28s steps(2, end) infinite;
+    }
+
+    .accuse-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(1160px, 122vw);
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-1deg);
+      filter: drop-shadow(0 0 28px rgba(255, 0, 0, .52));
+    }
+
+    .accuse-bold {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(1040px, calc(100vw - 56px));
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      color: #050505;
+      font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+      font-size: clamp(44px, 7.4vw, 108px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0;
+      text-align: center;
+      text-shadow: 0 2px 0 rgba(255,255,255,.18);
+      white-space: nowrap;
+      transition: text-shadow .8s ease;
+    }
+
+    .accuse-stage.bold .accuse-bold {
+      opacity: 1;
+      animation: accuseTextPulse 2.8s ease-in-out infinite;
+    }
+
+    .accuse-stage.bold.verdict .accuse-bold {
+      text-shadow:
+        0 2px 0 rgba(255,255,255,.18),
+        0 0 60px rgba(180, 0, 0, .55),
+        0 0 120px rgba(140, 0, 0, .35);
+      animation: accuseTextPulse .9s ease-in-out infinite;
+    }
+
+    @keyframes accuseTextPulse {
+      0%, 100% { text-shadow: 0 2px 0 rgba(255,255,255,.18), 0 0 40px rgba(160, 0, 0, .35); }
+      50% { text-shadow: 0 2px 0 rgba(255,255,255,.18), 0 0 90px rgba(200, 0, 0, .7), 0 0 160px rgba(120, 0, 0, .45); }
+    }
+
+    .accuse-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 27;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.5) 72%, rgba(0,0,0,.92) 100%);
+      transition: opacity .8s ease;
+    }
+
+    .accuse-vignette.active {
+      opacity: 1;
+    }
+
+    .accuse-center img,
+    .handwriting-mark img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter:
+        brightness(0)
+        saturate(100%)
+        invert(15%)
+        sepia(98%)
+        saturate(7482%)
+        hue-rotate(358deg)
+        brightness(112%)
+        contrast(138%);
+    }
+
+    .accuse-stage.center .accuse-center {
+      opacity: .98;
+    }
+
+    .pollution-field {
+      position: absolute;
+      inset: -18%;
+      opacity: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 0, 0, .12), transparent 20%),
+        linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.94));
+      transition: opacity .08s steps(1, end);
+    }
+
+    .accuse-stage.pollute .pollution-field {
+      opacity: 1;
+      animation: accusePulse 1.1s steps(3, end) infinite;
+    }
+
+    .handwriting-mark {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      opacity: var(--o, .72);
+      z-index: var(--z, 1);
+      mix-blend-mode: var(--blend, screen);
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(var(--s, 1)) scaleX(var(--sx, 1)) scaleY(var(--sy, 1));
+      animation: handwritingDrift var(--speed, 1.1s) steps(2, end) infinite;
+    }
+
+    .handwriting-mark.still {
+      animation: none;
+    }
+
+    .handwriting-mark img {
+      filter:
+        brightness(0)
+        saturate(100%)
+        invert(12%)
+        sepia(99%)
+        saturate(7494%)
+        hue-rotate(var(--hue, 358deg))
+        brightness(var(--bright, 118%))
+        contrast(150%)
+        blur(var(--blur, 0))
+        drop-shadow(0 0 var(--glow, 18px) rgba(255, 0, 0, .62));
+    }
+
+    @keyframes handwritingDrift {
+      0% { margin-left: 0; margin-top: 0; }
+      28% { margin-left: -7px; margin-top: 5px; }
+      52% { margin-left: 9px; margin-top: -3px; }
+      76% { margin-left: -3px; margin-top: -8px; }
+      100% { margin-left: 4px; margin-top: 2px; }
+    }
+
+    @keyframes memoryAftershock {
+      0% { filter: saturate(.7) contrast(1.15); transform: translate(0, 0); }
+      18% { filter: saturate(1.4) contrast(1.4); transform: translate(-5px, 2px); }
+      35% { filter: saturate(.45) contrast(.9); transform: translate(4px, -3px); }
+      56% { filter: saturate(1.15) contrast(1.2); transform: translate(-2px, -1px); }
+      100% { filter: none; transform: translate(0, 0); }
+    }
+
+    @keyframes accusePulse {
+      0%, 100% { filter: contrast(1.15) saturate(1); }
+      35% { filter: contrast(2.15) saturate(2.2); }
+      70% { filter: contrast(.7) saturate(.78); }
+    }
+
+    @keyframes accuseSlash {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.42) skewX(-8deg);
+        filter: blur(10px);
+      }
+      38% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(.92) skewX(3deg);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) skewX(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes darkFlicker {
+      0%, 100% { opacity: .78; }
+      18% { opacity: .35; }
+      31% { opacity: .92; }
+      42% { opacity: .52; }
+      57% { opacity: 1; }
+      71% { opacity: .66; }
+    }
+
+    @keyframes staticDrag {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(13px, -7px); }
+    }
+
+    /* ── Jumpscare Flash ── */
+    .jump-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .94);
+      pointer-events: none;
+    }
+
+    .jump-flash::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,.06) 0,
+        rgba(255,255,255,.06) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+
+    .jump-flash.active {
+      display: flex;
+      animation: jumpBlink .48s steps(1) forwards;
+    }
+
+    .jump-flash.active::before {
+      animation: scanlineFlash .12s steps(2, end) infinite;
+    }
+
+    .jump-image-slot {
+      width: min(720px, 86vw);
+      height: min(520px, 76vh);
+      border: 3px solid #e8eef2;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,.72) 0 4%, transparent 5%),
+        radial-gradient(circle at 44% 39%, rgba(255,255,255,.58) 0 3%, transparent 4%),
+        radial-gradient(circle at 56% 39%, rgba(255,255,255,.58) 0 3%, transparent 4%),
+        radial-gradient(circle at 50% 52%, rgba(0,0,0,.8) 0 18%, transparent 19%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.18) 0 2px, rgba(0,0,0,.2) 2px 6px),
+        #101418;
+      box-shadow: 0 0 0 999px rgba(255,255,255,.06), 0 0 80px rgba(255,255,255,.62);
+      color: rgba(255,255,255,.74);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      transform: scale(1.04);
+      position: relative;
+    }
+
+    .jump-image-slot.has-image {
+      width: min(760px, 92vw);
+      height: min(420px, 52vh);
+      min-height: 320px;
+      padding: 0;
+      align-items: center;
+      background: #050608;
+      overflow: hidden;
+    }
+
+    .jump-image-slot.has-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: saturate(.55) contrast(1.18) brightness(.92);
+      animation: chromaticAberration .18s steps(2, end) infinite;
+    }
+
+    /* screen shake removed — too theatrical */
+
+    @keyframes chromaticAberration {
+      0% { filter: saturate(.55) contrast(1.18) brightness(.92); }
+      33% {
+        filter: saturate(.55) contrast(1.18) brightness(.92)
+          drop-shadow(3px 0 0 rgba(255,0,0,.4))
+          drop-shadow(-3px 0 0 rgba(0,255,255,.4));
+      }
+      66% {
+        filter: saturate(.55) contrast(1.18) brightness(.92)
+          drop-shadow(-4px 0 0 rgba(255,0,0,.35))
+          drop-shadow(2px 0 0 rgba(0,255,255,.35));
+      }
+      100% { filter: saturate(.55) contrast(1.18) brightness(.92); }
+    }
+
+    @keyframes scanlineFlash {
+      0%, 100% { opacity: .7; }
+      50% { opacity: .3; }
+    }
+
+    @keyframes jumpBlink {
+      0% { opacity: 0; }
+      8% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .viewer {
+        min-height: 480px;
+      }
+
+      .thumb-grid {
+        grid-template-columns: repeat(3, minmax(74px, 1fr));
+      }
+
+      .memory-card {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-collage {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .memory-photo {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        width: auto;
+      }
+
+      .memory-photo .photo-placeholder {
+        height: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .archive-screen {
+        padding: 12px;
+      }
+
+      .topbar {
+        height: auto;
+        padding: 12px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .content {
+        padding: 12px;
+      }
+
+      .thumb-grid {
+        grid-template-columns: repeat(2, minmax(70px, 1fr));
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="archive-screen" id="archiveScreen">
+    <section class="system-shell">
+      <div class="topbar">
+        <div><span class="status-light"></span><strong>XX市公安局东城区分局</strong> / 法医影像归档系统</div>
+        <div>INTERNAL ARCHIVE · 2025-FY-0521-084</div>
+      </div>
+
+      <div class="content">
+        <aside class="panel">
+          <h1>尸检解剖照片归档</h1>
+          <div class="field"><span>案件编号</span><b>2025-FY-0521-084</b></div>
+          <div class="field"><span>死者姓名</span><b>林晚</b></div>
+          <div class="field"><span>年龄</span><b>29岁</b></div>
+          <div class="field"><span>归档类别</span><b>法医检验影像</b></div>
+          <div class="field"><span>影像数量</span><b>17 张</b></div>
+          <div class="field"><span>归档日期</span><b>2025年5月26日</b></div>
+          <div class="field"><span>访问账号</span><b>报警人 / 配偶</b></div>
+          <div class="field"><span>保存温度</span><b>4°C / 冷库记录</b></div>
+          <div class="field"><span>阅览状态</span><b>尚未确认</b></div>
+
+          <div class="sealed">
+            <b>封存说明</b><br>
+            本档案仅用于案件复核、司法鉴定及必要的遗属查阅。系统将记录本次访问行为、停留时长及打开的影像编号。
+          </div>
+        </aside>
+
+        <section class="viewer">
+          <div class="viewer-head">
+            <span>IMAGE VAULT / AUTOPSY-SECTION</span>
+            <span id="viewerState">等待确认</span>
+          </div>
+          <div class="corpse-status">
+            <h3>当前尸体状态</h3>
+            <span class="corpse-stamp">已解剖检验</span>
+            <p>遗体已完成系统解剖检验。体表、胸腹腔及相关脏器均已按检验流程开放、检查、取样并重新缝合。</p>
+            <p>部分组织、血液及脏器样本已单独编号封存。归档影像含解剖暴露、组织分离、样本取出及复位前状态。</p>
+            <p>遗体完整外观已不具备生前辨识条件。请确认阅览必要性。</p>
+          </div>
+          <div class="cold-frame">
+            <div class="thumb-grid">
+              <button class="thumb" data-index="0" aria-label="死者林晚——额部"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——额部</span></button>
+              <button class="thumb" data-index="1" aria-label="死者林晚——发际线"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——发际线</span></button>
+              <button class="thumb" data-index="2" aria-label="死者林晚——左耳"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——左耳</span></button>
+              <button class="thumb" data-index="3" aria-label="死者林晚——右耳"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——右耳</span></button>
+              <button class="thumb" data-index="4" aria-label="死者林晚——手部"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——手部</span></button>
+              <button class="thumb" data-index="5" aria-label="死者林晚——肩部"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——肩部</span></button>
+              <button class="thumb" data-index="6" aria-label="死者林晚——前臂"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——前臂</span></button>
+              <button class="thumb" data-index="7" aria-label="死者林晚——面部轮廓"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——面部轮廓</span></button>
+              <button class="thumb" data-index="8" aria-label="死者林晚——颈侧"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——颈侧</span></button>
+              <button class="thumb" data-index="9" aria-label="死者林晚——膝部"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——膝部</span></button>
+              <button class="thumb" data-index="10" aria-label="死者林晚——足背"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——足背</span></button>
+              <button class="thumb" data-index="11" aria-label="死者林晚——心脏"><span class="thumb-code">死者林晚</span><span class="thumb-caption">——心脏</span></button>
+            </div>
+          </div>
+          <div class="viewer-log" id="viewerLog">
+            > archive mounted<br>
+            > identity verified: spouse / reporter<br>
+            > cold-storage index restored<br>
+            > 12 clickable image slots detected<br>
+            > image preview disabled until manual confirmation
+          </div>
+        </section>
+
+        <aside class="warning">
+          <h2>内容警示</h2>
+          <p>以下归档包含法医检验过程影像。系统不建议处于急性应激、酒精影响、头部外伤恢复期的人员查阅。</p>
+          <ul class="warning-list">
+            <li>访问行为将被记录。</li>
+            <li>照片打开后不可撤回本次阅览。</li>
+            <li>如出现眩晕、恶心、记忆混乱，请立即停止。</li>
+          </ul>
+          <button class="open-photo" id="openPhotoBtn">查看当前封存影像</button>
+          <div class="small-note">系统提示：中间影像位支持逐项打开。系统不会替你忘记。</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="cold-detail" id="coldDetail" aria-hidden="true">
+    <section class="cold-window">
+      <div class="cold-window-head">
+        <span id="coldTitle">死者林晚——体表检验</span>
+        <button class="cold-close" id="coldClose">关闭</button>
+      </div>
+      <div class="cold-window-body">
+        <table class="cold-table">
+          <tr><th>归档编号</th><td id="coldCode">FY-LW-001</td></tr>
+          <tr><th>检验项目</th><td id="coldItem">体表检验</td></tr>
+          <tr><th>读取内容</th><td><div class="cold-photo-slot" id="coldPhotoSlot"></div></td></tr>
+          <tr><th>系统状态</th><td>归档影像读取失败，文字层被本机记忆覆盖</td></tr>
+          <tr><th>异常来源</th><td>法医影像归档系统 / 林晚本机缓存冲突</td></tr>
+        </table>
+        <div class="cold-report" id="coldReport"></div>
+        <div class="cold-muted">系统备注：该影像位已打开。访问账号、打开时间及停留时长将写入归档日志。</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="memory-screen" id="memoryScreen" aria-hidden="true">
+    <div class="memory-card">
+      <div class="photo-collage" aria-label="恋爱与婚姻照片占位">
+        <figure class="memory-photo"><img class="photo-placeholder" src="assets/album/photo-01-certificate.png" alt="领证照片"></figure>
+        <figure class="memory-photo"><img class="photo-placeholder" src="assets/album/photo-02-wedding.png" alt="婚礼照片"></figure>
+        <figure class="memory-photo"><img class="photo-placeholder" src="assets/album/photo-03-ring.png" alt="戒指照片"></figure>
+        <figure class="memory-photo"><img class="photo-placeholder" src="assets/album/photo-04-daily.png" alt="日常照片"></figure>
+        <figure class="memory-photo"><img class="photo-placeholder" src="assets/album/photo-05-canvas-shoes.png" alt="帆布鞋照片"></figure>
+        <figure class="memory-photo"><img class="photo-placeholder" src="assets/album/photo-06-back-view.png" alt="背影照片"></figure>
+        <figure class="memory-photo"><img class="photo-placeholder" src="assets/album/photo-07-lake.png" alt="湖边照片"></figure>
+        <figure class="memory-photo"><img class="photo-placeholder" src="assets/album/photo-08-flowerpot.png" alt="花盆照片"></figure>
+      </div>
+      <div class="memory-copy">
+        <div class="label">IMAGE REDIRECT / LOCAL PHOTO LIBRARY / HEART</div>
+        <h1>不是这张。</h1>
+        <p>屏幕白得像被什么东西烧穿了。等那些光一点一点退开，眼睛里看到的已经不是归档系统——是她的相册。</p>
+        <p>她把伞偏给我，在出租屋挂那种会闪的小灯，插歪的蜡烛说成设计感。领证那天照片糊了，她说没关系——反正我们是真的。</p>
+        <p>后来商场电梯里的那张合照，她已经不看镜头了。在看别的地方。在看出口。</p>
+        <p>这些照片里她不是检材，不是编号，不是归档影像。</p>
+        <p>她是林晚。</p>
+        <button class="back-btn" id="backBtn" data-reveal="对不起 林晚">返回归档</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="flash" id="flash"></div>
+  <div class="accuse-stage" id="accuseStage" aria-hidden="true">
+    <div class="accuse-bold">张明远 你没有心</div>
+    <div class="accuse-center">
+      <img src="assets/handwriting-heart-shadow.png" alt="">
+    </div>
+    <div class="pollution-field" id="pollutionField"></div>
+  </div>
+  <div class="jump-flash" id="jumpFlash">
+    <div class="jump-image-slot" id="jumpImageSlot">JUMPSCARE IMAGE SLOT / 待替换</div>
+  </div>
+  <div class="accuse-vignette" id="accuseVignette"></div>
+
+  <script>
+    const archiveScreen = document.getElementById('archiveScreen');
+    const memoryScreen = document.getElementById('memoryScreen');
+    const openPhotoBtn = document.getElementById('openPhotoBtn');
+    const viewerLog = document.getElementById('viewerLog');
+    const viewerState = document.getElementById('viewerState');
+    const flash = document.getElementById('flash');
+    const backBtn = document.getElementById('backBtn');
+    const thumbs = document.querySelectorAll('.thumb');
+    const coldDetail = document.getElementById('coldDetail');
+    const coldClose = document.getElementById('coldClose');
+    const coldTitle = document.getElementById('coldTitle');
+    const coldCode = document.getElementById('coldCode');
+    const coldItem = document.getElementById('coldItem');
+    const coldReport = document.getElementById('coldReport');
+    const coldPhotoSlot = document.getElementById('coldPhotoSlot');
+    const accuseStage = document.getElementById('accuseStage');
+    const pollutionField = document.getElementById('pollutionField');
+    const accuseVignette = document.getElementById('accuseVignette');
+    const jumpFlash = document.getElementById('jumpFlash');
+    const jumpImageSlot = document.getElementById('jumpImageSlot');
+
+    let currentIndex = 0;
+    let sequenceTimers = [];
+    let accusationTriggered = false;
+    let accusationComplete = false;
+
+    function clearSequenceTimers() {
+      sequenceTimers.forEach((timer) => clearTimeout(timer));
+      sequenceTimers = [];
+    }
+
+    function exitAccusation() {
+      accuseStage.classList.remove('active', 'bold', 'center', 'dark', 'pollute', 'verdict');
+      accuseVignette.classList.remove('active');
+      clearSequenceTimers();
+      accusationTriggered = false;
+    }
+
+    function returnToArchive() {
+      exitAccusation();
+      accusationComplete = false;
+      memoryScreen.classList.remove('active');
+      memoryScreen.setAttribute('aria-hidden', 'true');
+      archiveScreen.style.display = '';
+      archiveScreen.classList.remove('dizzy');
+      flash.classList.remove('active');
+      backBtn.hidden = true;
+      backBtn.textContent = '返回归档';
+      openPhotoBtn.disabled = false;
+      thumbs.forEach((thumb) => {
+        thumb.disabled = false;
+      });
+      setActiveThumb(11);
+      viewerLog.textContent = '心脏影像访问结束，归档系统已恢复。';
+      viewerState.textContent = '当前定位：死者林晚——心脏';
+    }
+
+    const autopsyLabels = [
+      '死者林晚——额部',
+      '死者林晚——发际线',
+      '死者林晚——左耳',
+      '死者林晚——右耳',
+      '死者林晚——手部',
+      '死者林晚——肩部',
+      '死者林晚——前臂',
+      '死者林晚——面部轮廓',
+      '死者林晚——颈侧',
+      '死者林晚——膝部',
+      '死者林晚——足背',
+      '死者林晚——心脏'
+    ];
+
+    const coldReports = [
+      '明远，你以前总说我额头圆，拍照的时候会把碎发拨到旁边。后来我开始留刘海，因为你皱眉的时候，我不想让你第一眼看到我有没有睡好。',
+      '你记不记得我第一次剪短发？我说只是嫌热。其实那阵子我总掉头发，洗手池里一团一团的，我怕你看见又嫌我烦。',
+      '你靠近我左边说话的时候，我总会先笑一下。那时候我还以为，只要我听得够认真，你就不会觉得我没用。',
+      '右边耳朵后来总是嗡嗡响。你摔门出去以后，屋子明明安静，我却还能听见你的声音，一遍一遍叫我别管。',
+      '你看，这只手还戴着戒指。我以前用它给你系领带，给你热汤，给你改合同里的错字。最后我也用它攥着手机，想了很久要不要报警。',
+      '有一年冬天你把外套披在我肩上，说我总是不知道冷。后来我才明白，我不是不知道冷，我只是太习惯替你找理由。',
+      '我以前挽着你的胳膊过马路，怕车，也怕你走太快。后来我松手，不是因为不爱你，是因为我追不上了。',
+      '你以前说我笑起来眼睛很亮。后来拍照的时候我总是不看镜头，因为我怕照片留下来的不是我，是那个一直在忍的人。',
+      '我有很多话卡在喉咙里。每次想说，我们能不能停一下，能不能不要这样，你就说你很累。我就把话咽回去。',
+      '那年在湖边，我蹲下来看一只很小的虫子，你笑我幼稚。我其实一直都想活得很幼稚，想把日子过小一点，慢一点。',
+      '你买给我的那双鞋，我一直舍不得扔。鞋底磨平了，走湿路会滑。我提醒过自己很多次，走慢一点，别回头。'
+    ];
+
+    const jumpScareIndices = new Set([4, 7]);
+    const handIndex = 4;
+    const faceIndex = 7;
+    const imageAssets = {
+      0: {
+        normal: 'assets/e03/autopsy-forehead.png',
+        alt: '额部归档影像'
+      },
+      1: {
+        normal: 'assets/e03/autopsy-hairline.png',
+        alt: '发际线归档影像'
+      },
+      2: {
+        normal: 'assets/e03/autopsy-left-ear.png',
+        alt: '左耳归档影像'
+      },
+      3: {
+        normal: 'assets/e03/autopsy-right-ear.png',
+        alt: '右耳归档影像'
+      },
+      [handIndex]: {
+        normal: 'assets/e03/hand-normal.png',
+        jump: 'assets/e03/hand-jump.png',
+        alt: '手部归档影像'
+      },
+      5: {
+        normal: 'assets/e03/autopsy-shoulder.png',
+        alt: '肩部归档影像'
+      },
+      6: {
+        normal: 'assets/e03/autopsy-forearm.png',
+        alt: '前臂归档影像'
+      },
+      [faceIndex]: {
+        normal: 'assets/e03/face-normal.png',
+        jump: 'assets/e03/face-jump.png',
+        alt: '面部轮廓归档影像'
+      },
+      8: {
+        normal: 'assets/e03/autopsy-neck.png',
+        alt: '颈侧归档影像'
+      },
+      9: {
+        normal: 'assets/e03/autopsy-knee.png',
+        alt: '膝部归档影像'
+      },
+      10: {
+        normal: 'assets/e03/autopsy-foot.png',
+        alt: '足背归档影像'
+      }
+    };
+
+    function setViewerLog(lines) {
+      viewerLog.innerHTML = lines.join('<br>');
+    }
+
+    function openColdRecord(index) {
+      currentIndex = index;
+      const label = autopsyLabels[index];
+      coldTitle.textContent = label;
+      coldCode.textContent = `FY-LW-${String(index + 1).padStart(3, '0')}`;
+      coldItem.textContent = label.replace('死者林晚——', '');
+      coldReport.textContent = coldReports[index];
+      const imageAsset = imageAssets[index];
+      if (imageAsset) {
+        coldPhotoSlot.classList.add('has-image');
+        coldPhotoSlot.innerHTML = `<img src="${imageAsset.normal}" alt="${imageAsset.alt}">`;
+      } else {
+        coldPhotoSlot.classList.remove('has-image');
+        coldPhotoSlot.innerHTML = '';
+      }
+      coldDetail.classList.add('active');
+      coldDetail.setAttribute('aria-hidden', 'false');
+      viewerState.textContent = '读取异常：文字层被覆盖';
+      setViewerLog([
+        '> manual confirmation accepted',
+        `> opening archive node: ${label}`,
+        '> forensic text layer corrupted',
+        '> local memory fragments injected'
+      ]);
+    }
+
+    function closeColdRecord() {
+      coldDetail.classList.remove('active');
+      coldDetail.setAttribute('aria-hidden', 'true');
+    }
+
+    function closeColdRecordWithJump() {
+      const imageAsset = imageAssets[currentIndex];
+      var duration = 120;
+      if (imageAsset) {
+        jumpImageSlot.classList.add('has-image');
+        jumpImageSlot.innerHTML = '<img src="' + imageAsset.jump + '" alt="">';
+      } else {
+        jumpImageSlot.classList.remove('has-image');
+        jumpImageSlot.textContent = 'JUMPSCARE IMAGE SLOT / 待替换';
+      }
+      jumpFlash.classList.remove('active');
+      void jumpFlash.offsetWidth;
+      jumpFlash.classList.add('active');
+      closeColdRecord();
+      setTimeout(function() {
+        jumpFlash.classList.remove('active');
+      }, duration);
+    }
+
+    function closeColdRecordFromButton() {
+      if (jumpScareIndices.has(currentIndex)) {
+        closeColdRecordWithJump();
+        return;
+      }
+      closeColdRecord();
+    }
+
+    function buildPollutionField() {
+      if (pollutionField.childElementCount > 0) return;
+
+      // Japanese VN madness aesthetic: dense, cold, some flickering, some still
+      const textChars = ['心', '張', '明', '遠', '林', '晚', '心'];
+
+      function makeMark(x, y, w, r, o, s, z, type, txt) {
+        const el = document.createElement('span');
+        el.className = 'handwriting-mark' + (type === 'still' ? ' still' : '');
+        el.style.setProperty('--x', x + '%');
+        el.style.setProperty('--y', y + '%');
+        el.style.setProperty('--w', w + 'vw');
+        el.style.setProperty('--r', r + 'deg');
+        el.style.setProperty('--o', String(o));
+        el.style.setProperty('--s', String(s));
+        el.style.setProperty('--z', String(z));
+        el.style.setProperty('--hue', (348 + Math.random() * 20).toFixed(0) + 'deg');
+        el.style.setProperty('--bright', (70 + Math.random() * 60).toFixed(0) + '%');
+        el.style.setProperty('--glow', (z >= 4 ? 28 : z >= 2 ? 12 : 4 + Math.random() * 10).toFixed(0) + 'px');
+
+        if (type === 'still') {
+          el.style.setProperty('--speed', '0s');
+          el.style.setProperty('--blend', 'normal');
+          el.style.setProperty('--blur', '0');
+          el.style.setProperty('--sx', String(s));
+          el.style.setProperty('--sy', String(s));
+        } else if (type === 'flicker') {
+          el.style.setProperty('--speed', (.08 + Math.random() * .22).toFixed(2) + 's');
+          el.style.setProperty('--blend', Math.random() > .5 ? 'screen' : 'normal');
+          el.style.setProperty('--blur', Math.random() > .7 ? '1px' : '0');
+          el.style.setProperty('--sx', (.9 + Math.random() * .2).toFixed(2));
+          el.style.setProperty('--sy', (.7 + Math.random() * .3).toFixed(2));
+        } else {
+          el.style.setProperty('--speed', (1.6 + Math.random() * 3.2).toFixed(2) + 's');
+          el.style.setProperty('--blend', 'screen');
+          el.style.setProperty('--blur', z <= 1 ? '2px' : '0');
+          el.style.setProperty('--sx', (.8 + Math.random() * .35).toFixed(2));
+          el.style.setProperty('--sy', (.65 + Math.random() * .35).toFixed(2));
+        }
+
+        if (txt) {
+          el.style.setProperty('--blend', 'normal');
+          el.textContent = txt;
+          el.style.fontFamily = '"SimSun","NSimSun","Microsoft YaHei",serif';
+          el.style.fontWeight = '900';
+          el.style.fontSize = (w * .18).toFixed(0) + 'vw';
+          el.style.lineHeight = '1';
+          el.style.display = 'grid';
+          el.style.placeItems = 'center';
+          el.style.color = 'rgba(180,8,8,var(--o))';
+          el.style.textShadow = '0 0 ' + (z >= 3 ? 18 : 6) + 'px rgba(200,0,0,.7)';
+        } else {
+          el.innerHTML = '<img src="assets/handwriting-heart-shadow.png" alt="">';
+        }
+
+        pollutionField.appendChild(el);
+      }
+
+      // Distribute marks uniformly across the full viewport — flat, tiled, oppressive
+
+      // Layer 1: Ghost layer — very large, very faint, still, spread evenly
+      for (let i = 0; i < 10; i++) {
+        makeMark(
+          5 + (i % 5) * 22 + Math.random() * 12,
+          8 + Math.floor(i / 5) * 40 + Math.random() * 30,
+          100 + Math.random() * 90,
+          (Math.random() - .5) * 16,
+          .05 + Math.random() * .06,
+          .8 + Math.random() * .6,
+          0, 'still', false
+        );
+      }
+
+      // Layer 2: Core image marks — still, spread in a loose grid (z=4)
+      for (let i = 0; i < 16; i++) {
+        makeMark(
+          3 + (i % 4) * 30 + Math.random() * 18,
+          5 + Math.floor(i / 4) * 28 + Math.random() * 18,
+          70 + Math.random() * 70,
+          (Math.random() - .5) * 18,
+          .55 + Math.random() * .35,
+          .85 + Math.random() * .25,
+          4, 'still', false
+        );
+      }
+
+      // Layer 3: Dense text — flickering kanji, uniform scatter across full page (z=3)
+      for (let i = 0; i < 70; i++) {
+        const ch = textChars[Math.floor(Math.random() * textChars.length)];
+        makeMark(
+          Math.random() * 96,
+          Math.random() * 94,
+          18 + Math.random() * 38,
+          (Math.random() - .5) * 70,
+          .4 + Math.random() * .4,
+          .55 + Math.random() * .55,
+          3, 'flicker', ch
+        );
+      }
+
+      // Layer 4: Mid image marks — slow drift, uniform scatter (z=2)
+      for (let i = 0; i < 30; i++) {
+        makeMark(
+          Math.random() * 94,
+          Math.random() * 92,
+          36 + Math.random() * 50,
+          (Math.random() - .5) * 50,
+          .22 + Math.random() * .32,
+          .45 + Math.random() * .45,
+          2, 'drift', false
+        );
+      }
+
+      // Layer 5: Outer text scatter — slow drift, faint (z=1)
+      for (let i = 0; i < 40; i++) {
+        const ch = textChars[Math.floor(Math.random() * textChars.length)];
+        makeMark(
+          Math.random() * 98,
+          Math.random() * 96,
+          12 + Math.random() * 22,
+          (Math.random() - .5) * 80,
+          .12 + Math.random() * .22,
+          .4 + Math.random() * .5,
+          1, 'drift', ch
+        );
+      }
+
+      // Layer 6: Edge flicker text — tiny, rapid, dense at borders and corners (z=1)
+      for (let i = 0; i < 50; i++) {
+        const ch = textChars[Math.floor(Math.random() * textChars.length)];
+        // bias toward edges
+        const ex = Math.random() < .35 ? Math.random() * 16 : (Math.random() < .5 ? 84 + Math.random() * 16 : Math.random() * 98);
+        const ey = Math.random() < .35 ? Math.random() * 12 : (Math.random() < .5 ? 88 + Math.random() * 12 : Math.random() * 96);
+        makeMark(
+          ex,
+          ey,
+          8 + Math.random() * 18,
+          (Math.random() - .5) * 90,
+          .22 + Math.random() * .3,
+          .35 + Math.random() * .4,
+          1, 'flicker', ch
+        );
+      }
+    }
+
+    function revealEndingButton() {
+      exitAccusation();
+      accusationComplete = true;
+      memoryScreen.classList.add('ending-ready');
+      backBtn.hidden = false;
+      backBtn.classList.remove('remorse-ready');
+      backBtn.textContent = '我想起来了';
+      setTimeout(() => {
+        backBtn.textContent = '对不起 林晚';
+        backBtn.classList.add('remorse-ready');
+      }, 620);
+    }
+
+    function showAccusationSequence() {
+      clearSequenceTimers();
+      buildPollutionField();
+      accuseStage.classList.remove('active', 'bold', 'center', 'dark', 'pollute', 'verdict');
+      accuseVignette.classList.remove('active');
+      backBtn.hidden = true;
+      accusationComplete = false;
+      var boldEl = accuseStage.querySelector('.accuse-bold');
+      if (boldEl) boldEl.textContent = '张明远';
+
+      void accuseStage.offsetWidth;
+      accuseStage.classList.add('active', 'bold');
+
+      // Phase 1: "张明远" alone, vignette starts fading in
+      accuseVignette.classList.add('active');
+
+      // Phase 2: add "你没有心" — the verdict
+      sequenceTimers.push(setTimeout(function() {
+        if (boldEl) boldEl.textContent = '张明远 你没有心';
+        accuseStage.classList.add('verdict');
+      }, 800));
+
+      // Phase 3: center image fades in
+      sequenceTimers.push(setTimeout(function() {
+        accuseStage.classList.remove('bold');
+      }, 1100));
+
+      sequenceTimers.push(setTimeout(function() {
+        accuseStage.classList.add('center');
+      }, 1160));
+
+      // Phase 4: dark flicker
+      sequenceTimers.push(setTimeout(function() {
+        accuseStage.classList.add('dark');
+      }, 1800));
+
+      // Phase 5: center fades, pollute begins
+      sequenceTimers.push(setTimeout(function() {
+        accuseStage.classList.remove('center');
+      }, 2200));
+
+      sequenceTimers.push(setTimeout(function() {
+        accuseStage.classList.add('pollute');
+      }, 2480));
+
+      // End: reveal button
+      sequenceTimers.push(setTimeout(function() {
+        revealEndingButton();
+      }, 4200));
+    }
+
+    function openHeartMemory() {
+      currentIndex = 11;
+      exitAccusation();
+      openPhotoBtn.disabled = true;
+      thumbs.forEach((thumb) => {
+        thumb.disabled = true;
+      });
+      closeColdRecord();
+      viewerState.textContent = '正在解封';
+      setViewerLog([
+        '> manual confirmation accepted',
+        '> opening IMG_FY_LW_0521_012.jpg',
+        '> archive label: 死者林晚——心脏',
+        '> image source mismatch',
+        '> local photo library detected'
+      ]);
+
+      setTimeout(() => {
+        archiveScreen.classList.add('dizzy');
+        flash.classList.add('active');
+      }, 420);
+
+      setTimeout(() => {
+        archiveScreen.style.display = 'none';
+        memoryScreen.classList.add('active');
+        memoryScreen.classList.remove('ending-ready');
+        memoryScreen.setAttribute('aria-hidden', 'false');
+        backBtn.textContent = '返回归档';
+        backBtn.classList.remove('remorse-ready');
+        backBtn.hidden = false;
+        buildPollutionField();
+      }, 3150);
+
+      setTimeout(() => {
+        flash.classList.remove('active');
+      }, 4700);
+    }
+
+    function openSlot(index) {
+      if (index === 11) {
+        openHeartMemory();
+      } else {
+        openColdRecord(index);
+      }
+    }
+
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        openSlot(Number(thumb.dataset.index));
+      });
+    });
+
+    openPhotoBtn.addEventListener('click', () => {
+      openSlot(currentIndex);
+    });
+
+    coldClose.addEventListener('click', closeColdRecordFromButton);
+
+    coldDetail.addEventListener('click', (event) => {
+      if (event.target === coldDetail) closeColdRecord();
+    });
+
+    backBtn.addEventListener('click', () => {
+      if (accusationComplete) {
+        window.location.href = 'p09-ending.html';
+        return;
+      }
+
+      accusationTriggered = true;
+      showAccusationSequence();
+    });
+
+    accuseStage.addEventListener('click', (event) => {
+      event.stopPropagation();
+      revealEndingButton();
+    });
+
+    memoryScreen.addEventListener('click', (event) => {
+      if (event.target === backBtn) return;
+      if (accusationTriggered) return;
+      exitAccusation();
+    });
+
+    if (window.location.hash === '#heart-test') {
+      setTimeout(() => {
+        openSlot(11);
+      }, 300);
+    }
+  </script>
+</body>
+</html>
+

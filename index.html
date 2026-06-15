@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="一痕 - 现代网页 ARG 解谜游戏">
+  <meta name="case-id" content="LW-0520">
+  <meta name="last-unlock" content="05-19 02:31">
+  <title>一痕</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100%;
+      overflow-x: hidden;
+      background: #f2eee6;
+      color: #2b2b28;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .hero-screen {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #d8d8ce;
+    }
+
+    .hero-scene {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(234, 235, 225, .34), rgba(45, 50, 49, .66)),
+        linear-gradient(90deg, rgba(22, 28, 27, .36), transparent 34% 68%, rgba(31, 36, 35, .28)),
+        linear-gradient(160deg, #d7d7cc 0%, #a9b1a7 38%, #596561 70%, #202726 100%);
+    }
+
+    .hero-scene::before {
+      content: "";
+      position: absolute;
+      inset: auto -8vw 0;
+      height: 45vh;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.2), transparent 10%),
+        repeating-linear-gradient(172deg, rgba(44, 58, 52, .62) 0 3px, transparent 3px 28px),
+        linear-gradient(180deg, rgba(70, 82, 76, .72), rgba(20, 27, 26, .96));
+      clip-path: polygon(0 28%, 8% 34%, 18% 24%, 30% 31%, 42% 18%, 56% 34%, 68% 20%, 82% 33%, 100% 25%, 100% 100%, 0 100%);
+      filter: blur(.2px);
+    }
+
+    .hero-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 5px),
+        linear-gradient(180deg, transparent 0 55%, rgba(12, 18, 17, .46));
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .waterline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18vh;
+      height: 1px;
+      background: rgba(235, 239, 231, .48);
+      box-shadow:
+        0 18px 0 rgba(235, 239, 231, .08),
+        0 52px 0 rgba(235, 239, 231, .06),
+        0 86px 0 rgba(235, 239, 231, .04);
+    }
+
+    .cover-title {
+      position: relative;
+      z-index: 2;
+      width: min(760px, calc(100vw - 48px));
+      text-align: center;
+      color: #f7f4eb;
+      text-shadow: 0 20px 44px rgba(0,0,0,.45);
+    }
+
+    .cover-kicker {
+      margin-bottom: 20px;
+      color: rgba(248, 246, 238, .72);
+      font-size: 12px;
+      letter-spacing: 5px;
+    }
+
+    h1 {
+      color: #fbf8ef;
+      font-family: Georgia, "Times New Roman", "Noto Serif SC", serif;
+      font-size: clamp(52px, 11vw, 112px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .cover-subtitle {
+      max-width: 620px;
+      margin: 28px auto 0;
+      color: rgba(248, 246, 238, .86);
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .cover-poem {
+      margin: 20px auto 0;
+      color: rgba(247, 244, 235, .76);
+      font-family: "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+      font-size: clamp(17px, 2.2vw, 24px);
+      font-weight: 300;
+      line-height: 1.8;
+      letter-spacing: 6px;
+      text-shadow: 0 18px 34px rgba(0,0,0,.42);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 32px;
+      z-index: 4;
+      text-align: center;
+      color: rgba(247, 244, 235, .72);
+      font-size: 12px;
+      letter-spacing: 4px;
+      pointer-events: none;
+      animation: gentlePulse 1.9s infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: .48; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(6px); }
+    }
+
+    .main-content {
+      position: relative;
+      z-index: 3;
+      padding-bottom: 82px;
+      background: #f2eee6;
+    }
+
+    .gameplay-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 96px 32px 76px;
+    }
+
+    .section-label {
+      margin-bottom: 16px;
+      color: #7c735f;
+      font-size: 12px;
+      letter-spacing: 4px;
+    }
+
+    .gameplay-title {
+      margin-bottom: 46px;
+      padding-left: 24px;
+      border-left: 2px solid #8e8068;
+      color: #34342f;
+      font-family: Georgia, "Times New Roman", "Noto Serif SC", serif;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .gameplay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .gameplay-card {
+      min-height: 210px;
+      padding: 28px 24px;
+      border: 1px solid #ddd5c7;
+      border-radius: 4px;
+      background: #fbf8f1;
+      box-shadow: 0 2px 10px rgba(48, 43, 35, .035);
+    }
+
+    .gameplay-card h2 {
+      margin-bottom: 16px;
+      color: #4f493b;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 3px;
+    }
+
+    .gameplay-card p {
+      color: #676051;
+      font-size: 15px;
+      line-height: 1.78;
+    }
+
+    .intro-section {
+      max-width: 920px;
+      margin: 48px auto 76px;
+      padding: 0 28px;
+      text-align: center;
+    }
+
+    .intro-quote {
+      margin-bottom: 30px;
+      color: #4f493b;
+      font-family: Georgia, "Times New Roman", "Noto Serif SC", serif;
+      font-size: clamp(21px, 3vw, 28px);
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .intro-text {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #645d50;
+      font-size: 16px;
+      line-height: 1.9;
+      text-align: left;
+    }
+
+    .intro-text p + p {
+      margin-top: 14px;
+    }
+
+    .button-area {
+      text-align: center;
+      margin: 42px 0 62px;
+    }
+
+    .enter-btn {
+      min-width: 176px;
+      min-height: 48px;
+      padding: 14px 42px;
+      border: 1px solid #8e8068;
+      background: rgba(255,255,255,.22);
+      color: #4e4739;
+      cursor: pointer;
+      font-size: 14px;
+      letter-spacing: 5px;
+      transition: background .35s ease, color .35s ease, border-color .35s ease, transform .35s ease;
+    }
+
+    .enter-btn:hover,
+    .enter-btn:focus-visible {
+      border-color: #50493c;
+      background: #4f493b;
+      color: #f7f2e8;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .footer-note {
+      margin-top: 88px;
+      text-align: center;
+      color: #9a927f;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .fade-black {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.05s ease;
+    }
+
+    .fade-black.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 860px) {
+      .gameplay-section {
+        padding: 76px 22px 58px;
+      }
+
+      .gameplay-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gameplay-card {
+        min-height: 0;
+      }
+
+      .intro-section {
+        margin-top: 34px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .cover-title {
+        width: calc(100vw - 32px);
+      }
+
+      .cover-kicker {
+        letter-spacing: 3px;
+      }
+
+      .cover-subtitle {
+        font-size: 15px;
+      }
+
+      .gameplay-title {
+        padding-left: 18px;
+      }
+
+      .intro-text {
+        font-size: 15px;
+      }
+
+      .enter-btn {
+        width: min(260px, calc(100vw - 56px));
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero-screen" aria-label="一痕">
+    <div class="hero-scene" aria-hidden="true"></div>
+    <div class="waterline" aria-hidden="true"></div>
+    <div class="cover-title">
+      <div class="cover-kicker">WEB ARG / LIMING LAKE CASE</div>
+      <h1>一痕</h1>
+      <p class="cover-poem">莫说相公痴，更有痴似相公者。</p>
+      <p class="cover-subtitle">一台留下密码的电脑，一段停在凌晨的同步记录，和一个怎么都说不通的夜晚。</p>
+    </div>
+    <div class="scroll-hint">∞ 向 下 滑 动 ∞</div>
+  </section>
+
+  <div class="fade-black" id="fadeOverlay"></div>
+
+  <main class="main-content">
+    <section class="gameplay-section" aria-labelledby="gameplayTitle">
+      <div class="section-label">· 游 戏 玩 法 ·</div>
+      <div class="gameplay-title" id="gameplayTitle">网页解谜<br>整理真相</div>
+      <div class="gameplay-grid">
+        <article class="gameplay-card">
+          <h2>⇀ 探 寻</h2>
+          <p>在电脑、聊天记录、旧网站和公开页面之间移动。每个页面都可能只是生活痕迹，也可能藏着下一步调查的入口。</p>
+        </article>
+        <article class="gameplay-card">
+          <h2>⇀ 搜 索</h2>
+          <p>留意页面里明确出现的关键词。使用全盘搜索或站内搜索，输入单一关键词，点击唯一结果，继续进入下一段记录。</p>
+        </article>
+        <article class="gameplay-card">
+          <h2>⇀ 记 录</h2>
+          <p>时间、姓名、地点和文件名都很重要。把看似无关的碎片记下来，很多答案不会在第一次出现时说明自己。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="intro-section" aria-label="游戏简介">
+      <div class="intro-quote">「 那一夜的湖水很静，静得像什么都没有发生过。 」</div>
+      <div class="intro-text">
+        <p>《一痕》是一款现代网页 ARG 解谜游戏。你将以张明远的视角，回到妻子林晚离世后的家中，打开她留下的电脑，重新整理她死亡前十五天里没有说完的事。</p>
+        <p>警方初步认为，林晚于 2025 年 5 月 20 日夜间在南城黎明湖附近意外落水，后经抢救无效死亡。她离世后的第五天夜里，张明远在家中饮酒后于浴室摔倒，头部撞到浴缸边缘，被邻居和物业发现后送医。医生说，这是他短暂失忆的原因。</p>
+        <p>6 月 2 日，张明远从医院回到家。距离林晚死亡已经过去十三天，他记得自己失去了妻子，却不记得有些细节从什么时候开始变得模糊。</p>
+        <p>请从那台笔电开始。查看应用，阅读记录，搜索关键词，拼出她真正想留下的线索。</p>
+        <p>如果没有头绪，不妨从“林晚”开始搜索调查。</p>
+        <p>提醒：本游戏包含悬疑、压抑氛围、声音与轻微惊吓元素。请在合适的环境中游玩。</p>
+      </div>
+    </section>
+
+    <div class="button-area">
+      <button class="enter-btn" id="enterBtn">进 入 游 戏</button>
+    </div>
+
+    <div class="footer-note">ARG《一痕》 / 当前章节：林晚的电脑</div>
+  </main>
+
+  <script>
+    const enterButton = document.getElementById('enterBtn');
+    const fadeOverlay = document.getElementById('fadeOverlay');
+    const targetUrl = 'p02-linwan-computer-hub.html';
+
+    enterButton.addEventListener('click', () => {
+      if (fadeOverlay.classList.contains('active')) return;
+      fadeOverlay.classList.add('active');
+      setTimeout(() => {
+        window.open(targetUrl, '_blank', 'noopener');
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
